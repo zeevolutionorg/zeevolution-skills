@@ -100,6 +100,10 @@ The shared language for skills, templates and docs. Use these words — don't in
 | **Precedent** | A place in the codebase that already makes the same kind of change you're about to make; you read it and follow it. |
 | **Branch by abstraction** | Replacing an old mechanism inside a codebase: put the new one behind the interface callers already use, move callers over in small steps, then delete the old one. |
 | **Strangler fig** | The same idea at the scale of a whole system: new code grows around the old system, taking over piece by piece, until the old one can be switched off. |
+| **Design pattern** | A named, proven solution to a recurring design problem, with its trade-offs — e.g. the 23 patterns of the "Gang of Four" book. |
+| **Pattern misuse** | Applying a design pattern to a problem it doesn't solve, where the language already covers it, or where nothing varies yet. |
+| **Code smell** | A surface sign that code may be hard to change — a hint to investigate, not a verdict. |
+| **SOLID** | Five object-oriented design principles: single responsibility, open/closed, Liskov substitution, interface segregation, dependency inversion. |
 
 ## 🔧 Technical terms
 
