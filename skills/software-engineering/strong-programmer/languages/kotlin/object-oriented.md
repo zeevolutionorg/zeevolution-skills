@@ -59,7 +59,7 @@ What good object-oriented Kotlin looks like in review, the traps that come up mo
 
 ## Patterns the language absorbs
 
-Where Kotlin offers nothing special, the pattern is still written with classes and interfaces, and the general [pattern misuse](../../paradigms/imperative/object-oriented/pattern-misuse.md) checks apply. On a version without the feature, the hand-written pattern is correct — don't flag it.
+Where Kotlin offers nothing special, the pattern is still written with classes and interfaces, and the general [pattern misuse](../../paradigms/imperative/object-oriented/pattern-misuse.md) checks apply. On a version without the feature, the hand-written pattern is correct — don't flag it. Where the codebase writes a pattern by hand consistently, that's its convention: follow it in new code, and propose the Kotlin feature as its own change across the area ([working in an existing codebase](../../practices/existing-codebase.md)).
 
 | Pattern | Kotlin feature | Since | Review note |
 |---|---|---|---|

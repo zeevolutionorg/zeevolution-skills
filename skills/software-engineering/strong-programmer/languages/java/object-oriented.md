@@ -83,7 +83,7 @@ final class CheckoutMessages {
 
 ## Patterns the language absorbs
 
-Where Java gives you the pattern, the hand-written GoF structure is noise; on a version without the feature, the hand-written pattern is correct, as long as the problem calls for it ([pattern misuse](../../paradigms/imperative/object-oriented/pattern-misuse.md)). "Any" means every covered version (Java 8 and later).
+In new code, where Java gives you the pattern, the hand-written GoF structure is noise; on a version without the feature, the hand-written pattern is correct, as long as the problem calls for it ([pattern misuse](../../paradigms/imperative/object-oriented/pattern-misuse.md)). Where the codebase writes a pattern by hand consistently, that's its convention: follow it in new code, and propose the Java feature as its own change across the area ([working in an existing codebase](../../practices/existing-codebase.md)). "Any" means every covered version (Java 8 and later).
 
 | Pattern | Java feature | Since | Review note |
 |---|---|---|---|

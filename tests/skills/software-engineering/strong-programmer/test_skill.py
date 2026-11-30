@@ -532,6 +532,13 @@ def test_language_oo_headings(lang, expected):
 
 
 @pytest.mark.parametrize("lang", ["kotlin", "java"])
+def test_absorbed_patterns_follow_the_codebases_convention(lang):
+    absorbed = section(read(f"languages/{lang}/object-oriented.md"), "Patterns the language absorbs")
+    assert "convention" in absorbed
+    assert "../../practices/existing-codebase.md" in {link.split("#")[0] for link in LINK.findall(absorbed)}
+
+
+@pytest.mark.parametrize("lang", ["kotlin", "java"])
 @pytest.mark.parametrize("pattern", GOF)
 def test_language_covers_every_pattern(lang, pattern):
     absorbed = section(read(f"languages/{lang}/object-oriented.md"), "Patterns the language absorbs")
