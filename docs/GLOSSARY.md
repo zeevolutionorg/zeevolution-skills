@@ -104,6 +104,8 @@ The shared language for skills, templates and docs. Use these words — don't in
 | **Pattern misuse** | Applying a design pattern to a problem it doesn't solve, where the language already covers it, or where nothing varies yet. |
 | **Code smell** | A surface sign that code may be hard to change — a hint to investigate, not a verdict. |
 | **SOLID** | Five object-oriented design principles: single responsibility, open/closed, Liskov substitution, interface segregation, dependency inversion. |
+| **Tidying** | A small structural change — guard clause, explaining variable, extracted helper — that makes the next behavior change easier without changing what the code does. |
+| **Structure vs behavior change** | Structure changes rearrange code without changing its results; behavior changes alter what it computes. Keep them in separate commits. |
 
 ## 🔧 Technical terms
 

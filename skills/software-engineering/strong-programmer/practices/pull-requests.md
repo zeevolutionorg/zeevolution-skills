@@ -54,7 +54,7 @@ The type is a promise to tooling and readers: release tools map `fix` to a patch
 | Say what you checked | And what you didn't, so the author knows what is still unreviewed |
 | Block only on must-fix | Request changes only for what must change; mark everything else `nit:` or `suggestion:` |
 | Don't skim a huge PR | Over 2,000 changed lines, ask for a split instead of skimming |
-| Read the commit messages | Conventional Commits unless the repository uses another format: the type matches the change, and a breaking change is marked. An unmarked breaking change is a major — release tooling would ship it as a minor or a patch. Other format slips are a `nit:` |
+| Read the commit messages | Conventional Commits unless the repository uses another format: the type matches the change, and a breaking change is marked. An unmarked breaking change is a major — release tooling would ship it as a minor or a patch — and so is a `refactor:` commit that changes behavior, which tooling wouldn't release at all and reviewers skim as safe. Other format slips are a `nit:` |
 
 ## Applying it in each mode
 
