@@ -74,7 +74,7 @@ A category groups skills for one aspect of a technologist's work. Add one only w
 
 - 🔢 Bump the version in **both** `.claude-plugin/plugin.json` and `.cursor-plugin/plugin.json` — `scripts/validate_skills.py` checks they match, and the release workflow checks they match the tag.
 - 📝 Add a CHANGELOG entry that says, **per document**, what changed — manual users rely on it.
-- 🏷️ To release, rename the CHANGELOG's Unreleased section to `## 🏷️ X.Y.Z — YYYY-MM-DD` in the same PR as the version bump. That section becomes the GitHub release notes, and a contract test fails if the manifests' version has none.
+- 🏷️ To release, rename the CHANGELOG's Unreleased section to `## 🏷️ X.Y.Z — YYYY-MM-DD` in the same PR as the version bump, and group its entries under `###` headings as earlier releases do (✨ skills, 🔌 delivery and quality, 📄 documents per category). That section becomes the GitHub release notes, and a contract test fails if the manifests' version has none.
 
 ## ✅ Pull request checklist
 

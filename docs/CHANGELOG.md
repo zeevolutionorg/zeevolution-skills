@@ -9,8 +9,11 @@ Each release lists, **per document**, what changed — so people using the templ
 
 - [🔜 Unreleased](#-unreleased)
 - [🏷️ 0.2.0 — 2026-11-30](#️-020--2026-11-30)
-- [🏷️ 0.1.0 — 2026-11-23](#️-010--2026-11-23)
   - [✨ Added — skills](#-added--skills)
+  - [🔌 Changed — delivery and quality](#-changed--delivery-and-quality)
+  - [📄 Changed — documents (software-engineering)](#-changed--documents-software-engineering)
+- [🏷️ 0.1.0 — 2026-11-23](#️-010--2026-11-23)
+  - [✨ Added — skills](#-added--skills-1)
   - [🔌 Added — delivery and quality](#-added--delivery-and-quality)
   - [📄 Added — documents (career-management)](#-added--documents-career-management)
 
@@ -22,13 +25,28 @@ Nothing yet.
 
 ## 🏷️ 0.2.0 — 2026-11-30
 
-- **Added — skill:** `software-engineering/strong-programmer` develops a task, reviews existing code or reviews a pull request, after orienting on the language version, the paradigm and approach, the layers and the project's checks. This first version ships the router, the knowledge map, overviews of the imperative and declarative paradigms, Kotlin and Java (the approaches each supports, and version detection), and three practices: pull-request habits (including Conventional Commits for every commit message and PR title, by default), validating your own work, and working in an existing codebase (reuse its patterns instead of adding a second way; change legacy code safely). Four new evals.
-- **Changed — skill:** `strong-programmer` now knows the fundamentals of all six approaches (procedural, object-oriented, parallel, logic, functional, database) and object-oriented design in depth: GoF principles and the eight causes of redesign, SOLID, code smells and anti-patterns, pattern misuse (the right pattern for the wrong problem, or a second mechanism beside the codebase's own), and DDD building blocks. Fixing a smell is a `refactor:` commit, and renaming a published type is marked as a breaking change. Two new evals.
-- **Changed — skill:** `strong-programmer` knows Kotlin and Java in depth for object-oriented code: what each version added (Java 8–25, Kotlin up to 2.4), so it targets its suggestions at the project's version and treats an upgrade as the team's decision, not a review fix; the idioms and pitfalls that matter in review; and, for each of the 23 GoF patterns, how the language absorbs or simplifies it or why it stays a class-level design, while a hand-written pattern the codebase uses consistently stays its convention. A language or JDK upgrade is its own `build:` commit, and API changes Java callers feel (records, `@Jvm*` annotations) are marked as breaking. One new eval.
-- **Changed — skill:** `create-adr`. `template.md`: the PR table's link column is now a `<PR link>` placeholder instead of `[#NNNN](https://…)` (update your master copy), and the link to the Nygard template points to its new home. `SKILL.md`: the same link moved.
-- **Changed — tooling:** `make check` now runs every CI stage. Newly added: markdownlint (Node ≥ 22), the dry-run report, the release build, the leak check on `dist/` and the secret scan. actionlint, the LibreOffice tests and the secret scan (needs Go) are skipped when their tool is missing. `tests/test_makefile.py` keeps it in step with CI. The pull request template asks what changed, why, how it was tested and where to start reading.
-- **Changed — tooling:** a GitHub release's notes are now only that version's section of this changelog (`scripts/release_notes.py`), and a contract test checks that the manifests' version has a dated section.
-- **Changed — docs:** the README links the GitHub releases list (download Manual Kits and `.skill` files there) and shows the CI badge.
+Adds `strong-programmer`, a skill for developing and reviewing code.
+
+### ✨ Added — skills
+
+- `software-engineering/strong-programmer` — develop a task, review existing code or review a pull request, after orienting on the language version, the paradigm and approach, the layers, the project's checks and the codebase's conventions.
+  - **Knowledge map:** paradigm → approach → topic, with Kotlin and Java across it and practices that apply anywhere.
+  - **Approaches:** the fundamentals of all six — procedural, object-oriented, parallel, logic, functional and database.
+  - **Object-oriented design in depth:** GoF principles and the eight causes of redesign, SOLID, code smells and anti-patterns, pattern misuse (the right pattern for the wrong problem, or a second mechanism beside the codebase's own) and DDD building blocks.
+  - **Kotlin and Java:** what each version added (Java 8–25, Kotlin up to 2.4), so suggestions fit the project's version; the idioms and pitfalls that matter in review; and how the language absorbs or simplifies each of the 23 GoF patterns.
+  - **Practices:** pull-request habits; Conventional Commits for every commit message and PR title, by default; validating your own work; and working in an existing codebase — reuse its patterns instead of adding a second way, and change legacy code safely.
+  - Seven evals.
+
+### 🔌 Changed — delivery and quality
+
+- `make check` runs every CI stage. New: markdownlint (Node ≥ 22), the dry-run report, the release build, the leak check on `dist/` and the secret scan. actionlint, the LibreOffice tests and the secret scan (needs Go) are skipped when their tool is missing; `tests/test_makefile.py` keeps it in step with CI.
+- The pull request template asks what changed, why, how it was tested and where to start reading.
+- A release's notes are only its own section of this changelog (`scripts/release_notes.py`); a contract test checks that the manifests' version has a dated section.
+- The README links the [releases](https://github.com/zeevolutionorg/zeevolution-skills/releases) list — download the Manual Kits and `.skill` files there — and shows the CI badge.
+
+### 📄 Changed — documents (software-engineering)
+
+- `create-adr/template.md` — the PR table's link column is now a `<PR link>` placeholder instead of `[#NNNN](https://…)`; update your master copy. The link to the Nygard template points to its new home, here and in `create-adr/SKILL.md`.
 
 ## 🏷️ 0.1.0 — 2026-11-23
 
