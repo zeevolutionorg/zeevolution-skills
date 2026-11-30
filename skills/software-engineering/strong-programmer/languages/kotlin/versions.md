@@ -1,6 +1,6 @@
 # Kotlin features by version
 
-Suggest only what the project's version supports; see [the README](README.md) for detection. Upgrading Kotlin or `kotlinx.coroutines` is the team's decision, never a review fix: write every fix for the version the project runs today, and if a newer feature would help, mention it once, after those fixes, labelled with the version it needs. Rows tagged `kotlinx.coroutines` follow that library's version, not Kotlin's. Covers every release up to Kotlin 2.4.21, the latest stable one when this page was checked (November 2026).
+Suggest only what the project's version supports; see [the README](README.md) for detection. Upgrading Kotlin or `kotlinx.coroutines` is the team's decision, never a review fix: write every fix for the version the project runs today, and if a newer feature would help, mention it once, after those fixes, labelled with the version it needs. When the team does upgrade, that's a `build:` commit of its own, marked `build!:` with a `BREAKING CHANGE:` footer when a library's users must upgrade too ([commit messages](../../practices/pull-requests.md#commit-messages-and-titles)). Rows tagged `kotlinx.coroutines` follow that library's version, not Kotlin's. Covers every release up to Kotlin 2.4.21, the latest stable one when this page was checked (November 2026).
 
 | Feature | Since | Replaces or enables | Review note |
 |---|---|---|---|

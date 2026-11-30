@@ -1,6 +1,6 @@
 # Java features by version
 
-Suggest only what the project's Java version supports; see [the README](README.md) for how to detect it. Moving to a newer JDK is the team's decision, never a review fix: lead with fixes that compile on the detected version, and if a newer feature would genuinely help, mention it once, after those fixes, naming the Java version it needs.
+Suggest only what the project's Java version supports; see [the README](README.md) for how to detect it. Moving to a newer JDK is the team's decision, never a review fix: lead with fixes that compile on the detected version, and if a newer feature would genuinely help, mention it once, after those fixes, naming the Java version it needs. When the team does upgrade, that's a `build:` commit of its own, marked `build!:` with a `BREAKING CHANGE:` footer when a library's users must move to the newer JDK too ([commit messages](../../practices/pull-requests.md#commit-messages-and-titles)).
 
 | Feature | Since | Replaces or enables | Review note |
 |---|---|---|---|

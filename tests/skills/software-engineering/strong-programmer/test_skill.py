@@ -520,6 +520,20 @@ def test_versions_intro_says_an_upgrade_is_not_a_fix(lang):
     assert "team's decision, never a review fix" in intro(f"languages/{lang}/versions.md")
 
 
+@pytest.mark.parametrize("lang", ["kotlin", "java"])
+def test_versions_intro_makes_an_upgrade_its_own_build_commit(lang):
+    text = intro(f"languages/{lang}/versions.md")
+    assert "`build:`" in text and "BREAKING CHANGE" in text
+
+
+@pytest.mark.parametrize(
+    "lang, heading, marker",
+    [("kotlin", "Java interop", "BREAKING CHANGE"), ("java", "Idioms that matter in review", "`refactor!:`")],
+)
+def test_api_changes_are_marked_as_breaking(lang, heading, marker):
+    assert marker in section(read(f"languages/{lang}/object-oriented.md"), heading)
+
+
 @pytest.mark.parametrize(
     "lang, expected",
     [

@@ -6,7 +6,7 @@ What good object-oriented Java looks like in a review, what to flag, and which G
 
 **Immutable classes with `final` fields** — expect `private final` fields set once in the constructor, no setters, and defensive copies of mutable inputs: `List.copyOf` (Java 10), or `Collections.unmodifiableList(new ArrayList<>(source))` on Java 8–9. Flag setters on value-like objects and getters that hand out an internal mutable collection.
 
-**Records for value data (Java 16)** — expect a record for data identified by its values, with validation and copies in the compact constructor. Flag records with mutable components, records used as JPA entities (entities must not be final and need a no-argument constructor), and records grown into god objects with many unrelated methods.
+**Records for value data (Java 16)** — expect a record for data identified by its values, with validation and copies in the compact constructor. Flag records with mutable components, records used as JPA entities (entities must not be final and need a no-argument constructor), and records grown into god objects with many unrelated methods. Turning an existing public class into a record renames its accessors (`getId()` becomes `id()`), which breaks callers: in a library or a module other teams compile against, it's a `refactor!:` commit with a `BREAKING CHANGE:` footer ([commit messages](../../practices/pull-requests.md#commit-messages-and-titles)).
 
 ```java
 import java.util.List;
