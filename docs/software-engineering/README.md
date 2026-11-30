@@ -76,11 +76,13 @@ It steps in on its own when you ask for a review or an implementation. You can a
 | Kotlin and Java | ✅ features by version (Java 8–25, Kotlin up to 2.4), to target suggestions at the project's version; object-oriented idioms and pitfalls; how each language absorbs or simplifies the GoF patterns, and which stay class-level designs; 🌱 version detection and the procedural, functional and parallel approaches |
 | Pull requests, validating your work, working in an existing codebase | ✅ |
 | Tidy First | ✅ first / after / later / never, the 15 tidyings, managing them, coupling and cohesion |
-| Layers and hexagonal architecture | 🔜 short rule in the router |
+| Layers and hexagonal architecture | ✅ dependency rule, ports and adapters, composition root, overkill signals; in all six approaches; enforced in Kotlin and Java |
 
 ✅ detailed · 🌱 fundamentals only · 🔜 planned
 
-In a 🔜 area the skill still works from general knowledge, and lists the area under **Not covered yet** in its report.
+In a 🔜 area, or a language it doesn't list, the skill works from general knowledge and lists it under **Not covered yet** in its report.
+
+Next: detailing the other approaches (functional, parallel, database, …) and more languages.
 
 ## ✋ Without AI
 

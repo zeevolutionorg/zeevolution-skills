@@ -106,6 +106,13 @@ The shared language for skills, templates and docs. Use these words — don't in
 | **SOLID** | Five object-oriented design principles: single responsibility, open/closed, Liskov substitution, interface segregation, dependency inversion. |
 | **Tidying** | A small structural change — guard clause, explaining variable, extracted helper — that makes the next behavior change easier without changing what the code does. |
 | **Structure vs behavior change** | Structure changes rearrange code without changing its results; behavior changes alter what it computes. Keep them in separate commits. |
+| **Layer** | A group of code with one kind of responsibility — presentation, application, domain, infrastructure — arranged so dependencies go one way. |
+| **Dependency rule** | Source code dependencies point only inward, toward the business rules; the core never names frameworks, databases or delivery code. |
+| **Hexagonal architecture (ports and adapters)** | An application core that talks to the outside only through ports it owns, with adapters translating to each technology. |
+| **Port** | An interface (or function type) owned by the core, named for what the core needs: "store appointments", "check a clinician's calendar". |
+| **Adapter** | Code that connects a port to a technology — a REST controller, a JDBC repository, an HTTP client. |
+| **Driving / driven side** | Driving adapters call the core (controllers, listeners, tests); driven adapters are called by it through ports (databases, other services). |
+| **Composition root** | The one place at the edge of the application that creates the adapters and wires them to the core. |
 
 ## 🔧 Technical terms
 

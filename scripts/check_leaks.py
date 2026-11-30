@@ -73,6 +73,15 @@ ALLOWED_DOMAINS = {
     "kotlinlang.org",
     "docs.oracle.com",
     "openjdk.org",
+    "alistair.cockburn.us",
+    "herbertograca.com",
+    "blog.cleancoder.com",
+    "jeffreypalermo.com",
+    "blog.ploeh.dk",
+    "www.destroyallsoftware.com",
+    "martinfowler.com",
+    "www.archunit.org",
+    "docs.konsist.lemonappdev.com",
 }
 URL = re.compile(r"https?://([a-zA-Z0-9.\-]+)")
 EMAIL = re.compile(r"[a-zA-Z0-9._%+\-]+@([a-zA-Z0-9.\-]+\.[a-zA-Z]{2,})")

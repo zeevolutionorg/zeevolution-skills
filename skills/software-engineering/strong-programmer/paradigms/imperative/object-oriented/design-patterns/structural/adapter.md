@@ -93,6 +93,8 @@ public final class OrbitraAddressLookup implements AddressLookup {
 
 [Bridge](bridge.md) has a similar shape but is designed up front so two sides can vary; an adapter reconciles two interfaces that already exist. A [Decorator](decorator.md) keeps the interface and adds behavior, and a [Proxy](proxy.md) keeps it and controls access. A [Facade](facade.md) defines a new, simpler interface over several objects instead of matching an existing one.
 
+Ports and Adapters applies this pattern at the boundary of a whole application: [layers and hexagonal architecture](../../../../../practices/layers-and-hexagonal/README.md).
+
 ## Source
 
 GoF, *Design Patterns*, Ch. 4, Adapter, p. 139.

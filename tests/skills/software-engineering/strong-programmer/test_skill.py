@@ -734,3 +734,65 @@ def test_router_links_tidy_first():
 
 def test_map_marks_tidy_first_detailed():
     assert re.search(rf"^- ✅ \[Tidy First\]\({TF}/README.md\)", MAP, re.M)
+
+
+LH = "practices/layers-and-hexagonal"
+
+
+def test_layers_readme_headings():
+    assert headings(read(f"{LH}/README.md")) == [
+        "Layers",
+        "The dependency rule",
+        "Ports and adapters",
+        "Driving and driven sides",
+        "Composition root",
+        "How many ports",
+        "What crosses a boundary",
+        "Variants",
+        "Signals it's overkill",
+        "Review checklist",
+        "Sources",
+    ]
+
+
+def test_layers_in_every_approach():
+    text = read(f"{LH}/paradigms.md")
+    assert headings(text) == APPROACHES + ["Sources"]
+    rows = table_rows(text.split("\n## ", 1)[0])
+    assert rows[0] == "| Approach | Core | Port | Driving adapter | Driven adapter | Wiring |"
+    assert [row.split("|")[1].strip() for row in rows[1:]] == APPROACHES
+
+
+def test_layers_in_kotlin_and_java_headings():
+    assert headings(read(f"{LH}/in-kotlin-and-java.md")) == [
+        "Module layout",
+        "Visibility",
+        "Enforcing the boundaries",
+        "Wiring",
+        "Persistence and transport types",
+        "Kotlin",
+        "Java",
+        "Sources",
+    ]
+
+
+def test_router_links_layers():
+    assert f"({LH}/README.md)" in TEXT
+
+
+def test_map_marks_layers_detailed():
+    assert re.search(rf"^- ✅ \[Layers and hexagonal architecture\]\({LH}/README.md\)", MAP, re.M)
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        f"{OO}/principles.md",
+        f"{OO}/domain-driven-design.md",
+        f"{DP}/structural/adapter.md",
+        f"{TF}/README.md",
+        f"{TF}/managing.md",
+    ],
+)
+def test_related_nodes_link_layers(path):
+    assert "layers-and-hexagonal/README.md" in read(path)

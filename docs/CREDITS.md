@@ -30,6 +30,9 @@ These skills share my own experience leading and growing technologists. They als
 | *Java Concurrency in Practice* | Brian Goetz et al. (Addison-Wesley) | Parallel-approach fundamentals in strong-programmer |
 | *Tidy First?* | Kent Beck (O'Reilly) | strong-programmer's Tidy First practice |
 | *Structured Design* | Edward Yourdon, Larry L. Constantine (Prentice Hall) | Coupling in strong-programmer's Tidy First practice |
+| *Hexagonal Architecture Explained* | Alistair Cockburn, Juan Manuel Garrido de Paz | Layers and hexagonal architecture in strong-programmer |
+| *Clean Architecture* | Robert C. Martin (Prentice Hall) | The dependency rule in strong-programmer |
+| *Growing Object-Oriented Software, Guided by Tests* | Steve Freeman, Nat Pryce (Addison-Wesley) | Testing through ports in strong-programmer |
 
 ## 🧠 Ideas and frameworks
 
@@ -48,6 +51,11 @@ These skills share my own experience leading and growing technologists. They als
 | 📈 Laws of software evolution | M. M. Lehman (1980) | Why a second mechanism adds complexity, in strong-programmer |
 | 🧷 Hyrum's law | Hyrum Wright (hyrumslaw.com) | Observable behavior as a contract in strong-programmer |
 | 🧹 Tidy First? reading notes | Paweł Kardaś (github.com/pkardas/notes) | Chapter reminders for the Tidy First practice |
+| ⬡ Hexagonal architecture | Alistair Cockburn (alistair.cockburn.us) | Ports and adapters in strong-programmer |
+| 🧅 Onion architecture | Jeffrey Palermo (jeffreypalermo.com) | Layer variants |
+| 🧭 Explicit architecture | Herberto Graça (herbertograca.com) | Driving vs driven adapters; combining the variants |
+| λ Functional core, imperative shell | Gary Bernhardt (destroyallsoftware.com); Mark Seemann (blog.ploeh.dk) | Layers in functional code |
+| 🍰 Presentation–domain–data layering | Martin Fowler (martinfowler.com) | Logical layers vs tiers |
 
 ## 🧰 Repository shape
 

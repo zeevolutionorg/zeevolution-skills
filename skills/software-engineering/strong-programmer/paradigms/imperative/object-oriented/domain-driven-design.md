@@ -68,7 +68,7 @@ class Order(val id: OrderId) {
 }
 ```
 
-**Repositories.** The interface lives with the domain and speaks its language; the JPA or JDBC implementation lives outside it, and the domain never imports it. Extending a framework repository (`JpaRepository<OrderEntity, UUID>`) inside the domain leaks persistence into it — keep it behind your own interface. Where each piece goes is the subject of layers and hexagonal architecture, planned for a later version of this map.
+**Repositories.** The interface lives with the domain and speaks its language; the JPA or JDBC implementation lives outside it, and the domain never imports it. Extending a framework repository (`JpaRepository<OrderEntity, UUID>`) inside the domain leaks persistence into it — keep it behind your own interface. A repository is a driven port: see [layers and hexagonal architecture](../../../practices/layers-and-hexagonal/README.md).
 
 ```kotlin
 interface OrderRepository {

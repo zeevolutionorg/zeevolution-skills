@@ -34,7 +34,7 @@ The knowledge is a tree: paradigm → approach → topic, with languages across 
    - **Language and version**, from the build files ([`languages/README.md`](languages/README.md)). Never suggest a feature newer than the project's version.
    - **Paradigm and approach** ([`paradigms/README.md`](paradigms/README.md)). Code mixes approaches: name the dominant one per area and judge each area by its own standards.
    - **The project's checks and CI** ([`practices/validating-work.md`](practices/validating-work.md)).
-   - **The layers**: where the application core is and which adapters surround it. Domain rules never import frameworks, databases or transport code; dependencies point toward the core.
+   - **The layers** ([`practices/layers-and-hexagonal/README.md`](practices/layers-and-hexagonal/README.md)): where the application core is and which adapters surround it. Domain rules never import frameworks, databases or transport code; dependencies point toward the core.
    - **The codebase's conventions** ([`practices/existing-codebase.md`](practices/existing-codebase.md)): reuse its precedents for this change, except debt and hazards; don't add a second way.
 3. **Load the branch.** Open the matching map nodes. For a 🔜 node, use general knowledge and list it under **Not covered yet**.
 4. **Tidy First.** Before changing behavior, ask whether a small structural tidying makes the change easier — first, after, later or never ([`practices/tidy-first/README.md`](practices/tidy-first/README.md)). Keep structure and behavior changes in separate commits and separate findings.
