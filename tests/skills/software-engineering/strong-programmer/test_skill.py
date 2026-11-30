@@ -411,6 +411,15 @@ def test_oo_files_link_the_existing_codebase_practice(path):
     assert "../../../practices/existing-codebase.md" in {link.split("#")[0] for link in relative_links(SKILL / path)}
 
 
+def test_fixing_a_smell_is_a_refactor_commit():
+    assert "`refactor:`" in section(read(f"{OO}/code-smells.md"), "How to use this list")
+
+
+def test_renaming_a_published_type_is_a_breaking_change():
+    named = section(read(f"{OO}/pattern-misuse.md"), "Named like a pattern but isn't")
+    assert "`refactor!:`" in named and "BREAKING CHANGE" in named
+
+
 def test_fit_check_is_numbered():
     steps = re.findall(r"^\d\. ", section(read(f"{OO}/pattern-misuse.md"), "How to check a pattern fits"), re.M)
     assert len(steps) >= 5

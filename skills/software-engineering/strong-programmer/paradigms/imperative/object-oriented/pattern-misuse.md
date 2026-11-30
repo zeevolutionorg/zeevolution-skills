@@ -83,7 +83,7 @@ The cost is the same each time: more types to read, "go to implementation" landi
 
 ## Absorbed by the language
 
-Kotlin and modern Java build several patterns in. In new code, where the language gives you the pattern, the hand-written GoF structure is noise; on a version without the feature, the hand-written pattern is correct — don't flag it. Where the codebase already uses the hand-written form consistently, it's a convention: follow it in new code, and propose the language feature as its own change across the area, not one class at a time ([conventions, accidents and debt](../../../practices/existing-codebase.md#conventions-accidents-and-debt)).
+Kotlin and modern Java build several patterns in. In new code, where the language gives you the pattern, the hand-written GoF structure is noise; on a version without the feature, the hand-written pattern is correct — don't flag it. Where the codebase already uses the hand-written form consistently, it's a convention: follow it in new code, and propose the language feature as its own `refactor:` change across the area, not one class at a time ([conventions, accidents and debt](../../../practices/existing-codebase.md#conventions-accidents-and-debt)).
 
 | Pattern | Kotlin | Java |
 |---|---|---|
@@ -105,7 +105,7 @@ Two names cover different ideas than GoF's. The fluent builder common in Java co
 
 ## Named like a pattern but isn't
 
-A pattern's name in a class name is a promise to the reader. When the code doesn't keep it, rename the class or change the code.
+A pattern's name in a class name is a promise to the reader. When the code doesn't keep it, rename the class or change the code. A rename is a `refactor:` commit; when the type is part of a published API — a library, a client other teams compile against — it breaks callers, so mark it `refactor!:` with a `BREAKING CHANGE:` footer saying what to rename ([commit messages](../../../practices/pull-requests.md#commit-messages-and-titles)).
 
 | Name | What it really is | Honest name or fix |
 |---|---|---|

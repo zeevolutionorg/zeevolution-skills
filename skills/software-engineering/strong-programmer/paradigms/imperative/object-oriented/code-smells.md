@@ -10,7 +10,7 @@ Surface signs that a design may be making change harder: Fowler and Beck's 24 sm
 - **Name the refactoring.** Use the catalog name (Extract Function, Move Function…) and say where it applies, so the author knows the move, not just the complaint.
 - **One finding per smell instance**, with file and line.
 - **Label by cost.** Style-level smells — naming, comments, small duplication — are `nit:`. A smell that makes the change in hand harder is a `suggestion:`. It is a blocker or a major only when it hides a bug, breaks an invariant — such as mutable state shared between threads — or adds a second way to do something the codebase already does.
-- **Keep it structural.** Fixing a smell is a tidying: a separate commit from the behavior change, and often a separate PR.
+- **Keep it structural.** Fixing a smell is a tidying: a separate `refactor:` commit from the `feat:` or `fix:` behavior change, and often a separate PR ([commit messages](../../../practices/pull-requests.md#commit-messages-and-titles)).
 
 ## Smells
 
