@@ -144,7 +144,7 @@ Every skill that creates documents ends with something you can use, in this orde
 |---|---|---|
 | 🏛️ [create-adr](skills/software-engineering/create-adr/SKILL.md) | 🤖 automatic — or type `/create-adr` | Writes an **Architecture Decision Record** — the *why* behind a technical decision — from a shipped spec + plan, merged PRs, an interview, or by superseding an older one |
 | 🤝 [service-handoff](skills/software-engineering/service-handoff/SKILL.md) | ⌨️ you run it | Builds a **service-ownership handoff**: stakeholders, recent changes, open PRs, observability baseline, and checklists for the incoming team |
-| 💪 [strong-programmer](skills/software-engineering/strong-programmer/SKILL.md) | 🤖 automatic — or type `/strong-programmer` | **Develops a task, reviews code or reviews a pull request** — after orienting on the paradigm, the language version, the layers and the project's checks; pull-request habits and self-validation built in |
+| 💪 [strong-programmer](skills/software-engineering/strong-programmer/SKILL.md) | 🤖 automatic — or type `/strong-programmer` | **Develops a task, reviews code or reviews a pull request** — after orienting on the paradigm, the language version, the layers and the project's checks; pull-request habits, self-validation and respect for the existing codebase built in |
 
 📘 **Docs:** [software engineering guide](docs/software-engineering/README.md)
 
@@ -178,7 +178,7 @@ Every category ships a **Manual Kit** per language in each release: its template
 | Category | Kit | First time | Guides |
 |---|---|---|---|
 | 🌱 Career management | `career-management-kit-en.zip` · `career-management-kit-pt-BR.zip` | ⏱️ 20–30 min (≈10 min per next person) | [English](docs/MANUAL.md) · [Português](docs/MANUAL.pt-BR.md) |
-| 🛠️ Software engineering | The ADR and handoff templates are plain Markdown in the repo; strong-programmer's practices (pull requests, validating your work) read fine on their own | ⏱️ minutes | [Guide](docs/software-engineering/README.md) |
+| 🛠️ Software engineering | The ADR and handoff templates are plain Markdown in the repo; strong-programmer's practices (pull requests, validating your work, working in an existing codebase) read fine on their own | ⏱️ minutes | [Guide](docs/software-engineering/README.md) |
 | 🔭 Next categories | ⏳ coming soon | — | — |
 
 ## ✅ Quality
@@ -189,7 +189,7 @@ Every proposed change is checked automatically before it's accepted. This is cal
 |---|---|
 | 📝 The text and code follow the same style | Documents and skills stay consistent and readable |
 | 🌎 English and Portuguese versions have the same sections | No language gets left behind |
-| 🧪 About 520 automated tests pass — from single functions to building 32 complete career hubs | The toolkit keeps working after every change |
+| 🧪 About 530 automated tests pass — from single functions to building 32 complete career hubs | The toolkit keeps working after every change |
 | 📊 The spreadsheet's formulas still calculate the right results | Scores, gaps and readiness are correct |
 | 🕵️ Personal emails, private links, document metadata, and committed secrets stay out | Safe to share |
 

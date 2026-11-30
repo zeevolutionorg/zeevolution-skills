@@ -95,6 +95,10 @@ The shared language for skills, templates and docs. Use these words — don't in
 | **Map status** | How deep a map node goes: ✅ detailed, 🌱 fundamentals only, 🔜 planned; — in the language matrix means not applicable. |
 | **Stacked PRs** | Pull requests built on top of each other and reviewed bottom-up. Keep the stack at most 3 or 4 deep, the upper ones in draft. |
 | **Draft PR** | A pull request opened while work continues, so CI runs early; reviewers aren't asked yet. |
+| **Characterization test** | A test that records what code does today, odd parts included, so a change can't alter it unnoticed. |
+| **Precedent** | A place in the codebase that already makes the same kind of change you're about to make; you read it and follow it. |
+| **Branch by abstraction** | Replacing an old mechanism inside a codebase: put the new one behind the interface callers already use, move callers over in small steps, then delete the old one. |
+| **Strangler fig** | The same idea at the scale of a whole system: new code grows around the old system, taking over piece by piece, until the old one can be switched off. |
 
 ## 🔧 Technical terms
 

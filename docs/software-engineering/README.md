@@ -57,6 +57,7 @@ Develops a task, reviews existing code or reviews a pull request — and orients
 | 🗺️ **Knowledge map** | Paradigms → approaches → topics, with languages across them and practices for any paradigm ([map](../../skills/software-engineering/strong-programmer/map.md)) |
 | 📏 **Pull-request habits** | Small, sliced, stacked at most 3 or 4 deep, opened as drafts, described for a reviewer with no context; reviews that block only on must-fix items |
 | ✅ **Validates its own work** | Runs what CI runs, follows the PR's checks to green, and says what it couldn't run |
+| 🧩 **Fits the codebase** | Finds precedents and reuses the codebase's patterns instead of adding a second way; changes legacy code safely (Chesterton's fence, characterization tests, seams, migrating with a plan) |
 
 It steps in on its own when you ask for a review or an implementation. You can also call it:
 
@@ -72,7 +73,7 @@ It steps in on its own when you ask for a review or an implementation. You can a
 | Object-oriented: principles, smells, pattern misuse, DDD building blocks | 🔜 |
 | Design patterns (the 23 GoF patterns) | 🔜 |
 | Kotlin and Java | 🌱 the approaches each supports, and version detection |
-| Pull requests, validating your work | ✅ |
+| Pull requests, validating your work, working in an existing codebase | ✅ |
 | Tidy First | 🔜 short rule in the router |
 | Layers and hexagonal architecture | 🔜 short rule in the router |
 

@@ -106,6 +106,18 @@ def test_review_verdicts_and_labels(term):
             "practices/validating-work.md",
             ["Find the project's checks", "Run them locally", "Follow the pull request's CI", "Report what you ran"],
         ),
+        (
+            "practices/existing-codebase.md",
+            [
+                "Read before you write",
+                "Conventions, accidents and debt",
+                "Extend, don't fork",
+                "When the existing way is the problem",
+                "Legacy code",
+                "Applying it in each mode",
+                "Sources",
+            ],
+        ),
     ],
 )
 def test_practice_headings(path, expected):
@@ -147,6 +159,31 @@ def test_opens_pull_requests_as_drafts(path):
 
 def test_follows_the_pull_requests_ci():
     assert "gh pr checks" in read("practices/validating-work.md")
+
+
+@pytest.mark.parametrize(
+    "phrase",
+    [
+        "precedent",
+        "second way",
+        "Chesterton",
+        "characterization test",
+        "seam",
+        "branch by abstraction",
+        "strangler fig",
+        "lava flow",
+    ],
+)
+def test_existing_codebase_rules(phrase):
+    assert phrase.lower() in read("practices/existing-codebase.md").lower()
+
+
+@pytest.mark.parametrize(
+    "path, link",
+    [("SKILL.md", "practices/existing-codebase.md"), ("languages/README.md", "../practices/existing-codebase.md")],
+)
+def test_links_the_existing_codebase_practice(path, link):
+    assert link in relative_links(SKILL / path)
 
 
 @pytest.mark.parametrize("approach", APPROACHES)

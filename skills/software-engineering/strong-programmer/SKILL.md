@@ -4,12 +4,13 @@ description: >-
   Strong-programmer knowledge for writing and reviewing code: programming paradigms and approaches,
   object-oriented design, design patterns and their misuse, Kotlin and Java idioms for the project's
   version, software layers and hexagonal architecture, pull-request habits, validating your own work,
-  and Tidy First. Use when implementing or refactoring a task, opening or reviewing a pull request /
-  diff, reviewing existing code, choosing between paradigms or patterns, questioning whether a pattern
-  fits, deciding where code belongs, spotting code smells or SOLID violations, or deciding whether to
-  tidy code before, after or instead of a change. Triggers: "review this PR", "code review",
-  "implement", "refactor", "open a PR", "design pattern", "SOLID", "code smell", "architecture",
-  "layers", "hexagonal", "ports and adapters", "Kotlin idiom", "Java version", "tidy first".
+  and Tidy First. Use when implementing or refactoring a task in an existing or legacy codebase, opening or
+  reviewing a pull request / diff, reviewing existing code, choosing between paradigms or patterns,
+  questioning whether a pattern fits, deciding where code belongs, spotting code smells or SOLID
+  violations, or deciding whether to tidy code before, after or instead of a change. Triggers:
+  "review this PR", "code review", "implement", "refactor", "modernize", "legacy code", "open a PR", "design pattern",
+  "SOLID", "code smell", "architecture", "layers", "hexagonal", "ports and adapters", "Kotlin idiom",
+  "Java version", "tidy first".
 ---
 
 # strong-programmer
@@ -28,18 +29,18 @@ The knowledge is a tree: paradigm → approach → topic, with languages across 
 
 ## Steps
 
-1. **Pick the mode.** Infer it; ask only when genuinely unclear.
-2. **Orient before judging.** Before any finding or new code, establish and state:
+1. **Pick the mode.** Infer it; ask only when unclear.
+2. **Orient before judging.** Before any finding or new code, state:
    - **Language and version**, from the build files ([`languages/README.md`](languages/README.md)). Never suggest a feature newer than the project's version.
    - **Paradigm and approach** ([`paradigms/README.md`](paradigms/README.md)). Code mixes approaches: name the dominant one per area and judge each area by its own standards.
    - **The project's checks and CI** ([`practices/validating-work.md`](practices/validating-work.md)).
    - **The layers**: where the application core is and which adapters surround it. Domain rules never import frameworks, databases or transport code; dependencies point toward the core.
-   - **The codebase's conventions**: follow them unless they are the problem.
+   - **The codebase's conventions** ([`practices/existing-codebase.md`](practices/existing-codebase.md)): reuse its precedents for this change, except debt and hazards; don't add a second way.
 3. **Load the branch.** Open the matching map nodes. For a 🔜 node, use general knowledge and list it under **Not covered yet**.
 4. **Tidy First.** Before changing behavior, ask whether a small structural tidying makes the change easier. Keep structure and behavior changes in separate commits and separate findings.
 5. **Do the work.**
-   - `develop`: slice the change into PR-sized steps ([`practices/pull-requests.md`](practices/pull-requests.md)); choose the approach that fits the problem; put new code in the right layer; use a pattern only when the problem matches its intent; use the detected version's idioms; write tests.
-   - `review-pr`: size first — over 2,000 changed lines, ask for a split instead of skimming. Then bugs, design (including dependency direction) and tests before anything else; leave style to linters; check CI.
+   - `develop`: slice the change into PR-sized steps ([`practices/pull-requests.md`](practices/pull-requests.md)); choose the approach that fits the problem; put new code in the right layer; reuse the codebase's patterns; add a pattern only when the problem matches its intent; use the codebase's idioms, within the detected version; write tests.
+   - `review-pr`: size first — over 2,000 changed lines, ask for a split instead of skimming. Then bugs, design (dependency direction, fit with the codebase) and tests before anything else; leave style to linters; check CI.
    - `review-code`: start where the risk is — entry points, the most-changed files, what the user named.
 6. **Validate.** In `develop`, run what CI runs, locally, then follow your PR's checks to green; never report done on red or unverified checks. In reviews, report the CI status and run what you can; the author fixes their own PR. Say what couldn't run and why.
 7. **Report.** Use the shapes below.
@@ -58,7 +59,7 @@ The knowledge is a tree: paradigm → approach → topic, with languages across 
 **Develop:**
 
 1. **The change** — sliced into PRs that each make sense alone.
-2. **Design choices** — approach and patterns, with the map node behind each.
+2. **Design choices** — approach, patterns and precedents followed, with the map node behind each.
 3. **Tidyings** — in their own commits.
 4. **Validation** — commands run and results, CI status, what couldn't run here.
 5. **PR description** — what changed, why, how you tested it, where to start reading. Open it as a draft.

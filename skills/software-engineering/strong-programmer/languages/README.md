@@ -1,6 +1,6 @@
 # Languages
 
-Each language supports one or more approaches. Detect the language **and its version** before suggesting anything: a feature the project can't compile is not a fix.
+Each language supports one or more approaches. Detect the language **and its version** before suggesting anything: a feature the project can't compile is not a fix. The version sets what compiles; the codebase sets what fits — prefer the idioms it already uses ([working in an existing codebase](../practices/existing-codebase.md)).
 
 | Language | Approaches | Version from | Details |
 |---|---|---|---|

@@ -19,6 +19,9 @@ These skills share my own experience leading and growing technologists. They als
 | *The Manager's Path* | Camille Fournier (O'Reilly) | 1:1s and the leader's role in growth |
 | *An Elegant Puzzle: Systems of Engineering Management* | Will Larson (lethain.com) | Systems thinking for teams and careers |
 | *Kotlin in Action*, 1st edition | Dmitry Jemerov, Svetlana Isakova (Manning) | Kotlin idioms in strong-programmer |
+| *Working Effectively with Legacy Code* | Michael Feathers (Prentice Hall) | Legacy code in strong-programmer |
+| *The Pragmatic Programmer* | Andrew Hunt, David Thomas (Addison-Wesley) | Software entropy in strong-programmer |
+| *AntiPatterns* | William J. Brown, Raphael Malveau, Hays McCormick, Thomas Mowbray (Wiley) | The lava flow in strong-programmer |
 
 ## 🧠 Ideas and frameworks
 
@@ -30,6 +33,11 @@ These skills share my own experience leading and growing technologists. They als
 | 🧭 Programming paradigms | GeeksforGeeks, "Introduction of Programming Paradigms" (geeksforgeeks.org) | strong-programmer's paradigm overview |
 | 🟣 Kotlin release notes | JetBrains, "What's new in Kotlin" (kotlinlang.org) | Kotlin version checks in strong-programmer |
 | ☕ Java SE documentation and JEPs | Oracle (docs.oracle.com), OpenJDK (openjdk.org) | Java version checks in strong-programmer |
+| 🌳 Strangler fig | Martin Fowler, "Strangler Fig Application", 2004, renamed 2019 (martinfowler.com) | Migrating in strong-programmer |
+| 🔀 Branch by abstraction | Paul Hammant (2007); Martin Fowler, "Branch By Abstraction" (martinfowler.com) | Migrating in strong-programmer |
+| 🚧 Chesterton's fence | G. K. Chesterton, *The Thing* (1929) | Legacy code in strong-programmer |
+| 📈 Laws of software evolution | M. M. Lehman (1980) | Why a second mechanism adds complexity, in strong-programmer |
+| 🧷 Hyrum's law | Hyrum Wright (hyrumslaw.com) | Observable behavior as a contract in strong-programmer |
 
 ## 🧰 Repository shape
 
