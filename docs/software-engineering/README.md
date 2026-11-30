@@ -56,6 +56,7 @@ Develops a task, reviews existing code or reviews a pull request — and orients
 | 🔀 **Three modes** | `develop` · `review-code` · `review-pr` |
 | 🗺️ **Knowledge map** | Paradigms → approaches → topics, with languages across them and practices for any paradigm ([map](../../skills/software-engineering/strong-programmer/map.md)) |
 | 📏 **Pull-request habits** | Small, sliced, stacked at most 3 or 4 deep, opened as drafts, described for a reviewer with no context; reviews that block only on must-fix items |
+| 📝 **Conventional Commits** | Every commit message and PR title follows [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/#specification) by default — unless you ask for another format, or the repository enforces one |
 | ✅ **Validates its own work** | Runs what CI runs, follows the PR's checks to green, and says what it couldn't run |
 | 🧩 **Fits the codebase** | Finds precedents and reuses the codebase's patterns instead of adding a second way; changes legacy code safely (Chesterton's fence, characterization tests, seams, migrating with a plan) |
 

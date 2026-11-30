@@ -1,14 +1,14 @@
 ---
 name: strong-programmer
 description: >-
-  Strong-programmer knowledge for writing and reviewing code: programming paradigms and approaches,
-  object-oriented design, design patterns and their misuse, Kotlin and Java idioms for the project's
-  version, software layers and hexagonal architecture, pull-request habits, validating your own work,
-  and Tidy First. Use when implementing or refactoring a task in an existing or legacy codebase, opening or
-  reviewing a pull request / diff, reviewing existing code, choosing between paradigms or patterns,
-  questioning whether a pattern fits, deciding where code belongs, spotting code smells or SOLID
-  violations, or deciding whether to tidy code before, after or instead of a change. Triggers:
-  "review this PR", "code review", "implement", "refactor", "modernize", "legacy code", "open a PR", "design pattern",
+  Knowledge for writing and reviewing code: programming paradigms and approaches, object-oriented
+  design, design patterns and their misuse, Kotlin and Java idioms for the project's version, layers
+  and hexagonal architecture, pull-request habits and Conventional Commits, validating your own work,
+  and Tidy First. Use when implementing or refactoring a task in an existing or legacy codebase,
+  opening or reviewing a pull request / diff, reviewing existing code, choosing between paradigms or
+  patterns, deciding where code belongs, spotting code smells or SOLID violations, or deciding whether
+  to tidy code before, after or instead of a change. Triggers: "review this PR", "code review",
+  "implement", "refactor", "modernize", "legacy code", "open a PR", "commit message", "design pattern",
   "SOLID", "code smell", "architecture", "layers", "hexagonal", "ports and adapters", "Kotlin idiom",
   "Java version", "tidy first".
 ---
@@ -39,10 +39,10 @@ The knowledge is a tree: paradigm → approach → topic, with languages across 
 3. **Load the branch.** Open the matching map nodes. For a 🔜 node, use general knowledge and list it under **Not covered yet**.
 4. **Tidy First.** Before changing behavior, ask whether a small structural tidying makes the change easier. Keep structure and behavior changes in separate commits and separate findings.
 5. **Do the work.**
-   - `develop`: slice the change into PR-sized steps ([`practices/pull-requests.md`](practices/pull-requests.md)); choose the approach that fits the problem; put new code in the right layer; reuse the codebase's patterns; add a pattern only when the problem matches its intent; use the codebase's idioms, within the detected version; write tests.
+   - `develop`: slice the change into PR-sized steps ([`practices/pull-requests.md`](practices/pull-requests.md)); choose the approach that fits the problem; put new code in the right layer; reuse the codebase's patterns; add a pattern only when the problem matches its intent; use the codebase's idioms, within the detected version; write tests; use Conventional Commits.
    - `review-pr`: size first — over 2,000 changed lines, ask for a split instead of skimming. Then bugs, design (dependency direction, fit with the codebase) and tests before anything else; leave style to linters; check CI.
    - `review-code`: start where the risk is — entry points, the most-changed files, what the user named.
-6. **Validate.** In `develop`, run what CI runs, locally, then follow your PR's checks to green; never report done on red or unverified checks. In reviews, report the CI status and run what you can; the author fixes their own PR. Say what couldn't run and why.
+6. **Validate.** In `develop`, run what CI runs, then follow your PR's checks to green; never report done on red or unverified checks. In reviews, report the CI status and run what you can; the author fixes their own PR. Say what couldn't run and why.
 7. **Report.** Use the shapes below.
 
 ## Report
@@ -62,5 +62,5 @@ The knowledge is a tree: paradigm → approach → topic, with languages across 
 2. **Design choices** — approach, patterns and precedents followed, with the map node behind each.
 3. **Tidyings** — in their own commits.
 4. **Validation** — commands run and results, CI status, what couldn't run here.
-5. **PR description** — what changed, why, how you tested it, where to start reading. Open it as a draft.
+5. **PR description** — title, what changed, why, how you tested it, where to start reading. Open it as a draft.
 6. **Not covered yet** — 🔜 nodes and unlisted languages this change touched.

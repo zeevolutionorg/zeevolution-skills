@@ -41,7 +41,7 @@ When you can't tell which kind it is, ask. In a report, say which kind you assum
 One way to do a thing, even an old one, beats two ways. Each parallel mechanism — a second error contract, a second client for the same service, a second registry, a second test style — makes readers learn both and callers translate between them. It usually ends half-migrated: the old code stays because nobody owns removing it, and the new code stays because something now depends on it. What's left behind hardens into a lava flow: code nobody dares remove.
 
 - Add an implementation to the existing abstraction before adding an abstraction: a class behind the existing interface, an enum constant, a handler in the existing registry.
-- Match the neighbors: structure, names, error handling, logging, test style.
+- Match the neighbors: structure, names, error handling, logging, test style. One exception: commit messages and PR titles follow [Conventional Commits](pull-requests.md#commit-messages-and-titles) by default, even where the history doesn't, unless the user asks otherwise or the repository enforces another format.
 - Keep the codebase's idioms. The language version says what compiles; the codebase says what fits. A newer idiom in one file is a second style — adopt it across an area deliberately, as its own change.
 - A new library or framework for a job the codebase already does is a team decision, not part of a feature.
 - The codebase's mechanism is often already the pattern: an interface with one implementation per case, picked from a registry, is Strategy. Before adding a pattern, look for the codebase's version of it.
@@ -100,7 +100,7 @@ Sometimes the codebase's way is what's wrong. Pick the cheapest option that work
 
 1. **Work within it and record the problem** — a follow-up issue, or a review finding. Most changes stop here. Recording it boards up the broken window; copying it breaks another.
 2. **Contain it**: wrap the bad part behind a seam your new code calls, so it doesn't spread.
-3. **Fix it in place**, everywhere it appears, as its own behavior-preserving change — before or after the feature, never mixed into it.
+3. **Fix it in place**, everywhere it appears, as its own behavior-preserving `refactor:` change — before or after the feature, never mixed into it.
 4. **Migrate deliberately** when it's too big for one change: agree on the target with the team (an ADR, or an issue with an owner), put the new way behind the interface callers already use, move callers over in small PRs, and delete the old way at the end. Inside a codebase this is branch by abstraction; at the scale of a whole system, the strangler fig.
 
 Never introduce a new way for one case and leave "we'll move the rest later" without an owner and a plan.
@@ -110,7 +110,7 @@ Never introduce a new way for one case and leave "we'll move the rest later" wit
 Old code that works carries knowledge nobody wrote down. Change it carefully:
 
 - **Chesterton's fence.** Before removing or simplifying something that looks pointless — a strange check, a retry, a sleep, a special case — find out why it's there: `git log -L` or `git blame`, the linked ticket, the tests, the comments, the people. Remove it only when you know why it's there and that the reason no longer holds, and say what you found.
-- **Pin behavior first.** Feathers defines legacy code as code without tests. Before changing it, write characterization tests that record what it does today, odd parts included. Changing an odd behavior is a behavior change: its own commit, its own test, called out in the PR.
+- **Pin behavior first.** Feathers defines legacy code as code without tests. Before changing it, write characterization tests that record what it does today, odd parts included. Changing an odd behavior is a behavior change: its own `fix:` commit, its own test, called out in the PR.
 - **Change at a seam.** A seam is a place where behavior can change without editing the tangled code: a constructor parameter, an interface, an overridable method. Put new behavior in a new method or class the old code calls (sprout), or wrap the old call (wrap), instead of growing the tangled method.
 - **Keep the diff proportional.** Unrelated cleanup goes in its own commits, ideally its own PR; a rewrite is never a side effect of a feature. Big-bang rewrites of working systems rarely pay off; replace in slices.
 - **Observable behavior is a contract.** With enough callers, someone depends on behavior nobody documented — an error message, an ordering, a timing (Hyrum's law). Treat it as a contract until you've shown nobody relies on it.

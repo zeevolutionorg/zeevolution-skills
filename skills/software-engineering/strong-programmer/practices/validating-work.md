@@ -10,7 +10,8 @@ Don't claim it works until you've seen it work. Run what the project's CI runs â
 | `Makefile`, `justfile`, `Taskfile.yml` | Shortcuts that bundle the checks (`make check`, `make test`) |
 | `build.gradle.kts`, `pom.xml` | `./gradlew check`, `test`, `ktlintCheck`, `detekt`; `mvn verify` |
 | `package.json` | `scripts` such as `lint`, `test`, `build` |
-| `.pre-commit-config.yaml`, `.husky/` | Checks that run before every commit |
+| `.pre-commit-config.yaml`, `.husky/` | Checks that run before every commit, and commit-msg hooks that check the message format |
+| `commitlint.config.*`, `.commitlintrc*` | A commit format the repository enforces; without one, write [Conventional Commits](pull-requests.md#commit-messages-and-titles) |
 | `CONTRIBUTING.md`, `README.md`, `AGENTS.md` | What the project asks contributors to run |
 
 CI is the source of truth: when the Makefile and the CI workflow disagree, run what CI runs â€” and mention the gap.

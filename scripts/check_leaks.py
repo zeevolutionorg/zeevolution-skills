@@ -69,6 +69,7 @@ ALLOWED_DOMAINS = {
     "purl.org",
     "www.w3.org",
     "www.geeksforgeeks.org",
+    "www.conventionalcommits.org",
     "kotlinlang.org",
     "docs.oracle.com",
     "openjdk.org",

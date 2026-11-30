@@ -33,6 +33,7 @@ These skills share my own experience leading and growing technologists. They als
 | 🧭 Programming paradigms | GeeksforGeeks, "Introduction of Programming Paradigms" (geeksforgeeks.org) | strong-programmer's paradigm overview |
 | 🟣 Kotlin release notes | JetBrains, "What's new in Kotlin" (kotlinlang.org) | Kotlin version checks in strong-programmer |
 | ☕ Java SE documentation and JEPs | Oracle (docs.oracle.com), OpenJDK (openjdk.org) | Java version checks in strong-programmer |
+| 📝 Conventional Commits 1.0.0 | The Conventional Commits specification (conventionalcommits.org) | Commit messages and PR titles in strong-programmer |
 | 🌳 Strangler fig | Martin Fowler, "Strangler Fig Application", 2004, renamed 2019 (martinfowler.com) | Migrating in strong-programmer |
 | 🔀 Branch by abstraction | Paul Hammant (2007); Martin Fowler, "Branch By Abstraction" (martinfowler.com) | Migrating in strong-programmer |
 | 🚧 Chesterton's fence | G. K. Chesterton, *The Thing* (1929) | Legacy code in strong-programmer |

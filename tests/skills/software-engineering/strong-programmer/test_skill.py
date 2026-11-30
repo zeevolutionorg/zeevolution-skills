@@ -101,7 +101,10 @@ def test_review_verdicts_and_labels(term):
 @pytest.mark.parametrize(
     "path, expected",
     [
-        ("practices/pull-requests.md", ["When you open one", "When you review one", "Applying it in each mode"]),
+        (
+            "practices/pull-requests.md",
+            ["When you open one", "Commit messages and titles", "When you review one", "Applying it in each mode"],
+        ),
         (
             "practices/validating-work.md",
             ["Find the project's checks", "Run them locally", "Follow the pull request's CI", "Report what you ran"],
@@ -146,6 +149,23 @@ def test_pull_request_habits(rule):
 @pytest.mark.parametrize("part", ["what changed", "why", "how you tested it", "where to start reading"])
 def test_pr_description_parts(part):
     assert f"**{part}**" in read("practices/pull-requests.md")
+
+
+CONVENTIONAL_COMMITS = "https://www.conventionalcommits.org/en/v1.0.0/#specification"
+
+
+@pytest.mark.parametrize(
+    "rule",
+    [CONVENTIONAL_COMMITS, "by default", "`feat`", "`fix`", "`refactor`", "BREAKING CHANGE", "`feat(api)!:`", "squash"],
+)
+def test_conventional_commits_rules(rule):
+    commits = read("practices/pull-requests.md").split("## Commit messages and titles\n", 1)[1].split("\n## ", 1)[0]
+    assert rule in commits
+
+
+@pytest.mark.parametrize("path", ["SKILL.md", "practices/existing-codebase.md", "practices/validating-work.md"])
+def test_conventional_commits_are_the_default_everywhere(path):
+    assert "Conventional Commits" in read(path)
 
 
 def test_develop_report_lists_the_pr_description_parts():
