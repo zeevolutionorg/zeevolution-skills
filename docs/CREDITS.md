@@ -22,7 +22,7 @@ These skills share my own experience leading and growing technologists. They als
 | *Working Effectively with Legacy Code* | Michael Feathers (Prentice Hall) | Legacy code in strong-programmer |
 | *The Pragmatic Programmer* | Andrew Hunt, David Thomas (Addison-Wesley) | Software entropy in strong-programmer |
 | *AntiPatterns* | William J. Brown, Raphael Malveau, Hays McCormick, Thomas Mowbray (Wiley) | The lava flow in strong-programmer |
-| *Design Patterns: Elements of Reusable Object-Oriented Software* | Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides (Addison-Wesley) | strong-programmer's OO principles and causes of redesign |
+| *Design Patterns: Elements of Reusable Object-Oriented Software* | Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides (Addison-Wesley) | strong-programmer's OO principles and causes of redesign, and its pattern catalog |
 | *Agile Software Development: Principles, Patterns, and Practices* | Robert C. Martin (Prentice Hall) | SOLID in strong-programmer |
 | *Refactoring* (2nd edition) | Martin Fowler (Addison-Wesley) | Code smells in strong-programmer |
 | *Domain-Driven Design* | Eric Evans (Addison-Wesley) | DDD building blocks in strong-programmer |

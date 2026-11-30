@@ -14,7 +14,10 @@ What `strong-programmer` knows and how deep. Open a node only when the task need
       - ✅ [Code smells and anti-patterns](paradigms/imperative/object-oriented/code-smells.md)
       - ✅ [Pattern misuse](paradigms/imperative/object-oriented/pattern-misuse.md) — the right pattern for the wrong problem
       - ✅ [Domain-driven design building blocks](paradigms/imperative/object-oriented/domain-driven-design.md)
-      - 🔜 Design patterns: creational, structural, behavioral
+      - ✅ [Design patterns](paradigms/imperative/object-oriented/design-patterns/README.md) — the 23 GoF patterns and how to choose
+        - ✅ Creational — [Abstract Factory](paradigms/imperative/object-oriented/design-patterns/creational/abstract-factory.md) · [Builder](paradigms/imperative/object-oriented/design-patterns/creational/builder.md) · [Factory Method](paradigms/imperative/object-oriented/design-patterns/creational/factory-method.md) · [Prototype](paradigms/imperative/object-oriented/design-patterns/creational/prototype.md) · [Singleton](paradigms/imperative/object-oriented/design-patterns/creational/singleton.md)
+        - ✅ Structural — [Adapter](paradigms/imperative/object-oriented/design-patterns/structural/adapter.md) · [Bridge](paradigms/imperative/object-oriented/design-patterns/structural/bridge.md) · [Composite](paradigms/imperative/object-oriented/design-patterns/structural/composite.md) · [Decorator](paradigms/imperative/object-oriented/design-patterns/structural/decorator.md) · [Facade](paradigms/imperative/object-oriented/design-patterns/structural/facade.md) · [Flyweight](paradigms/imperative/object-oriented/design-patterns/structural/flyweight.md) · [Proxy](paradigms/imperative/object-oriented/design-patterns/structural/proxy.md)
+        - 🔜 Behavioral — Chain of Responsibility, Command, Interpreter, Iterator, Mediator, Memento, Observer, State, Strategy, Template Method, Visitor
     - 🌱 [Parallel](paradigms/imperative/parallel.md) — several steps at the same time
   - 🌱 [Declarative](paradigms/declarative/README.md) — say *what* you want; the runtime decides how
     - 🌱 [Logic](paradigms/declarative/logic.md) — facts and rules

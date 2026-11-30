@@ -579,3 +579,82 @@ def test_matrix_marks_object_oriented_detailed(lang):
     row = next((line for line in MAP.splitlines() if line.startswith((f"| 🌱 [{lang}]", f"| ✅ [{lang}]"))), None)
     assert row, f"map.md has no {lang} row in the matrix"
     assert [c.strip() for c in row.strip("|").split("|")][2] == "✅"
+
+
+DP = f"{OO}/design-patterns"
+FAMILIES = {
+    "creational": ["Abstract Factory", "Builder", "Factory Method", "Prototype", "Singleton"],
+    "structural": ["Adapter", "Bridge", "Composite", "Decorator", "Facade", "Flyweight", "Proxy"],
+    "behavioral": [
+        "Chain of Responsibility",
+        "Command",
+        "Interpreter",
+        "Iterator",
+        "Mediator",
+        "Memento",
+        "Observer",
+        "State",
+        "Strategy",
+        "Template Method",
+        "Visitor",
+    ],
+}
+SHIPPED_FAMILIES = ["creational", "structural"]
+SHIPPED = [(family, name) for family in SHIPPED_FAMILIES for name in FAMILIES[family]]
+PATTERN_HEADINGS = [
+    "Intent",
+    "Problem it solves",
+    "Signals it's the wrong problem",
+    "Structure",
+    "Consequences",
+    "Kotlin",
+    "Java",
+    "Review checklist",
+    "Related patterns",
+    "Source",
+]
+CAUSES_OF_REDESIGN = set(GOF) - {"Singleton", "Flyweight", "Interpreter", "State"}
+
+
+def pattern_path(family, name):
+    return f"{DP}/{family}/{slug(name)}.md"
+
+
+def test_families_are_the_23_gof_patterns():
+    assert sorted(n for names in FAMILIES.values() for n in names) == sorted(GOF)
+
+
+@pytest.mark.parametrize("family, name", SHIPPED)
+def test_pattern_file(family, name):
+    text = read(pattern_path(family, name))
+    assert text.startswith(f"# {name}\n")
+    assert headings(text) == PATTERN_HEADINGS
+    assert f"p. {GOF[name]}" in section(text, "Source")
+    assert "```kotlin" in section(text, "Kotlin") and "```java" in section(text, "Java")
+    assert len(re.findall(r"^- ", section(text, "Signals it's the wrong problem"), re.M)) >= 2
+    assert "pattern-misuse.md" in text
+
+
+def test_catalog_headings():
+    assert headings(read(f"{DP}/README.md")) == ["How to choose", "Catalog", "Families", "Sources"]
+
+
+@pytest.mark.parametrize("name", GOF)
+def test_catalog_lists_every_pattern(name):
+    rows = table_rows(section(read(f"{DP}/README.md"), "Catalog"))
+    assert rows[0] == "| Pattern | Family | Intent | GoF page | Status |"
+    assert any(re.match(rf"^\| \[?{re.escape(name)}\b.*\| {GOF[name]} \|", row) for row in rows), name
+
+
+@pytest.mark.parametrize("family, name", SHIPPED)
+def test_shipped_patterns_are_linked(family, name):
+    assert f"[{name}]({family}/{slug(name)}.md)" in read(f"{DP}/README.md")
+    assert f"]({pattern_path(family, name)})" in MAP
+    for lang in ("kotlin", "java"):
+        assert f"[{name}](../../{pattern_path(family, name)})" in read(f"languages/{lang}/object-oriented.md")
+    if name in CAUSES_OF_REDESIGN:
+        assert f"[{name}](design-patterns/{family}/{slug(name)}.md)" in read(f"{OO}/principles.md")
+
+
+def test_object_oriented_readme_links_the_catalog():
+    assert "(design-patterns/README.md)" in read(f"{OO}/README.md")
