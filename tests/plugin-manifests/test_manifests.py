@@ -3,9 +3,11 @@
 import json
 
 import pytest
-from helpers import ROOT
+from helpers import ROOT, load_script
 
 pytestmark = pytest.mark.contract
+
+release_notes = load_script("scripts/release_notes.py")
 
 
 def load(path):
@@ -35,3 +37,9 @@ def test_claude_skill_paths_exist():
 
 def test_cursor_points_at_skills_tree():
     assert load(".cursor-plugin/plugin.json")["skills"] == "./skills/"
+
+
+def test_changelog_has_release_notes_for_the_manifest_version():
+    version = load(".claude-plugin/plugin.json")["version"]
+    changelog = (ROOT / "docs" / "CHANGELOG.md").read_text(encoding="utf-8")
+    assert release_notes.section(changelog, version), f"docs/CHANGELOG.md: no dated section for {version}"

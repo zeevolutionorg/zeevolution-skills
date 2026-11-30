@@ -27,6 +27,7 @@ Like `src/main` ↔ `src/test` in a Java service, `tests/` mirrors the files it 
 | `scripts/check_leaks.py` | `tests/scripts/test_check_leaks.py` |
 | `scripts/check_parity.py` | `tests/scripts/test_check_parity.py` |
 | `scripts/dry_run.py` | `tests/scripts/test_dry_run.py` |
+| `scripts/release_notes.py` | `tests/scripts/test_release_notes.py` |
 | `scripts/sync_skill_assets.py` | `tests/scripts/test_sync_skill_assets.py` |
 | `scripts/validate_skills.py` | `tests/scripts/test_validate_skills.py` |
 | `Makefile` | `tests/test_makefile.py` (keeps `make check` in step with `.github/workflows/ci.yml`) |
@@ -91,7 +92,7 @@ lint ──► consistency ──► tests ──┬─► e2e ──► securit
 
 1. Re-runs the whole CI gate (`ci.yml` as a reusable workflow).
 2. Checks the tag matches the version in both plugin manifests.
-3. Builds `dist/`, leak-checks the built files, publishes the GitHub Release (Manual Kits + `.skill` files).
+3. Builds `dist/`, leak-checks the built files, publishes the GitHub Release (Manual Kits + `.skill` files) with that version's CHANGELOG section as its notes (`scripts/release_notes.py`).
 
 ### 🪝 Before every commit (`.pre-commit-config.yaml`)
 
