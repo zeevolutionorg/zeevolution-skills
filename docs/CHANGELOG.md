@@ -8,6 +8,7 @@ Each release lists, **per document**, what changed — so people using the templ
 ## 📑 Contents
 
 - [🔜 Unreleased](#-unreleased)
+- [🏷️ 0.2.0 — 2026-11-30](#️-020--2026-11-30)
 - [🏷️ 0.1.0 — 2026-11-23](#️-010--2026-11-23)
   - [✨ Added — skills](#-added--skills)
   - [🔌 Added — delivery and quality](#-added--delivery-and-quality)
@@ -17,11 +18,17 @@ Each release lists, **per document**, what changed — so people using the templ
 
 ## 🔜 Unreleased
 
+Nothing yet.
+
+## 🏷️ 0.2.0 — 2026-11-30
+
 - **Added — skill:** `software-engineering/strong-programmer` develops a task, reviews existing code or reviews a pull request, after orienting on the language version, the paradigm and approach, the layers and the project's checks. This first version ships the router, the knowledge map, overviews of the imperative and declarative paradigms, Kotlin and Java (the approaches each supports, and version detection), and three practices: pull-request habits (including Conventional Commits for every commit message and PR title, by default), validating your own work, and working in an existing codebase (reuse its patterns instead of adding a second way; change legacy code safely). Four new evals.
-- **Changed — tooling:** `make check` now runs every CI stage. Newly added: markdownlint (Node ≥ 22), the dry-run report, the release build, the leak check on `dist/` and the secret scan. actionlint, the LibreOffice tests and the secret scan (needs Go) are skipped when their tool is missing. `tests/test_makefile.py` keeps it in step with CI. The pull request template asks what changed, why, how it was tested and where to start reading.
 - **Changed — skill:** `strong-programmer` now knows the fundamentals of all six approaches (procedural, object-oriented, parallel, logic, functional, database) and object-oriented design in depth: GoF principles and the eight causes of redesign, SOLID, code smells and anti-patterns, pattern misuse (the right pattern for the wrong problem, or a second mechanism beside the codebase's own), and DDD building blocks. Fixing a smell is a `refactor:` commit, and renaming a published type is marked as a breaking change. Two new evals.
 - **Changed — skill:** `strong-programmer` knows Kotlin and Java in depth for object-oriented code: what each version added (Java 8–25, Kotlin up to 2.4), so it targets its suggestions at the project's version and treats an upgrade as the team's decision, not a review fix; the idioms and pitfalls that matter in review; and, for each of the 23 GoF patterns, how the language absorbs or simplifies it or why it stays a class-level design, while a hand-written pattern the codebase uses consistently stays its convention. A language or JDK upgrade is its own `build:` commit, and API changes Java callers feel (records, `@Jvm*` annotations) are marked as breaking. One new eval.
+- **Changed — skill:** `create-adr`. `template.md`: the PR table's link column is now a `<PR link>` placeholder instead of `[#NNNN](https://…)` (update your master copy), and the link to the Nygard template points to its new home. `SKILL.md`: the same link moved.
+- **Changed — tooling:** `make check` now runs every CI stage. Newly added: markdownlint (Node ≥ 22), the dry-run report, the release build, the leak check on `dist/` and the secret scan. actionlint, the LibreOffice tests and the secret scan (needs Go) are skipped when their tool is missing. `tests/test_makefile.py` keeps it in step with CI. The pull request template asks what changed, why, how it was tested and where to start reading.
 - **Changed — tooling:** a GitHub release's notes are now only that version's section of this changelog (`scripts/release_notes.py`), and a contract test checks that the manifests' version has a dated section.
+- **Changed — docs:** the README links the GitHub releases list (download Manual Kits and `.skill` files there) and shows the CI badge.
 
 ## 🏷️ 0.1.0 — 2026-11-23
 
