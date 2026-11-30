@@ -89,7 +89,7 @@ When the addition is a derived operation every implementation should have — `c
 
 ## Related patterns
 
-An [Adapter](adapter.md) changes an object's interface; a decorator keeps it and changes its responsibilities. A decorator looks like a [Composite](composite.md) with one child, but it adds behavior instead of aggregating. A [Proxy](proxy.md) can be built the same way and controls access instead. Strategy changes an object's internals where a decorator changes its outside; Strategy is the better choice when the component is too heavy to wrap.
+An [Adapter](adapter.md) changes an object's interface; a decorator keeps it and changes its responsibilities. A decorator looks like a [Composite](composite.md) with one child, but it adds behavior instead of aggregating. A [Proxy](proxy.md) can be built the same way and controls access instead. [Strategy](../behavioral/strategy.md) changes an object's internals where a decorator changes its outside; Strategy is the better choice when the component is too heavy to wrap.
 
 ## Source
 

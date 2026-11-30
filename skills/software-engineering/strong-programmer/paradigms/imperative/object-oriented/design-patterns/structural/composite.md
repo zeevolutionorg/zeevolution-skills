@@ -86,7 +86,7 @@ On Java 17–20 no `switch` over the cases is checked: give `Parcel` a `weightIn
 
 ## Related patterns
 
-[Decorator](decorator.md) is often used with Composite, through the same component interface; a decorator looks like a composite with one child, but it adds behavior instead of aggregating. [Flyweight](flyweight.md) lets leaves be shared, but then they can't point to their parent. Iterator traverses composites, Visitor collects the operations over them, and a child-to-parent link supports Chain of Responsibility.
+[Decorator](decorator.md) is often used with Composite, through the same component interface; a decorator looks like a composite with one child, but it adds behavior instead of aggregating. [Flyweight](flyweight.md) lets leaves be shared, but then they can't point to their parent. [Iterator](../behavioral/iterator.md) traverses composites, [Visitor](../behavioral/visitor.md) collects the operations over them, and a child-to-parent link supports [Chain of Responsibility](../behavioral/chain-of-responsibility.md).
 
 ## Source
 

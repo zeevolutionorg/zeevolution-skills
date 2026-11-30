@@ -599,7 +599,7 @@ FAMILIES = {
         "Visitor",
     ],
 }
-SHIPPED_FAMILIES = ["creational", "structural"]
+SHIPPED_FAMILIES = ["creational", "structural", "behavioral"]
 SHIPPED = [(family, name) for family in SHIPPED_FAMILIES for name in FAMILIES[family]]
 PATTERN_HEADINGS = [
     "Intent",
@@ -658,3 +658,14 @@ def test_shipped_patterns_are_linked(family, name):
 
 def test_object_oriented_readme_links_the_catalog():
     assert "(design-patterns/README.md)" in read(f"{OO}/README.md")
+
+
+def test_catalog_has_no_planned_patterns():
+    assert "🔜" not in section(read(f"{DP}/README.md"), "Catalog")
+    assert "🔜 Behavioral" not in MAP
+
+
+@pytest.mark.parametrize("name", FAMILIES["behavioral"])
+def test_behavioral_files_say_when_the_pattern_fits(name):
+    text = read(pattern_path("behavioral", name))
+    assert len(section(text, "Problem it solves").split()) >= 30
