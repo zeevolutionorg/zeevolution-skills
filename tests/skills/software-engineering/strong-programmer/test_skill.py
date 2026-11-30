@@ -376,16 +376,39 @@ def test_every_smell(smell):
 
 
 @pytest.mark.parametrize(
-    "anti_pattern", ["God class", "Anemic domain model", "Inheritance for reuse", "Singleton as global state", "Service locator"]
+    "anti_pattern",
+    [
+        "God class",
+        "Anemic domain model",
+        "Inheritance for reuse",
+        "Singleton as global state",
+        "Service locator",
+        "Parallel mechanisms (lava flow)",
+    ],
 )
 def test_anti_patterns(anti_pattern):
     assert f"| {anti_pattern} |" in section(read(f"{OO}/code-smells.md"), "Object-oriented anti-patterns")
+
+
+def test_main_check_looks_for_the_codebases_own_mechanism():
+    text = section(read(f"{OO}/pattern-misuse.md"), "The main check: is it the right problem?")
+    assert "second mechanism" in text
+    assert "../../../practices/existing-codebase.md" in {link.split("#")[0] for link in LINK.findall(text)}
 
 
 def test_absorbed_by_the_language_table():
     rows = table_rows(section(read(f"{OO}/pattern-misuse.md"), "Absorbed by the language"))
     assert rows[0] == "| Pattern | Kotlin | Java |"
     assert len(rows) >= 1 + 10
+
+
+def test_absorbed_by_the_language_follows_the_codebases_convention():
+    assert "convention" in section(read(f"{OO}/pattern-misuse.md"), "Absorbed by the language")
+
+
+@pytest.mark.parametrize("path", [f"{OO}/pattern-misuse.md", f"{OO}/code-smells.md", f"{OO}/domain-driven-design.md"])
+def test_oo_files_link_the_existing_codebase_practice(path):
+    assert "../../../practices/existing-codebase.md" in {link.split("#")[0] for link in relative_links(SKILL / path)}
 
 
 def test_fit_check_is_numbered():

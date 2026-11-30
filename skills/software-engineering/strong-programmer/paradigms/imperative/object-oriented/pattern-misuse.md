@@ -7,6 +7,7 @@ A design pattern is a named solution to a recurring problem in a context. Applie
 1. **State the problem in one sentence without naming a pattern.** "After an order is saved, issue its invoice." If you can't, the pattern came first and the problem was fitted to it.
 2. **Compare the sentence with the pattern's intent and applicability**, not with its class diagram. Each pattern lets one aspect vary (GoF Table 1.2, p. 30): Observer, *how many* objects depend on another; Strategy, *which* algorithm runs. If the sentence doesn't mention that aspect, it's the wrong pattern.
 3. **The variation must exist now**: a second implementation in the code or in the ticket at hand, a choice made at run time, a fake the tests actually need. "We might need another one later" is not a variation.
+4. **The codebase doesn't already have one.** Look for its own mechanism for this variation: an interface with one implementation per case, picked from a registry, already is Strategy; an event publisher already in use is Observer. Add a case to it. A second mechanism for the same job is misuse even when each one is well built ([working in an existing codebase](../../../practices/existing-codebase.md#extend-dont-fork)).
 
 When a pattern fails the check, the finding names the pattern, the problem sentence, the intent it doesn't match, and the simpler code.
 
@@ -76,12 +77,13 @@ An interface with one production implementation is still right at a boundary the
 | An abstract base class for two subclasses that share one helper | A function, or a collaborator both use | The subclasses are real subtypes callers substitute |
 | An event bus, mediator or chain inside one module for calls that are synchronous, ordered and known | Direct calls in sequence | Senders and receivers are independent and their number varies |
 | A Visitor over a hierarchy with one operation, or one you own and could seal | A method on each class; or a sealed type matched with a Kotlin `when` expression (`sealed interface` from 1.5) or Java pattern matching for `switch` (Java 21), so the compiler catches a missed case | Many unrelated operations over a stable hierarchy you can't seal, or Java before 21, where no `switch` over the cases is checked |
+| A second mechanism beside an existing one: a new `*Strategy` interface and factory next to an interface-and-registry that already picks an implementation per case | One more implementation of the existing interface, registered like its siblings | The team agreed to replace the old mechanism, with an owner and a plan to move every caller |
 
 The cost is the same each time: more types to read, "go to implementation" landing on an interface, deeper stack traces, and flexibility nobody uses.
 
 ## Absorbed by the language
 
-Kotlin and modern Java build several patterns in. Where the language gives you the pattern, the hand-written GoF structure is noise. The reverse holds too: on a version without the feature, the hand-written pattern is correct — don't flag it.
+Kotlin and modern Java build several patterns in. In new code, where the language gives you the pattern, the hand-written GoF structure is noise; on a version without the feature, the hand-written pattern is correct — don't flag it. Where the codebase already uses the hand-written form consistently, it's a convention: follow it in new code, and propose the language feature as its own change across the area, not one class at a time ([conventions, accidents and debt](../../../practices/existing-codebase.md#conventions-accidents-and-debt)).
 
 | Pattern | Kotlin | Java |
 |---|---|---|
@@ -135,10 +137,11 @@ Never suggest a feature newer than the project's version. Detect it first ([lang
 1. Write the problem in one sentence without the pattern's name.
 2. Match it to the pattern's intent and applicability (GoF §1.7, p. 28; Table 1.2, p. 30), and read the pattern's own Applicability section, not only its diagram.
 3. Name the variation the pattern encapsulates and show it exists today: the second implementation, the run-time choice, the test that needs a fake.
-4. Check the language doesn't already give it to you on the project's version ([absorbed by the language](#absorbed-by-the-language), [wrong for the version](#wrong-for-the-version)).
-5. Weigh the pattern's Consequences section against the simplest code: the types it adds, the indirection a reader must follow, what it makes harder to test or debug.
-6. Prefer the simplest design that passes the tests. In `develop`, say in the PR description what would justify the pattern later; in a review, write that trigger into the finding.
-7. Label the finding by cost. It is a major — must-fix — only when the misuse hides a likely bug, as in the Observer example, where nobody can tell whether a failed invoice fails the order. Otherwise extra types and indirection are a `suggestion:`.
+4. Look for the codebase's existing mechanism for the same variation, and extend it instead of adding a second one.
+5. Check the language doesn't already give it to you on the project's version ([absorbed by the language](#absorbed-by-the-language), [wrong for the version](#wrong-for-the-version)).
+6. Weigh the pattern's Consequences section against the simplest code: the types it adds, the indirection a reader must follow, what it makes harder to test or debug.
+7. Prefer the simplest design that passes the tests. In `develop`, say in the PR description what would justify the pattern later; in a review, write that trigger into the finding.
+8. Label the finding by cost. It is a major — must-fix — in two cases: the misuse hides a likely bug, as in the Observer example, where nobody can tell whether a failed invoice fails the order; or it adds a second mechanism for something the codebase already does, because readers must learn both and the two rarely converge. Otherwise extra types and indirection are a `suggestion:`.
 
 ## Sources
 

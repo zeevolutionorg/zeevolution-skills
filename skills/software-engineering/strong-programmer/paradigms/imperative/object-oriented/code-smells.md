@@ -6,9 +6,10 @@ Surface signs that a design may be making change harder: Fowler and Beck's 24 sm
 
 - **A smell is a hint, not a verdict.** It says where to look. Confirm the cost in *this* code before flagging: which change does it make harder, or which bug does it invite? If you can't name the cost, don't raise it.
 - **Judge by the approach.** A loop is normal in procedural or performance-critical code; a data-only class is normal at a boundary. Name the approach first ([paradigms](../../README.md)).
+- **Read the codebase's conventions first.** A pattern used consistently across the codebase is a convention, not a smell in the one file you're reading. If it's worth changing, raise it once, for the whole area, as its own change ([working in an existing codebase](../../../practices/existing-codebase.md)).
 - **Name the refactoring.** Use the catalog name (Extract Function, Move Function…) and say where it applies, so the author knows the move, not just the complaint.
 - **One finding per smell instance**, with file and line.
-- **Label by cost.** Style-level smells — naming, comments, small duplication — are `nit:`. A smell that makes the change in hand harder is a `suggestion:`. It is a blocker or a major only when it hides a bug or breaks an invariant, such as mutable state shared between threads.
+- **Label by cost.** Style-level smells — naming, comments, small duplication — are `nit:`. A smell that makes the change in hand harder is a `suggestion:`. It is a blocker or a major only when it hides a bug, breaks an invariant — such as mutable state shared between threads — or adds a second way to do something the codebase already does.
 - **Keep it structural.** Fixing a smell is a tidying: a separate commit from the behavior change, and often a separate PR.
 
 ## Smells
@@ -49,15 +50,17 @@ The principles behind the last column are in [principles](principles.md).
 | Anti-pattern | Signals | Why it hurts | Fix |
 |---|---|---|---|
 | God class | One class (`OrderManager`, `ApplicationService`) that knows and does most of a module; thousands of lines; a dozen injected dependencies; most tickets touch it | Every change risks unrelated behavior; constant merge conflicts; it can't be tested in isolation | Extract Class by responsibility, moving behavior to the objects that own the data, one tidying at a time |
-| Anemic domain model | Entities that are only getters and setters while `*Service` classes hold every rule about them | Rules are duplicated across services and drift apart; any caller can put the object in an invalid state | Move the rules into the entity or value object; keep services for operations that belong to no single object ([building blocks](domain-driven-design.md#building-blocks)) |
+| Anemic domain model | Entities that are only getters and setters while `*Service` classes hold every rule about them | Rules are duplicated across services and drift apart; any caller can put the object in an invalid state | Move the rules into the entity or value object; keep services for operations that belong to no single object ([building blocks](domain-driven-design.md#building-blocks)). In an existing codebase, move rules in one at a time where you're already changing code, not as a rewrite |
 | Inheritance for reuse | `: BaseService()` or `extends AbstractController` to get helper methods; subclasses that callers couldn't substitute for the parent | Couples subclasses to the parent's internals; every change to the parent ripples down; behavior can't be swapped at run time | Compose: inject the helper or delegate to it (Kotlin `by`); keep inheritance for real subtypes |
 | Singleton as global state | `object Settings { var … }` or `getInstance()` called deep inside business logic; tests that pass alone and fail together | A hidden dependency; mutable state shared across tests and threads; can't be replaced in a test | Create one instance at startup and inject it; make it immutable. A stateless Kotlin `object` is fine |
 | Service locator | `ServiceLocator.get(PaymentGateway::class)` or `context.getBean(…)` inside business code | Dependencies don't show in the constructor; a missing one fails at run time, not at wiring time; tests must set up a global registry | Constructor injection; let the framework or the startup code do the wiring |
 | Tell, don't ask violations | Callers read an object's state through getters to make a decision the object should make: `if (account.balance >= amount) account.balance -= amount` | The rule scatters across callers and drifts; the object can't protect its invariant | Move the decision into the object: `account.withdraw(amount)` |
 | Boolean flag parameters | `send(message, true)`, `export(report, false, true)`; the body is `if (flag) … else …` | Call sites don't say what they do; one function doing two jobs | Remove Flag Argument: two named functions, or an enum; named arguments help reading but leave the double duty |
+| Parallel mechanisms (lava flow) | Two ways to do one job side by side: a new `*Strategy` and factory next to an existing interface-and-registry; a second HTTP client, error type or test style; "we'll move the rest later" with no owner | Readers learn both; callers translate between two contracts; the old way never gets removed, so the codebase keeps both for good | Extend the existing mechanism. If it's the problem, migrate deliberately: agree on the target, move callers in small PRs, delete the old way ([when the existing way is the problem](../../../practices/existing-codebase.md#when-the-existing-way-is-the-problem)) |
 
 ## Sources
 
 - Martin Fowler, *Refactoring: Improving the Design of Existing Code*, 2nd ed. (2018), ch. 3 "Bad Smells in Code" (written with Kent Beck), and the book's catalog for the refactoring names
 - Eric Evans, *Domain-Driven Design* (2003), ch. 5: services, and why domain behavior belongs in entities and value objects rather than being pulled out of them
 - Gamma, Helm, Johnson and Vlissides, *Design Patterns* (1994), §1.6, p. 19–20: inheritance versus composition
+- William J. Brown et al., *AntiPatterns* (1998): the Lava Flow antipattern

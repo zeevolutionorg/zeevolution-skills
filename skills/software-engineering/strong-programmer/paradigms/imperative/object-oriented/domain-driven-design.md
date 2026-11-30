@@ -1,6 +1,6 @@
 # Domain-driven design building blocks
 
-Evans' building blocks for putting business rules into objects named after the business — entities, value objects, aggregates and repositories — plus two aggregate rules that Vaughn Vernon added later. Use them where the code has real rules to protect. A form that saves rows to one table doesn't need aggregates.
+Evans' building blocks for putting business rules into objects named after the business — entities, value objects, aggregates and repositories — plus two aggregate rules that Vaughn Vernon added later. Use them where the code has real rules to protect. A form that saves rows to one table doesn't need aggregates. In an existing codebase, introduce them where you are already changing code — a value object for the field you're touching, a rule moved into its entity — and follow the codebase's existing structure; don't restructure a working module to match the book ([working in an existing codebase](../../../practices/existing-codebase.md)).
 
 ## Building blocks
 
@@ -88,6 +88,7 @@ interface OrderRepository {
 - Does the repository interface speak the domain's language, or SQL and the ORM's?
 - Do the rules live in the objects, or in services that read their getters (an [anemic domain model](code-smells.md#object-oriented-anti-patterns))?
 - Is this worth modeling at all, or is it a form over a table?
+- Does the change follow the codebase's existing structure, or introduce DDD building blocks in one place only?
 
 ## Sources
 

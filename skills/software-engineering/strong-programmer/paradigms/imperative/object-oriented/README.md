@@ -50,6 +50,8 @@ Base definitions: [the paradigms overview](../../README.md#sources).
 
 ## Review questions
 
+Judge the code against the codebase's own conventions first, then against general object-oriented practice ([working in an existing codebase](../../../practices/existing-codebase.md)).
+
 1. Does each class own the rules for its own data, or do services manipulate it from outside?
 2. Would every subclass work wherever its parent is expected (Liskov substitution, in [Principles](principles.md))?
 3. Does inheritance express a subtype, or does it just borrow code that composition could provide?

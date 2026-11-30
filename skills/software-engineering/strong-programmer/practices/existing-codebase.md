@@ -38,13 +38,13 @@ When you can't tell which kind it is, ask. In a report, say which kind you assum
 
 ## Extend, don't fork
 
-One way to do a thing, even an old one, beats two ways. Each parallel mechanism — a second error contract, a second client for the same service, a second registry, a second test style — makes readers learn both and callers translate between them. It usually ends half-migrated: the old code stays because nobody owns removing it, and the new code stays because something now depends on it. What's left behind hardens into a lava flow: code nobody dares remove.
+One way to do a thing, even an old one, beats two ways. Each parallel mechanism — a second error contract, a second client for the same service, a second registry, a second test style — makes readers learn both and callers translate between them. It usually ends half-migrated: the old code stays because nobody owns removing it, and the new code stays because something now depends on it. What's left behind hardens into a [lava flow](../paradigms/imperative/object-oriented/code-smells.md#object-oriented-anti-patterns): code nobody dares remove.
 
 - Add an implementation to the existing abstraction before adding an abstraction: a class behind the existing interface, an enum constant, a handler in the existing registry.
 - Match the neighbors: structure, names, error handling, logging, test style. One exception: commit messages and PR titles follow [Conventional Commits](pull-requests.md#commit-messages-and-titles) by default, even where the history doesn't, unless the user asks otherwise or the repository enforces another format.
 - Keep the codebase's idioms. The language version says what compiles; the codebase says what fits. A newer idiom in one file is a second style — adopt it across an area deliberately, as its own change.
 - A new library or framework for a job the codebase already does is a team decision, not part of a feature.
-- The codebase's mechanism is often already the pattern: an interface with one implementation per case, picked from a registry, is Strategy. Before adding a pattern, look for the codebase's version of it.
+- The codebase's mechanism is often already the pattern: an interface with one implementation per case, picked from a registry, is Strategy. Before adding a pattern, look for the codebase's version of it — [pattern misuse](../paradigms/imperative/object-oriented/pattern-misuse.md) has the full check.
 
 For example, a Kotlin service exports reports as CSV or PDF, and the task is to add XLSX. The service already has one way to pick an exporter:
 
