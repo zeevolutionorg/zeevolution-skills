@@ -27,19 +27,17 @@ The 23 patterns of the Gang of Four catalog, what each one is for, and how to te
 | [Facade](structural/facade.md) | Structural | Give a subsystem one simpler entry point | 185 | ✅ |
 | [Flyweight](structural/flyweight.md) | Structural | Share fine-grained objects so that large numbers of them stay affordable | 195 | ✅ |
 | [Proxy](structural/proxy.md) | Structural | Stand in for another object to control access to it | 207 | ✅ |
-| Chain of Responsibility | Behavioral | Pass a request along a chain of handlers until one takes it, so the sender doesn't pick the receiver | 223 | 🔜 |
-| Command | Behavioral | Turn a request into an object that can be passed around, queued, logged or undone | 233 | 🔜 |
-| Interpreter | Behavioral | Represent a small language's grammar as objects that evaluate its sentences | 243 | 🔜 |
-| Iterator | Behavioral | Walk a collection's elements without exposing how it stores them | 257 | 🔜 |
-| Mediator | Behavioral | Move how a group of objects interact into one object, so they stop referring to each other | 273 | 🔜 |
-| Memento | Behavioral | Capture an object's state so it can be restored later, without breaking its encapsulation | 283 | 🔜 |
-| Observer | Behavioral | Notify every dependent automatically when an object changes | 293 | 🔜 |
-| State | Behavioral | Change an object's behavior when its internal state changes, as if it changed class | 305 | 🔜 |
-| Strategy | Behavioral | Make a family of algorithms interchangeable behind one interface | 315 | 🔜 |
-| Template Method | Behavioral | Fix an algorithm's skeleton and let subclasses supply some of its steps | 325 | 🔜 |
-| Visitor | Behavioral | Add operations over an object structure without changing the classes of its elements | 331 | 🔜 |
-
-✅ detailed · 🔜 planned — for a planned pattern, work from its intent here, [pattern misuse](../pattern-misuse.md) and the language tables, and list it under **Not covered yet**.
+| [Chain of Responsibility](behavioral/chain-of-responsibility.md) | Behavioral | Pass a request along a chain of handlers until one takes it, so the sender doesn't pick the receiver | 223 | ✅ |
+| [Command](behavioral/command.md) | Behavioral | Turn a request into an object that can be passed around, queued, logged or undone | 233 | ✅ |
+| [Interpreter](behavioral/interpreter.md) | Behavioral | Represent a small language's grammar as objects that evaluate its sentences | 243 | ✅ |
+| [Iterator](behavioral/iterator.md) | Behavioral | Walk a collection's elements without exposing how it stores them | 257 | ✅ |
+| [Mediator](behavioral/mediator.md) | Behavioral | Move how a group of objects interact into one object, so they stop referring to each other | 273 | ✅ |
+| [Memento](behavioral/memento.md) | Behavioral | Capture an object's state so it can be restored later, without breaking its encapsulation | 283 | ✅ |
+| [Observer](behavioral/observer.md) | Behavioral | Notify every dependent automatically when an object changes | 293 | ✅ |
+| [State](behavioral/state.md) | Behavioral | Change an object's behavior when its internal state changes, as if it changed class | 305 | ✅ |
+| [Strategy](behavioral/strategy.md) | Behavioral | Make a family of algorithms interchangeable behind one interface | 315 | ✅ |
+| [Template Method](behavioral/template-method.md) | Behavioral | Fix an algorithm's skeleton and let subclasses supply some of its steps | 325 | ✅ |
+| [Visitor](behavioral/visitor.md) | Behavioral | Add operations over an object structure without changing the classes of its elements | 331 | ✅ |
 
 ## Families
 

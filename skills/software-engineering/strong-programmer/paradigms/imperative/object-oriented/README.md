@@ -75,6 +75,6 @@ Version detection and what each language offers: [`languages/README.md`](../../.
 - [Code smells](code-smells.md) — Fowler's smells and object-oriented anti-patterns
 - [Pattern misuse](pattern-misuse.md) — the right pattern for the wrong problem
 - [Domain-driven design](domain-driven-design.md) — entities, value objects, aggregates, repositories
-- [Design patterns](design-patterns/README.md) — creational and structural detailed; behavioral planned
+- [Design patterns](design-patterns/README.md) — all 23 GoF patterns
 
 Back to [imperative programming](../README.md).

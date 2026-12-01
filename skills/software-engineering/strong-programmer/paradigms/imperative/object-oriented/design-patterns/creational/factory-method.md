@@ -87,7 +87,7 @@ public final class ExportJob {
 
 ## Related patterns
 
-[Abstract Factory](abstract-factory.md) is usually a set of factory methods. Factory methods are often called from a Template Method. [Prototype](prototype.md) avoids the creator subclasses, but every product needs a copy operation.
+[Abstract Factory](abstract-factory.md) is usually a set of factory methods. Factory methods are often called from a [Template Method](../behavioral/template-method.md). [Prototype](prototype.md) avoids the creator subclasses, but every product needs a copy operation.
 
 ## Source
 

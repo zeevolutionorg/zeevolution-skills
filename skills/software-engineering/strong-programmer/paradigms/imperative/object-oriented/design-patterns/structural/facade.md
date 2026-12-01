@@ -76,7 +76,7 @@ module example.shipping {
 
 ## Related patterns
 
-An [Abstract Factory](../creational/abstract-factory.md) can create subsystem objects behind a facade, or hide platform-specific classes instead of one. Mediator also centralizes work, but its colleagues know it and talk through it; a facade's subsystem doesn't know the facade. An [Adapter](adapter.md) makes an existing interface fit, where a facade defines a new one. Usually one facade object is needed, so it's often a [Singleton](../creational/singleton.md) — better, one instance created at startup and injected.
+An [Abstract Factory](../creational/abstract-factory.md) can create subsystem objects behind a facade, or hide platform-specific classes instead of one. [Mediator](../behavioral/mediator.md) also centralizes work, but its colleagues know it and talk through it; a facade's subsystem doesn't know the facade. An [Adapter](adapter.md) makes an existing interface fit, where a facade defines a new one. Usually one facade object is needed, so it's often a [Singleton](../creational/singleton.md) — better, one instance created at startup and injected.
 
 ## Source
 

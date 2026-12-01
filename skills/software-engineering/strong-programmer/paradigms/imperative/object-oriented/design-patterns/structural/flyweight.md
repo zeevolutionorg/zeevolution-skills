@@ -75,7 +75,7 @@ Never mutate a shared flyweight, and compare your own flyweights — like any bo
 
 ## Related patterns
 
-Flyweight is often combined with [Composite](composite.md): a tree whose leaves are shared, which then can't hold a parent reference. State and Strategy objects are often best shared as flyweights.
+Flyweight is often combined with [Composite](composite.md): a tree whose leaves are shared, which then can't hold a parent reference. [State](../behavioral/state.md) and [Strategy](../behavioral/strategy.md) objects are often best shared as flyweights.
 
 ## Source
 
