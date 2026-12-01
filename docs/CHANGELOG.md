@@ -8,9 +8,12 @@ Each release lists, **per document**, what changed — so people using the templ
 ## 📑 Contents
 
 - [🔜 Unreleased](#-unreleased)
+- [🏷️ 0.3.0 — 2026-12-01](#️-030--2026-12-01)
+  - [✨ Changed — skills](#-changed--skills)
+  - [🔌 Changed — delivery and quality](#-changed--delivery-and-quality)
 - [🏷️ 0.2.0 — 2026-11-30](#️-020--2026-11-30)
   - [✨ Added — skills](#-added--skills)
-  - [🔌 Changed — delivery and quality](#-changed--delivery-and-quality)
+  - [🔌 Changed — delivery and quality](#-changed--delivery-and-quality-1)
   - [📄 Changed — documents (software-engineering)](#-changed--documents-software-engineering)
 - [🏷️ 0.1.0 — 2026-11-23](#️-010--2026-11-23)
   - [✨ Added — skills](#-added--skills-1)
@@ -21,10 +24,23 @@ Each release lists, **per document**, what changed — so people using the templ
 
 ## 🔜 Unreleased
 
-- **Changed — skill:** `strong-programmer` has a design-pattern catalog (all 23 GoF patterns, and how to choose one) and detailed creational and structural patterns: intent, the signals that it's the wrong problem, consequences, and how Kotlin and Java change or absorb each one. One new eval.
-- **Changed — skill:** `strong-programmer` completes the GoF catalog with the 11 behavioral patterns, including when each one fits — so it flags a Strategy or Visitor the language already absorbs, and leaves a well-used Observer alone. One new eval.
-- **Changed — skill:** `strong-programmer` applies Tidy First in every mode: it decides whether to tidy first, after, later or never, keeps structure and behavior changes in separate commits, knows the 15 tidyings with Kotlin and Java examples, and how to manage tidying batches. One new eval.
-- **Changed — skill:** `strong-programmer` thinks in layers in every paradigm: it finds the application core, checks that dependencies point inward, proposes ports owned by the core with adapters wired in a composition root, keeps framework and persistence types at the edge — and says when that's overkill. Translated to all six approaches, with Kotlin and Java enforcement (modules, visibility, ArchUnit, Konsist). One new eval.
+Nothing yet.
+
+## 🏷️ 0.3.0 — 2026-12-01
+
+Takes `strong-programmer` deeper into design: all 23 GoF patterns, Tidy First, and layers and hexagonal architecture.
+
+### ✨ Changed — skills
+
+- `software-engineering/strong-programmer`
+  - **Design patterns:** a catalog of all 23 GoF patterns and how to choose one: name the problem first, then check whether the language or the codebase already solves it. Each pattern has its own page: intent, the problem it fits, the signals that it's the wrong problem, consequences, and how Kotlin and Java change or absorb it. So the skill flags a Strategy or a Visitor the language already absorbs, deletes an Adapter that adapts nothing without proposing another pattern, and leaves a well-used Observer alone.
+  - **Tidy First:** in every mode it decides whether to tidy first, after, later or never, and says why. It keeps structure and behavior changes in separate commits — a `refactor:` commit that changes behavior is a major in review — and knows the 15 tidyings, with Kotlin and Java examples, and how to chain and batch them.
+  - **Layers and hexagonal architecture:** it finds the application core, checks that dependencies point inward, proposes ports owned by the core with adapters wired in a composition root, keeps framework and persistence types at the edge, and says when a port or a layer is overkill. Translated to all six approaches, with Kotlin and Java enforcement (modules, visibility, ArchUnit, Konsist).
+  - Four new evals, eleven in all. The software-engineering guide, the glossary and the credits cover the new areas.
+
+### 🔌 Changed — delivery and quality
+
+- `requirements.txt` needs `pyyaml` 6.0.4 or newer, and CI runs `markdownlint-cli2-action` v25.
 
 ## 🏷️ 0.2.0 — 2026-11-30
 
