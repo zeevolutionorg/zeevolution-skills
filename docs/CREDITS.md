@@ -24,10 +24,12 @@ These skills share my own experience leading and growing technologists. They als
 | *AntiPatterns* | William J. Brown, Raphael Malveau, Hays McCormick, Thomas Mowbray (Wiley) | The lava flow in strong-programmer |
 | *Design Patterns: Elements of Reusable Object-Oriented Software* | Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides (Addison-Wesley) | strong-programmer's OO principles and causes of redesign, and its pattern catalog |
 | *Agile Software Development: Principles, Patterns, and Practices* | Robert C. Martin (Prentice Hall) | SOLID in strong-programmer |
-| *Refactoring* (2nd edition) | Martin Fowler (Addison-Wesley) | Code smells in strong-programmer |
+| *Refactoring* (2nd edition) | Martin Fowler (Addison-Wesley) | Code smells and refactoring names for the tidyings in strong-programmer |
 | *Domain-Driven Design* | Eric Evans (Addison-Wesley) | DDD building blocks in strong-programmer |
 | *Implementing Domain-Driven Design* | Vaughn Vernon (Addison-Wesley) | Aggregate rules in strong-programmer |
 | *Java Concurrency in Practice* | Brian Goetz et al. (Addison-Wesley) | Parallel-approach fundamentals in strong-programmer |
+| *Tidy First?* | Kent Beck (O'Reilly) | strong-programmer's Tidy First practice |
+| *Structured Design* | Edward Yourdon, Larry L. Constantine (Prentice Hall) | Coupling in strong-programmer's Tidy First practice |
 
 ## 🧠 Ideas and frameworks
 
@@ -45,6 +47,7 @@ These skills share my own experience leading and growing technologists. They als
 | 🚧 Chesterton's fence | G. K. Chesterton, *The Thing* (1929) | Legacy code in strong-programmer |
 | 📈 Laws of software evolution | M. M. Lehman (1980) | Why a second mechanism adds complexity, in strong-programmer |
 | 🧷 Hyrum's law | Hyrum Wright (hyrumslaw.com) | Observable behavior as a contract in strong-programmer |
+| 🧹 Tidy First? reading notes | Paweł Kardaś (github.com/pkardas/notes) | Chapter reminders for the Tidy First practice |
 
 ## 🧰 Repository shape
 

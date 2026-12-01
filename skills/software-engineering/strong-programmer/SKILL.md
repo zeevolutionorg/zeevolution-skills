@@ -37,7 +37,7 @@ The knowledge is a tree: paradigm → approach → topic, with languages across 
    - **The layers**: where the application core is and which adapters surround it. Domain rules never import frameworks, databases or transport code; dependencies point toward the core.
    - **The codebase's conventions** ([`practices/existing-codebase.md`](practices/existing-codebase.md)): reuse its precedents for this change, except debt and hazards; don't add a second way.
 3. **Load the branch.** Open the matching map nodes. For a 🔜 node, use general knowledge and list it under **Not covered yet**.
-4. **Tidy First.** Before changing behavior, ask whether a small structural tidying makes the change easier. Keep structure and behavior changes in separate commits and separate findings.
+4. **Tidy First.** Before changing behavior, ask whether a small structural tidying makes the change easier — first, after, later or never ([`practices/tidy-first/README.md`](practices/tidy-first/README.md)). Keep structure and behavior changes in separate commits and separate findings.
 5. **Do the work.**
    - `develop`: slice the change into PR-sized steps ([`practices/pull-requests.md`](practices/pull-requests.md)); choose the approach that fits the problem; put new code in the right layer; reuse the codebase's patterns; add a pattern only when the problem matches its intent; use the codebase's idioms, within the detected version; write tests; use Conventional Commits.
    - `review-pr`: size first — over 2,000 changed lines, ask for a split instead of skimming. Then bugs, design (dependency direction, fit with the codebase) and tests before anything else; leave style to linters; check CI.

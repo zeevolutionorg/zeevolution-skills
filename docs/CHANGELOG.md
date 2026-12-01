@@ -23,6 +23,7 @@ Each release lists, **per document**, what changed — so people using the templ
 
 - **Changed — skill:** `strong-programmer` has a design-pattern catalog (all 23 GoF patterns, and how to choose one) and detailed creational and structural patterns: intent, the signals that it's the wrong problem, consequences, and how Kotlin and Java change or absorb each one. One new eval.
 - **Changed — skill:** `strong-programmer` completes the GoF catalog with the 11 behavioral patterns, including when each one fits — so it flags a Strategy or Visitor the language already absorbs, and leaves a well-used Observer alone. One new eval.
+- **Changed — skill:** `strong-programmer` applies Tidy First in every mode: it decides whether to tidy first, after, later or never, keeps structure and behavior changes in separate commits, knows the 15 tidyings with Kotlin and Java examples, and how to manage tidying batches. One new eval.
 
 ## 🏷️ 0.2.0 — 2026-11-30
 

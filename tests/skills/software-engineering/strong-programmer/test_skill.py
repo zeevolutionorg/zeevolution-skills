@@ -669,3 +669,68 @@ def test_catalog_has_no_planned_patterns():
 def test_behavioral_files_say_when_the_pattern_fits(name):
     text = read(pattern_path("behavioral", name))
     assert len(section(text, "Problem it solves").split()) >= 30
+
+
+TF = "practices/tidy-first"
+TIDYINGS = [
+    "Guard clauses",
+    "Dead code",
+    "Normalize symmetries",
+    "New interface, old implementation",
+    "Reading order",
+    "Cohesion order",
+    "Move declaration and initialization together",
+    "Explaining variables",
+    "Explaining constants",
+    "Explicit parameters",
+    "Chunk statements",
+    "Extract helper",
+    "One pile",
+    "Explaining comments",
+    "Delete redundant comments",
+]
+
+
+def test_tidy_first_readme_headings():
+    assert headings(read(f"{TF}/README.md")) == [
+        "Structure vs behavior",
+        "First, after, later, never",
+        "The economics",
+        "Coupling and cohesion",
+        "In each mode",
+        "Sources",
+    ]
+
+
+@pytest.mark.parametrize("timing", ["First", "After", "Later", "Never"])
+def test_tidy_first_timings_are_explained(timing):
+    assert re.search(rf"^\| \*\*{timing}\*\* \|", section(read(f"{TF}/README.md"), "First, after, later, never"), re.M)
+
+
+def test_the_15_tidyings():
+    assert headings(read(f"{TF}/tidyings.md")) == TIDYINGS + ["Sources"]
+
+
+def test_tidyings_have_examples_in_both_languages():
+    text = read(f"{TF}/tidyings.md")
+    assert text.count("```kotlin") >= 6 and text.count("```java") >= 6
+
+
+def test_managing_headings():
+    assert headings(read(f"{TF}/managing.md")) == [
+        "Separate tidying",
+        "Chaining",
+        "Batch sizes",
+        "Rhythm",
+        "Getting untangled",
+        "Beneficially relating elements",
+        "Sources",
+    ]
+
+
+def test_router_links_tidy_first():
+    assert f"({TF}/README.md)" in TEXT
+
+
+def test_map_marks_tidy_first_detailed():
+    assert re.search(rf"^- ✅ \[Tidy First\]\({TF}/README.md\)", MAP, re.M)

@@ -42,5 +42,7 @@ What `strong-programmer` knows and how deep. Open a node only when the task need
 - ✅ [Pull requests](practices/pull-requests.md) — size, stacking, drafts, descriptions, reviewing
 - ✅ [Validating your work](practices/validating-work.md) — run what CI runs, follow the PR's checks
 - ✅ [Working in an existing codebase](practices/existing-codebase.md) — read before you write, reuse its patterns, legacy code
-- 🔜 Tidy First — small structural changes before, after, or instead of a behavior change
+- ✅ [Tidy First](practices/tidy-first/README.md) — small structural changes before, after, or instead of a behavior change
+  - ✅ [The 15 tidyings](practices/tidy-first/tidyings.md)
+  - ✅ [Managing tidyings](practices/tidy-first/managing.md)
 - 🔜 Layers and hexagonal architecture — the application core, ports and adapters, the dependency rule

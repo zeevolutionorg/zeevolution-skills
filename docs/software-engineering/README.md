@@ -75,7 +75,7 @@ It steps in on its own when you ask for a review or an implementation. You can a
 | Design patterns (the 23 GoF patterns) | ✅ all 23: intent, when it's the wrong problem, Kotlin and Java |
 | Kotlin and Java | ✅ features by version (Java 8–25, Kotlin up to 2.4), to target suggestions at the project's version; object-oriented idioms and pitfalls; how each language absorbs or simplifies the GoF patterns, and which stay class-level designs; 🌱 version detection and the procedural, functional and parallel approaches |
 | Pull requests, validating your work, working in an existing codebase | ✅ |
-| Tidy First | 🔜 short rule in the router |
+| Tidy First | ✅ first / after / later / never, the 15 tidyings, managing them, coupling and cohesion |
 | Layers and hexagonal architecture | 🔜 short rule in the router |
 
 ✅ detailed · 🌱 fundamentals only · 🔜 planned
