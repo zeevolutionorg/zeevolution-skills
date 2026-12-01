@@ -55,6 +55,8 @@ Robert C. Martin's five principles of class design, each with its own chapter in
 | Interface segregation | Clients depend only on the methods they use | Implementations with empty or throwing methods; a test fake that stubs fifteen methods to use one; one interface serving unrelated callers | Split it into role interfaces, one per kind of client; a class can still implement several |
 | Dependency inversion | High-level policy doesn't depend on low-level details; both depend on an abstraction that the policy side owns | Domain code imports JDBC, JPA, an HTTP client or framework types; the interface lives next to its only implementation in the infrastructure package; a rule can't be tested without a database | Define the interface in the domain, in its terms; implement it in an adapter; wire the two together at startup |
 
+Dependency inversion at the scale of a whole application is the dependency rule of [layers and hexagonal architecture](../../../practices/layers-and-hexagonal/README.md).
+
 SOLID is a review lens, not a checklist to maximize. Applied to every class on every axis, it produces the [overkill](pattern-misuse.md#overkill) it was meant to prevent. Use it to name the principle behind a concrete cost you can point to in this code.
 
 ## Review questions

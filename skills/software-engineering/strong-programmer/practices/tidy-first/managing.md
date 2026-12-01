@@ -72,6 +72,8 @@ Beck defines software design as "beneficially relating elements" (ch. 22):
 
 For example, a caller that computes `slot.capacity - slot.bookedSeats` has two relationships with `Slot`; calling `slot.seatsLeft()` instead leaves one, at the cost of one more method on `Slot` — the move behind Feature Envy in [code smells](../../paradigms/imperative/object-oriented/code-smells.md). Tidying makes these moves at the small end, on statements, functions and classes, so that the next behavior change touches as few elements as possible — ideally one.
 
+Layers are the large-scale version: [layers and hexagonal architecture](../layers-and-hexagonal/README.md).
+
 ## Sources
 
 - Kent Beck, *Tidy First?* (O'Reilly, 2023), Part II, ch. 16–20, and Part III, ch. 22.

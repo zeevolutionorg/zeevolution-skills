@@ -51,6 +51,8 @@ Why some changes stay small and others cascade (ch. 29–32):
 
 A second way to do the same job is coupling by another name: every later change to that job has to be made, or translated, in both ([extend, don't fork](../existing-codebase.md#extend-dont-fork)).
 
+At the architecture scale, the same idea is the dependency rule: [layers and hexagonal architecture](../layers-and-hexagonal/README.md).
+
 ## In each mode
 
 In every mode, tidy toward the codebase's conventions, not your preferences: a tidying that introduces a new style is a second way to do the same thing ([working in an existing codebase](../existing-codebase.md)).

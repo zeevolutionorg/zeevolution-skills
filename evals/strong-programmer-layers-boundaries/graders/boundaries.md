@@ -1,0 +1,4 @@
+---
+type: llm
+---
+The review identifies the application core (issuing an invoice, pricing) and flags the dependency-rule violations: the domain logic calls `JdbcTemplate` and the HTTP client directly, and a JPA entity crosses the boundary all the way to the HTTP response. It proposes driven ports owned by the core and named for what the core needs (for example `TaxRates` and `Invoices`, as an interface or a function type), with JDBC and HTTP adapters implementing them, a driving adapter (the controller) mapping request and response DTOs, and wiring in a composition root (a Spring `@Configuration`) — without a port for every class. It leaves `Pricing.withTax` alone, since it's already a pure function. For the functional follow-up it describes a functional core with an imperative shell: fetch the tax rate in the shell, pass values into pure functions, perform the insert after, rather than injecting effectful functions into the core.

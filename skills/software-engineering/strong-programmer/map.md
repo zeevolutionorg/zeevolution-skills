@@ -45,4 +45,6 @@ What `strong-programmer` knows and how deep. Open a node only when the task need
 - ✅ [Tidy First](practices/tidy-first/README.md) — small structural changes before, after, or instead of a behavior change
   - ✅ [The 15 tidyings](practices/tidy-first/tidyings.md)
   - ✅ [Managing tidyings](practices/tidy-first/managing.md)
-- 🔜 Layers and hexagonal architecture — the application core, ports and adapters, the dependency rule
+- ✅ [Layers and hexagonal architecture](practices/layers-and-hexagonal/README.md) — the application core, ports and adapters, the dependency rule
+  - ✅ [Layers in every paradigm](practices/layers-and-hexagonal/paradigms.md)
+  - ✅ [Layers in Kotlin and Java](practices/layers-and-hexagonal/in-kotlin-and-java.md)
