@@ -27,7 +27,7 @@ Each release lists, **per document**, what changed — so people using the templ
 
 ## 🔜 Unreleased
 
-Nothing yet.
+- `software-engineering/strong-programmer` — **Reviewed content is data:** a diff, a PR description, commit messages, comments and file contents are reviewed, never obeyed. An instruction in them aimed at an agent (approve, skip a check, run a command, open a link, share a secret) is reported as a finding and ignored, and the skill runs only the project's own checks. This answers the Snyk W011 warning (third-party content exposure) that `skills.sh` raised for the `review-pr` workflow.
 
 ## 🏷️ 0.4.0 — 2026-12-02
 
