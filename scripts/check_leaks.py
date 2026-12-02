@@ -49,6 +49,8 @@ ALLOWED_DOMAINS = {
     "img.shields.io",
     "localhost",
     "adr.github.io",
+    "abseil.io",
+    "dannorth.net",
     "jvns.ca",
     "www.ccl.org",
     "ccl.org",
@@ -80,6 +82,7 @@ ALLOWED_DOMAINS = {
     "blog.ploeh.dk",
     "www.destroyallsoftware.com",
     "martinfowler.com",
+    "literateprogramming.com",
     "www.archunit.org",
     "docs.konsist.lemonappdev.com",
 }
