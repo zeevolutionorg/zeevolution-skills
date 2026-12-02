@@ -40,6 +40,7 @@ What `strong-programmer` knows and how deep. Open a node only when the task need
 ## Practices (any paradigm)
 
 - ✅ [Pull requests](practices/pull-requests.md) — size, stacking, drafts, descriptions, reviewing
+- ✅ [Test names](practices/test-names.md) — `should <outcome> when <condition>`, in every mode
 - ✅ [Validating your work](practices/validating-work.md) — run what CI runs, follow the PR's checks
 - ✅ [Working in an existing codebase](practices/existing-codebase.md) — read before you write, reuse its patterns, legacy code
 - ✅ [Tidy First](practices/tidy-first/README.md) — small structural changes before, after, or instead of a behavior change

@@ -76,6 +76,15 @@ def test_modes(mode):
     assert f"`{mode}`" in TEXT
 
 
+def test_every_mode_names_tests_should_when():
+    names = read("practices/test-names.md")
+    assert "should <outcome> when <condition>" in TEXT
+    assert "should <outcome> when <condition>" in names
+    for mode in ("develop", "review-pr", "review-code"):
+        assert f"`{mode}`" in names
+    assert "practices/test-names.md" in TEXT
+
+
 @pytest.mark.parametrize(
     "number, step",
     enumerate(
@@ -126,6 +135,16 @@ def test_review_verdicts_and_labels(term):
                 "Extend, don't fork",
                 "When the existing way is the problem",
                 "Legacy code",
+                "Applying it in each mode",
+                "Sources",
+            ],
+        ),
+        (
+            "practices/test-names.md",
+            [
+                "The sentence",
+                "One behavior",
+                "When the file already has a form",
                 "Applying it in each mode",
                 "Sources",
             ],

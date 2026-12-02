@@ -24,7 +24,9 @@ Each release lists, **per document**, what changed — so people using the templ
 
 ## 🔜 Unreleased
 
-Nothing yet.
+- `software-engineering/strong-programmer` — **Test names:** a new test reads as a sentence with the class as the subject, `should <outcome> when <condition>` (Dan North; *Software Engineering at Google*, chapter 12). "When this is set, this should happen" states the same facts in the wrong order. A name that needs "and" between two expectations is split. In `review-pr` and `review-code` a name that states neither the outcome nor the condition is a suggestion, and a must-fix only when the name hides which behavior failed. A file that already uses one consistent sentence form keeps it.
+- The software-engineering guide lists test names under what `strong-programmer` knows. The glossary and the credits name the should-when sentence and its sources.
+- The leak-check allowlist includes `dannorth.net` and `abseil.io`, the public sources cited for that sentence.
 
 ## 🏷️ 0.3.0 — 2026-12-01
 

@@ -49,6 +49,8 @@ ALLOWED_DOMAINS = {
     "img.shields.io",
     "localhost",
     "adr.github.io",
+    "abseil.io",
+    "dannorth.net",
     "jvns.ca",
     "www.ccl.org",
     "ccl.org",

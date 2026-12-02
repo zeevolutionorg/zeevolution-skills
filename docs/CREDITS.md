@@ -56,6 +56,7 @@ These skills share my own experience leading and growing technologists. They als
 | 🧭 Explicit architecture | Herberto Graça (herbertograca.com) | Driving vs driven adapters; combining the variants |
 | λ Functional core, imperative shell | Gary Bernhardt (destroyallsoftware.com); Mark Seemann (blog.ploeh.dk) | Layers in functional code |
 | 🍰 Presentation–domain–data layering | Martin Fowler (martinfowler.com) | Logical layers vs tiers |
+| 🧪 Should-when test names | Dan North, "Introducing BDD" (dannorth.net); *Software Engineering at Google*, chapter 12 (abseil.io) | Test names in strong-programmer |
 
 ## 🧰 Repository shape
 

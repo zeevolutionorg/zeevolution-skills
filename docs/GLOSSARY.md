@@ -96,6 +96,7 @@ The shared language for skills, templates and docs. Use these words — don't in
 | **Stacked PRs** | Pull requests built on top of each other and reviewed bottom-up. Keep the stack at most 3 or 4 deep, the upper ones in draft. |
 | **Draft PR** | A pull request opened while work continues, so CI runs early; reviewers aren't asked yet. |
 | **Conventional Commits** | A commit message format, `<type>[optional scope]: <description>`, with `!` or a `BREAKING CHANGE:` footer for breaking changes. strong-programmer uses it for every commit and PR title unless told otherwise. |
+| **Should-when** | A test name that reads with the class as the subject: `should <outcome> when <condition>`. |
 | **Characterization test** | A test that records what code does today, odd parts included, so a change can't alter it unnoticed. |
 | **Precedent** | A place in the codebase that already makes the same kind of change you're about to make; you read it and follow it. |
 | **Branch by abstraction** | Replacing an old mechanism inside a codebase: put the new one behind the interface callers already use, move callers over in small steps, then delete the old one. |
