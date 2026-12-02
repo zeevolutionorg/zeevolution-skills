@@ -8,12 +8,15 @@ Each release lists, **per document**, what changed — so people using the templ
 ## 📑 Contents
 
 - [🔜 Unreleased](#-unreleased)
-- [🏷️ 0.3.0 — 2026-12-01](#️-030--2026-12-01)
+- [🏷️ 0.4.0 — 2026-12-02](#️-040--2026-12-02)
   - [✨ Changed — skills](#-changed--skills)
   - [🔌 Changed — delivery and quality](#-changed--delivery-and-quality)
+- [🏷️ 0.3.0 — 2026-12-01](#️-030--2026-12-01)
+  - [✨ Changed — skills](#-changed--skills-1)
+  - [🔌 Changed — delivery and quality](#-changed--delivery-and-quality-1)
 - [🏷️ 0.2.0 — 2026-11-30](#️-020--2026-11-30)
   - [✨ Added — skills](#-added--skills)
-  - [🔌 Changed — delivery and quality](#-changed--delivery-and-quality-1)
+  - [🔌 Changed — delivery and quality](#-changed--delivery-and-quality-2)
   - [📄 Changed — documents (software-engineering)](#-changed--documents-software-engineering)
 - [🏷️ 0.1.0 — 2026-11-23](#️-010--2026-11-23)
   - [✨ Added — skills](#-added--skills-1)
@@ -24,12 +27,23 @@ Each release lists, **per document**, what changed — so people using the templ
 
 ## 🔜 Unreleased
 
-- `software-engineering/strong-programmer` — **Test names:** a new test reads as a sentence with the class as the subject, `should <outcome> when <condition>` (Dan North; *Software Engineering at Google*, chapter 12). "When this is set, this should happen" states the same facts in the wrong order. A name that needs "and" between two expectations is split. In `review-pr` and `review-code` a name that states neither the outcome nor the condition is a suggestion, and a must-fix only when the name hides which behavior failed. A file that already uses one consistent sentence form keeps it.
-- The software-engineering guide lists test names under what `strong-programmer` knows. The glossary and the credits name the should-when sentence and its sources.
-- The leak-check allowlist includes `dannorth.net` and `abseil.io`, the public sources cited for that sentence.
-- `software-engineering/strong-programmer` — **Writing for readers:** code, comments, and names are an essay for a person who was not in the room (Knuth; Abelson and Sussman). A ticket, a decision-record number, or a private code stays only when the same sentence says what it means. A comment must agree with the code and add what the code cannot say (Kernighan and Plauger). In `review-pr` and `review-code` a lookup token is a suggestion, and a must-fix only when the reader cannot tell what the code does without it. A comment that contradicts the code is a must-fix.
-- The leak-check allowlist includes `literateprogramming.com`, the source for Knuth's essay.
-- `software-engineering/strong-programmer` — **Test pyramid:** each responsibility gets the lowest test that can see it (Ham Vocke, "The Practical Test Pyramid"). Domain decisions are unit tests. A boundary that parses or writes data also gets one narrow integration test, run locally, never against production. A contract is written by the consumer when another team shares the interface. User-interface tests and acceptance tests are orthogonal to end-to-end tests, and end-to-end tests stay a handful of core journeys. A higher test that restates a lower one is deleted. In `review-pr` and `review-code`, a missing lower test is a must-fix; a duplicated higher test is a suggestion.
+Nothing yet.
+
+## 🏷️ 0.4.0 — 2026-12-02
+
+Teaches `strong-programmer` how to write and test code a reader can follow: test names, the test pyramid, and code written as an essay for a person.
+
+### ✨ Changed — skills
+
+- `software-engineering/strong-programmer`
+  - **Test names:** a new test reads as a sentence with the class as the subject, `should <outcome> when <condition>` (Dan North; *Software Engineering at Google*, chapter 12). "When this is set, this should happen" states the same facts in the wrong order. A name that needs "and" between two expectations is split. In `review-pr` and `review-code` a name that states neither the outcome nor the condition is a suggestion, and a must-fix only when the name hides which behavior failed. A file that already uses one consistent sentence form keeps it.
+  - **Test pyramid:** each responsibility gets the lowest test that can see it (Ham Vocke, "The Practical Test Pyramid"). Domain decisions are unit tests. A boundary that parses or writes data also gets one narrow integration test, run locally, never against production. A contract is written by the consumer when another team shares the interface. User-interface tests and acceptance tests are orthogonal to end-to-end tests, and end-to-end tests stay a handful of core journeys. A higher test that restates a lower one is deleted. In `review-pr` and `review-code`, a missing lower test is a must-fix; a duplicated higher test is a suggestion.
+  - **Writing for readers:** code, comments, and names are an essay for a person who was not in the room (Knuth; Abelson and Sussman). A ticket, a decision-record number, or a private code stays only when the same sentence says what it means. A comment must agree with the code and add what the code cannot say (Kernighan and Plauger). In `review-pr` and `review-code` a lookup token is a suggestion, and a must-fix only when the reader cannot tell what the code does without it. A comment that contradicts the code is a must-fix.
+  - The software-engineering guide lists test names under what `strong-programmer` knows. The glossary and the credits name the should-when sentence and its sources.
+
+### 🔌 Changed — delivery and quality
+
+- The leak-check allowlist includes `dannorth.net`, `abseil.io` and `literateprogramming.com`, the public sources cited for the test-name sentence and for Knuth's essay.
 
 ## 🏷️ 0.3.0 — 2026-12-01
 
