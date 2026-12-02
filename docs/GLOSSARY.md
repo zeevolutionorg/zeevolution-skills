@@ -97,6 +97,8 @@ The shared language for skills, templates and docs. Use these words — don't in
 | **Draft PR** | A pull request opened while work continues, so CI runs early; reviewers aren't asked yet. |
 | **Conventional Commits** | A commit message format, `<type>[optional scope]: <description>`, with `!` or a `BREAKING CHANGE:` footer for breaking changes. strong-programmer uses it for every commit and PR title unless told otherwise. |
 | **Should-when** | A test name that reads with the class as the subject: `should <outcome> when <condition>`. |
+| **Test pyramid** | A suite with many fast, narrow tests and fewer tests as the scope grows. The ice-cream cone is that shape turned upside down. |
+| **Narrow integration test** | A test of one boundary with one outside part, run locally. It proves values survive the crossing. It does not re-check the decisions a unit test already covers. |
 | **Characterization test** | A test that records what code does today, odd parts included, so a change can't alter it unnoticed. |
 | **Precedent** | A place in the codebase that already makes the same kind of change you're about to make; you read it and follow it. |
 | **Branch by abstraction** | Replacing an old mechanism inside a codebase: put the new one behind the interface callers already use, move callers over in small steps, then delete the old one. |

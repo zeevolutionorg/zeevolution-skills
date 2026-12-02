@@ -76,6 +76,29 @@ def test_modes(mode):
     assert f"`{mode}`" in TEXT
 
 
+def test_every_mode_places_tests_on_the_pyramid():
+    pyramid = read("practices/test-pyramid.md")
+    assert "practices/test-pyramid.md" in TEXT
+    for mode in ("develop", "review-pr", "review-code"):
+        assert f"`{mode}`" in pyramid
+    for rule in (
+        "different granularity",
+        "ice-cream",
+        "observable behavior",
+        "private method",
+        "trivial code",
+        "Narrow integration",
+        "production",
+        "Consumer-driven",
+        "orthogonal",
+        "core value",
+        "arrange, act, assert",
+        "as far down",
+        "speed and scope",
+    ):
+        assert rule in pyramid, rule
+
+
 def test_every_mode_names_tests_should_when():
     names = read("practices/test-names.md")
     assert "should <outcome> when <condition>" in TEXT
@@ -145,6 +168,26 @@ def test_review_verdicts_and_labels(term):
                 "The sentence",
                 "One behavior",
                 "When the file already has a form",
+                "Applying it in each mode",
+                "Sources",
+            ],
+        ),
+        (
+            "practices/test-pyramid.md",
+            [
+                "The shape",
+                "Which test for which responsibility",
+                "Unit tests",
+                "Integration tests",
+                "Contract tests",
+                "User interface tests",
+                "End-to-end tests",
+                "Acceptance tests",
+                "Exploratory testing",
+                "In the pipeline",
+                "Avoiding duplication",
+                "Clean test code",
+                "When the team already has names",
                 "Applying it in each mode",
                 "Sources",
             ],

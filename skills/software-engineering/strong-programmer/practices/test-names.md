@@ -1,6 +1,6 @@
 # Test names
 
-A test name is a sentence. The class under test is the subject, and the name is the rest of the sentence. Use this in every mode: when you write a test (`develop`), and when you read one (`review-pr`, `review-code`).
+A test name is a sentence. The class under test is the subject, and the name is the rest of the sentence. Use this in every mode: when you write a test (`develop`), and when you read one (`review-pr`, `review-code`). Which layer that test belongs on is [the test pyramid](test-pyramid.md).
 
 ## The sentence
 

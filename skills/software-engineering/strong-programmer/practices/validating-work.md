@@ -18,7 +18,7 @@ CI is the source of truth: when the Makefile and the CI workflow disagree, run w
 
 ## Run them locally
 
-1. Run the narrowest check first — the test for the code you changed — then the whole suite and the linters CI runs.
+1. Run the narrowest check first — the lowest test that can see the change ([the test pyramid](test-pyramid.md)) — then the whole suite and the linters CI runs.
 2. For a behavior change, write or update a test that fails without your change and passes with it. A tidying keeps the existing tests green.
 3. If a check can't run here (a missing tool, service or credential), say which one and why. Don't skip it silently, and never work around a security control to make it run.
 4. A red check you didn't cause still matters: confirm it also fails on the base branch, and say so.
