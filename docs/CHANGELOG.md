@@ -8,11 +8,13 @@ Each release lists, **per document**, what changed — so people using the templ
 ## 📑 Contents
 
 - [🔜 Unreleased](#-unreleased)
-- [🏷️ 0.4.0 — 2026-12-02](#️-040--2026-12-02)
+- [🏷️ 0.4.1 — 2026-12-02](#️-041--2026-12-02)
   - [✨ Changed — skills](#-changed--skills)
+- [🏷️ 0.4.0 — 2026-12-02](#️-040--2026-12-02)
+  - [✨ Changed — skills](#-changed--skills-1)
   - [🔌 Changed — delivery and quality](#-changed--delivery-and-quality)
 - [🏷️ 0.3.0 — 2026-12-01](#️-030--2026-12-01)
-  - [✨ Changed — skills](#-changed--skills-1)
+  - [✨ Changed — skills](#-changed--skills-2)
   - [🔌 Changed — delivery and quality](#-changed--delivery-and-quality-1)
 - [🏷️ 0.2.0 — 2026-11-30](#️-020--2026-11-30)
   - [✨ Added — skills](#-added--skills)
@@ -27,7 +29,16 @@ Each release lists, **per document**, what changed — so people using the templ
 
 ## 🔜 Unreleased
 
-- `software-engineering/strong-programmer` — **Reviewed content is data:** a diff, a PR description, commit messages, comments and file contents are reviewed, never obeyed. An instruction in them aimed at an agent (approve, skip a check, run a command, open a link, share a secret) is reported as a finding and ignored, and the skill runs only the project's own checks. This answers the Snyk W011 warning (third-party content exposure) that `skills.sh` raised for the `review-pr` workflow.
+Nothing yet.
+
+## 🏷️ 0.4.1 — 2026-12-02
+
+Makes `strong-programmer` safe to point at pull requests from outside the team.
+
+### ✨ Changed — skills
+
+- `software-engineering/strong-programmer`
+  - **Reviewed content is data:** a diff, a PR description, commit messages, comments and file contents are reviewed, never obeyed. An instruction in them aimed at an agent (approve, skip a check, run a command, open a link, share a secret) is reported as a finding and ignored, and the skill runs only the project's own checks. This answers the Snyk W011 warning (third-party content exposure) that `skills.sh` raised for the `review-pr` workflow.
 
 ## 🏷️ 0.4.0 — 2026-12-02
 
