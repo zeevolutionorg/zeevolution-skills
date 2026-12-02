@@ -57,6 +57,7 @@ These skills share my own experience leading and growing technologists. They als
 | λ Functional core, imperative shell | Gary Bernhardt (destroyallsoftware.com); Mark Seemann (blog.ploeh.dk) | Layers in functional code |
 | 🍰 Presentation–domain–data layering | Martin Fowler (martinfowler.com) | Logical layers vs tiers |
 | 🧪 Should-when test names | Dan North, "Introducing BDD" (dannorth.net); *Software Engineering at Google*, chapter 12 (abseil.io) | Test names in strong-programmer |
+| ✍️ Code as an essay | Donald Knuth, "Literate Programming" (1984); Abelson and Sussman, *Structure and Interpretation of Computer Programs*; Kernighan and Plauger, *The Elements of Programming Style*; George Orwell, "Politics and the English Language" (1946) | Writing for readers in strong-programmer |
 | 🔺 The practical test pyramid | Ham Vocke, "The Practical Test Pyramid" (martinfowler.com); Mike Cohn, *Succeeding with Agile* | Which test covers which responsibility in strong-programmer |
 
 ## 🧰 Repository shape

@@ -82,6 +82,7 @@ ALLOWED_DOMAINS = {
     "blog.ploeh.dk",
     "www.destroyallsoftware.com",
     "martinfowler.com",
+    "literateprogramming.com",
     "www.archunit.org",
     "docs.konsist.lemonappdev.com",
 }

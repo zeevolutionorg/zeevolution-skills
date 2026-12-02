@@ -41,6 +41,7 @@ What `strong-programmer` knows and how deep. Open a node only when the task need
 
 - ✅ [Pull requests](practices/pull-requests.md) — size, stacking, drafts, descriptions, reviewing
 - ✅ [Test names](practices/test-names.md) — `should <outcome> when <condition>`, in every mode
+- ✅ [Writing for readers](practices/writing-for-readers.md) — code and comments are an essay for a person, not a lookup token
 - ✅ [The test pyramid](practices/test-pyramid.md) — which test covers which responsibility: unit, narrow integration, contract, UI, end-to-end
 - ✅ [Validating your work](practices/validating-work.md) — run what CI runs, follow the PR's checks
 - ✅ [Working in an existing codebase](practices/existing-codebase.md) — read before you write, reuse its patterns, legacy code

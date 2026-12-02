@@ -76,6 +76,23 @@ def test_modes(mode):
     assert f"`{mode}`" in TEXT
 
 
+def test_every_mode_writes_for_a_person():
+    prose = read("practices/writing-for-readers.md")
+    assert "practices/writing-for-readers.md" in TEXT
+    for mode in ("develop", "review-pr", "review-code"):
+        assert f"`{mode}`" in prose
+    for rule in (
+        "essayist",
+        "people to read",
+        "simply and directly",
+        "everyday",
+        "agree",
+        "rewrite it",
+        "not in the room",
+    ):
+        assert rule in prose, rule
+
+
 def test_every_mode_places_tests_on_the_pyramid():
     pyramid = read("practices/test-pyramid.md")
     assert "practices/test-pyramid.md" in TEXT
@@ -168,6 +185,19 @@ def test_review_verdicts_and_labels(term):
                 "The sentence",
                 "One behavior",
                 "When the file already has a form",
+                "Applying it in each mode",
+                "Sources",
+            ],
+        ),
+        (
+            "practices/writing-for-readers.md",
+            [
+                "The reader",
+                "Who that reader is",
+                "Say it in words they already have",
+                "A comment has to earn its place",
+                "Order for a person",
+                "When the codebase already has a word",
                 "Applying it in each mode",
                 "Sources",
             ],
