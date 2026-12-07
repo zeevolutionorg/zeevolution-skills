@@ -59,6 +59,9 @@ These skills share my own experience leading and growing technologists. They als
 | 🧪 Should-when test names | Dan North, "Introducing BDD" (dannorth.net); *Software Engineering at Google*, chapter 12 (abseil.io) | Test names in strong-programmer |
 | ✍️ Code as an essay | Donald Knuth, "Literate Programming" (1984); Abelson and Sussman, *Structure and Interpretation of Computer Programs*; Kernighan and Plauger, *The Elements of Programming Style*; George Orwell, "Politics and the English Language" (1946) | Writing for readers in strong-programmer |
 | 🔺 The practical test pyramid | Ham Vocke, "The Practical Test Pyramid" (martinfowler.com); Mike Cohn, *Succeeding with Agile* | Which test covers which responsibility in strong-programmer |
+| 💥 Failure paths | Michael T. Nygard, *Release It!*; Martin Kleppmann, *Designing Data-Intensive Applications*; Pat Helland, "Life beyond Distributed Transactions"; Chris Richardson, *Microservices Patterns* | Point of no return, retries and the outbox in strong-programmer |
+| 🤝 Contracts and rollouts | Hyrum Wright, "Hyrum's Law"; Tom Preston-Werner, *Semantic Versioning 2.0.0*; Danilo Sato, "ParallelChange"; Pete Hodgson, "Feature Toggles" (martinfowler.com) | Additive changes and switches in strong-programmer |
+| 🔍 Self-review | Google Engineering Practices, "The Standard of Code Review"; Karl E. Wiegers, *Peer Reviews in Software* | Reading your own diff first in strong-programmer |
 
 ## 🧰 Repository shape
 

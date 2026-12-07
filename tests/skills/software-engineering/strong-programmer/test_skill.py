@@ -116,6 +116,44 @@ def test_every_mode_places_tests_on_the_pyramid():
         assert rule in pyramid, rule
 
 
+@pytest.mark.parametrize(
+    "path, rules",
+    [
+        (
+            "practices/failure-paths.md",
+            ["point of no return", "A log line is neither", "Rethrow", "outbox", "idempotent", "every entry point", "alert"],
+        ),
+        (
+            "practices/public-contracts.md",
+            ["Hyrum", "additively", "consumers", "BREAKING CHANGE", "switch", "known-good", "Rollback is"],
+        ),
+        (
+            "practices/self-review.md",
+            ["production code", "Duplicates", "Claims", "Tidying mixed in", "open questions", "done well"],
+        ),
+    ],
+)
+def test_develop_habits_are_written_down(path, rules):
+    text = read(path)
+    assert path in TEXT
+    for mode in ("develop", "review-pr", "review-code"):
+        assert f"`{mode}`" in text
+    for rule in rules:
+        assert rule in text, rule
+
+
+def test_develop_reviews_its_own_diff_before_validating():
+    step6 = TEXT.split("6. **Validate.**", 1)[1].split("7. **Report.**", 1)[0]
+    assert "practices/self-review.md" in step6
+    assert step6.index("self-review") < step6.index("run what CI runs")
+
+
+def test_develop_designs_failure_paths_and_contracts_while_writing():
+    step5 = TEXT.split("5. **Do the work.**", 1)[1].split("6. **Validate.**", 1)[0]
+    assert "practices/failure-paths.md" in step5
+    assert "practices/public-contracts.md" in step5
+
+
 def test_every_mode_names_tests_should_when():
     names = read("practices/test-names.md")
     assert "should <outcome> when <condition>" in TEXT
@@ -140,7 +178,10 @@ def test_seven_steps(number, step):
     "shape, sections",
     [
         ("review", ["Verdict", "What I checked", "Context", "Findings", "Tidy First", "Not covered yet"]),
-        ("develop", ["The change", "Design choices", "Tidyings", "Validation", "PR description", "Not covered yet"]),
+        (
+            "develop",
+            ["The change", "Design choices", "Tidyings", "Self-review", "Validation", "PR description", "Not covered yet"],
+        ),
     ],
     ids=["review", "develop"],
 )
@@ -198,6 +239,40 @@ def test_review_verdicts_and_labels(term):
                 "A comment has to earn its place",
                 "Order for a person",
                 "When the codebase already has a word",
+                "Applying it in each mode",
+                "Sources",
+            ],
+        ),
+        (
+            "practices/failure-paths.md",
+            [
+                "Find the point of no return",
+                "Don't swallow after the point of no return",
+                "A retry runs everything again",
+                "Know where the transaction starts",
+                "Make it visible",
+                "Test it",
+                "Applying it in each mode",
+                "Sources",
+            ],
+        ),
+        (
+            "practices/public-contracts.md",
+            [
+                "What counts as a contract",
+                "Change it additively",
+                "Roll out dark",
+                "Applying it in each mode",
+                "Sources",
+            ],
+        ),
+        (
+            "practices/self-review.md",
+            [
+                "How",
+                "What to look for",
+                "Delete what you don't use",
+                "Tell the reviewer where to look hard",
                 "Applying it in each mode",
                 "Sources",
             ],
