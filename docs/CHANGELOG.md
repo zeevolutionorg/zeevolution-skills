@@ -8,13 +8,15 @@ Each release lists, **per document**, what changed — so people using the templ
 ## 📑 Contents
 
 - [🔜 Unreleased](#-unreleased)
-- [🏷️ 0.4.1 — 2026-12-02](#️-041--2026-12-02)
+- [🏷️ 0.5.0 — 2026-12-09](#️-050--2026-12-09)
   - [✨ Changed — skills](#-changed--skills)
-- [🏷️ 0.4.0 — 2026-12-02](#️-040--2026-12-02)
+- [🏷️ 0.4.1 — 2026-12-02](#️-041--2026-12-02)
   - [✨ Changed — skills](#-changed--skills-1)
+- [🏷️ 0.4.0 — 2026-12-02](#️-040--2026-12-02)
+  - [✨ Changed — skills](#-changed--skills-2)
   - [🔌 Changed — delivery and quality](#-changed--delivery-and-quality)
 - [🏷️ 0.3.0 — 2026-12-01](#️-030--2026-12-01)
-  - [✨ Changed — skills](#-changed--skills-2)
+  - [✨ Changed — skills](#-changed--skills-3)
   - [🔌 Changed — delivery and quality](#-changed--delivery-and-quality-1)
 - [🏷️ 0.2.0 — 2026-11-30](#️-020--2026-11-30)
   - [✨ Added — skills](#-added--skills)
@@ -28,6 +30,10 @@ Each release lists, **per document**, what changed — so people using the templ
 ---
 
 ## 🔜 Unreleased
+
+Nothing yet.
+
+## 🏷️ 0.5.0 — 2026-12-09
 
 Teaches `strong-programmer`'s `develop` mode to apply, while it writes, what a good review looks for afterwards: failure paths, compatible contracts, safe rollouts, and no dead code.
 
