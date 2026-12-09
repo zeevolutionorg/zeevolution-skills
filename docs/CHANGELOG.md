@@ -29,7 +29,16 @@ Each release lists, **per document**, what changed — so people using the templ
 
 ## 🔜 Unreleased
 
-Nothing yet.
+Teaches `strong-programmer`'s `develop` mode to apply, while it writes, what a good review looks for afterwards: failure paths, compatible contracts, safe rollouts, and no dead code.
+
+### ✨ Changed — skills
+
+- `software-engineering/strong-programmer`
+  - **Failure paths:** for each step that changes state or calls outside, `develop` marks the point of no return, then picks a way out for a later step that fails: rethrow, record the owed work, or swallow with a metric and an alert when the step is optional. A log line alone is not a way out. It writes the retry out, so a side effect before a failing step does not run twice, and checks the transaction at every entry point before claiming "this rolls back". In `review-pr`, a swallowed failure after a point of no return is a must-fix.
+  - **Contracts and rollouts:** before it changes a response, event or spec that others use, it finds the consumers and prefers the additive shape (expand, migrate, contract). Risky behavior ships behind a switch that starts off, falls back to the known-good path, and is rolled back by turning it off. In `review-pr`, a changed shape on an existing contract with no word about consumers is a must-fix.
+  - **Self-review:** `develop` reads its own diff as `review-pr` would before validating: size, unused code (a call from a test does not count), duplicated lists, swallowed failures, changed contracts, comments that are not true for every caller, and tidyings mixed into behavior. The report gains a **Self-review** section, and the PR description names where to look hard and the open questions.
+  - **Tidy First:** reformatting or re-wrapping a file you also change for behavior is a tidying: its own `style:` commit, first.
+  - Two new evals, thirteen in all. The router stays under its word budget; the guide, the glossary and the credits cover the new practices.
 
 ## 🏷️ 0.4.1 — 2026-12-02
 

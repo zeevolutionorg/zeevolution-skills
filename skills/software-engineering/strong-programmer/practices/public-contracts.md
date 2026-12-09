@@ -1,0 +1,63 @@
+# Contracts and rollouts
+
+Other people's code depends on yours. Change what they see only in ways that keep them working, and ship risky behavior so that turning it off is cheap.
+
+## What counts as a contract
+
+Anything someone else has code, scripts or dashboards for:
+
+- an HTTP response: its fields, their nesting, the status codes, whether an error has a body;
+- request rules: which fields are required, which values are accepted;
+- an event's payload and its status or type values;
+- a table or file that another team reads;
+- a published API spec, and a locked or generated one above all;
+- the names of flags and settings that operators set.
+
+Hyrum's law: with enough users, every observable behavior gets depended on, whether you promised it or not. "It's only an internal endpoint" is a reason to check the consumers, not to skip it.
+
+## Change it additively
+
+| Change | Effect on callers | Do this instead |
+|---|---|---|
+| Add an optional field | Compatible | Fine |
+| Move or rename a field, or nest it under a new object | Breaks every reader of the old place | Keep the old field and add the new one beside it; remove the old one in a later release |
+| Remove a field or a value | Breaks readers | Deprecate first, say when it goes, remove later |
+| Add a required request field or a stricter rule | Breaks senders that don't send it | Accept it and default it; require it only for new callers |
+| Add a status or enum value | Breaks readers that handle each value | Announce it; check who reads the field |
+| Give an error response a body, or change its status | Usually compatible; check parsers that expect it empty | Say it in the description |
+
+An order endpoint used to answer `{"id": 42, "status": "PAID"}`. A change that answers `{"order": {"id": 42, "status": "PAID"}, "outcome": "OK"}` makes a script that reads `status` get nothing — and treat every order as unpaid. The compatible shape is `{"id": 42, "status": "PAID", "outcome": "OK"}`.
+
+Steps:
+
+1. **Find the consumers.** Search the repository, the generated clients, the contract tests and the spec; ask the owning team when the endpoint is public.
+2. **Prefer additive.** Expand, migrate the callers, then contract: three steps, usually three releases.
+3. **If it must break**, give it a new version or route, deprecate the old one, and mark the commit: `feat(api)!:` or a `BREAKING CHANGE:` footer ([commit messages](pull-requests.md#commit-messages-and-titles)).
+4. **Say who is affected** in the PR description, in a sentence a reviewer can check.
+
+## Roll out dark
+
+New behavior with real consequences — money, messages, deleted data — ships behind a switch that starts off.
+
+- **Plumbing first.** Land the code with the switch off, in its own PR, so reviewing the risky logic doesn't also mean reviewing the wiring.
+- **Read the switch at call time.** Turning it off takes effect on the next call, with no deploy.
+- **Fall back to the known-good path.** If the switch can't be read, use the old behavior, and log that you did.
+- **Widen in steps:** a test environment, an allow list, a percentage, everyone. Choose the percentage from a stable id, so one customer always takes one path.
+- **Rollback is "switch off".** Keep the old path until the new one has run everywhere; deleting the old path and the switch is its own later change ([tidy **after**](tidy-first/README.md#first-after-later-never)).
+- **Expect mixed paths.** A retry can take a different path than the first attempt when the switch flipped in between. Check that each path accepts the state the other leaves behind.
+- **Write the rollback in the PR:** which switch, which value, what happens to work already in flight.
+
+## Applying it in each mode
+
+| Mode | What to do |
+|---|---|
+| `develop` | Before changing a response, event or spec, find the consumers and choose the additive shape; put risky behavior behind a switch that starts off, with the old path as the fallback; state the rollback in the description |
+| `review-pr` | Compare the response, event and spec before and after. A changed shape on an existing contract with no word about consumers is a major; offer the additive shape and ask if the consumers are covered |
+| `review-code` | List contracts that have no spec or no contract test, and switches whose old path is long dead |
+
+## Sources
+
+- Hyrum Wright, "Hyrum's Law" (hyrumslaw.com) and *Software Engineering at Google* (O'Reilly, 2020), ch. 1.
+- Tom Preston-Werner, *Semantic Versioning 2.0.0* (semver.org): what a breaking change is.
+- Danilo Sato, "ParallelChange" (martinfowler.com): expand, migrate, contract.
+- Pete Hodgson, "Feature Toggles (aka Feature Flags)" (martinfowler.com): release toggles and how long to keep them.

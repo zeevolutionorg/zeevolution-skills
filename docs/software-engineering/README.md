@@ -78,6 +78,9 @@ It steps in on its own when you ask for a review or an implementation. You can a
 | Test names | ✅ `should <outcome> when <condition>`, in `develop`, `review-code` and `review-pr` |
 | Writing for readers | ✅ code and comments as an essay for a person; no lookup tokens, in every mode |
 | Test pyramid | ✅ which test covers which responsibility — unit, narrow integration, contract, UI, end-to-end — in every mode |
+| Failure paths | ✅ the point of no return, swallowed errors, retries, transaction boundaries, in `develop`, `review-pr` and `review-code` |
+| Contracts and rollouts | ✅ additive changes, finding consumers, switches that start off, rollback |
+| Self-review | ✅ `develop` reads its own diff first: size, unused code, duplicates, failure paths, contracts, claims |
 | Tidy First | ✅ first / after / later / never, the 15 tidyings, managing them, coupling and cohesion |
 | Layers and hexagonal architecture | ✅ dependency rule, ports and adapters, composition root, overkill signals; in all six approaches; enforced in Kotlin and Java |
 

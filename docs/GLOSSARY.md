@@ -100,6 +100,10 @@ The shared language for skills, templates and docs. Use these words — don't in
 | **Writing for readers** | Treating code, comments, and names as an essay for a person who was not in the room. A token that only the author can expand does not belong there unless the same sentence says what it means. |
 | **Test pyramid** | A suite with many fast, narrow tests and fewer tests as the scope grows. The ice-cream cone is that shape turned upside down. |
 | **Narrow integration test** | A test of one boundary with one outside part, run locally. It proves values survive the crossing. It does not re-check the decisions a unit test already covers. |
+| **Point of no return** | A step that can't be undone, such as an accepted payment or a sent message. Every step after it must be safe to run again or must record the work still owed. A log line is neither. |
+| **Failure path** | What a step does when it fails, and what has already happened by then. strong-programmer designs it while writing the step. |
+| **Additive change** | A change to a response, event or spec that only adds, so existing callers keep working. Moves, renames and removals break them. |
+| **Self-review** | Reading your own diff as a reviewer who wasn't there would, before validating and opening the PR. |
 | **Characterization test** | A test that records what code does today, odd parts included, so a change can't alter it unnoticed. |
 | **Precedent** | A place in the codebase that already makes the same kind of change you're about to make; you read it and follow it. |
 | **Branch by abstraction** | Replacing an old mechanism inside a codebase: put the new one behind the interface callers already use, move callers over in small steps, then delete the old one. |
