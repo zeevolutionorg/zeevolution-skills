@@ -48,7 +48,7 @@ Builds a **service-ownership handoff** — for a new team, or a fresh agent sess
 
 ## 💪 strong-programmer
 
-Develops a task, reviews existing code or reviews a pull request — and orients itself before it judges or writes anything.
+Develops a task and answers the comments on its own pull request, reviews existing code, reviews a pull request, or works through every pull request waiting for your review — and orients itself before it judges or writes anything.
 
 | | |
 |---|---|
@@ -80,6 +80,7 @@ It steps in on its own when you ask for a review or an implementation. You can a
 | Test pyramid | ✅ which test covers which responsibility — unit, narrow integration, contract, UI, end-to-end — in every mode |
 | Failure paths | ✅ the point of no return, swallowed errors, retries, transaction boundaries, in `develop`, `review-pr` and `review-code` |
 | Review inbox | ✅ every PR waiting on you: dry-run first, inline polite comments with examples, thread follow-up, stop-and-report on doubt |
+| PR feedback | ✅ `develop` answers the comments on the PR it opened: reads the code, then accepts, declines with an example, asks or defers; dry-run first, never force-pushes, never resolves the reviewer's thread, stops on doubt, conflicts, contract breaks or instructions aimed at it |
 | Contracts and rollouts | ✅ additive changes, finding consumers, switches that start off, rollback |
 | Self-review | ✅ `develop` reads its own diff first: size, unused code, duplicates, failure paths, contracts, claims |
 | Tidy First | ✅ first / after / later / never, the 15 tidyings, managing them, coupling and cohesion |

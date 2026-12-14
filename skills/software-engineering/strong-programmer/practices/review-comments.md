@@ -1,6 +1,6 @@
 # Review comments
 
-How to write a review comment so the author understands it, agrees with it and can act on it. Used wherever a mode posts comments: `review-inbox` posts them, `review-pr` writes them in its report, `review-code` turns them into PR-sized fixes, and `develop` applies them when it reads its own diff.
+How to write a review comment so the author understands it, agrees with it and can act on it. Used wherever a mode posts comments: `review-inbox` posts them, `review-pr` writes them in its report, `review-code` turns them into PR-sized fixes, and `develop` applies them when it reads its own diff and when it replies to comments on its PR ([PR feedback](pr-feedback.md)).
 
 ## Anchor it to the line
 
@@ -60,7 +60,7 @@ Passing `order.id()` as an idempotency key also lets the gateway ignore a repeat
 
 | Mode | What to do |
 |---|---|
-| `develop` | When you read your own diff, write each finding the way you would want to receive it, then fix it |
+| `develop` | When you read your own diff, write each finding the way you would want to receive it, then fix it. When you reply to a reviewer on your PR, write the reply the same way: what changed and the commit, or a reasoned decline with an example ([PR feedback](pr-feedback.md)) |
 | `review-pr` | Nothing is posted: label each finding, give the reason, an example and a suggested change, and keep file and line in the report |
 | `review-code` | Nothing is posted: group findings into PR-sized fixes, each written like a comment, with file and line |
 | `review-inbox` | Post every finding as an inline comment on its line; the review body is only the summary |

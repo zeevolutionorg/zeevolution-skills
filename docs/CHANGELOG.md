@@ -32,13 +32,14 @@ Each release lists, **per document**, what changed — so people using the templ
 
 ## 🔜 Unreleased
 
-Adds a mode to `strong-programmer` that works through every PR waiting for your review.
+Adds a mode to `strong-programmer` that works through every PR waiting for your review, and teaches `develop` to answer the comments on its own PR.
 
 ### ✨ Changed — skills
 
 - `software-engineering/strong-programmer`
   - **Review inbox:** the new `review-inbox` mode collects open PRs where you are a requested reviewer, reviews each with the `review-pr` rules, and follows up on your own threads: it reads the reply and the later diff, replies "Looks good, thanks" and resolves a thread only when the change fixes what you asked, and leaves it open otherwise. It is a dry-run by default: it writes the planned comments, verdicts and resolutions and posts nothing until you confirm, unless you start the run with `auto`. Any blocker or major means Request changes; no major means Approve. It stops and reports, doing nothing on that PR, when severity or the verdict is unclear, the diff is over 2,000 lines or unreadable, CI is red, pending or missing, or the PR holds instructions for the reviewer, secrets, personal data or security-sensitive code. It resolves only threads you opened, and a small ledger in your XDG state folder tracks the last reviewed commit of each PR.
   - **Review comments:** every finding is an inline comment on its own line, polite and phrased as a question or an offer, with why it matters, an example and a suggested change.
+  - **PR feedback:** on each run or resume with an open PR, and when you say "address the comments", `develop` collects the unresolved threads and comments other people left on the PR it opened. It reads the code first, then accepts a comment that holds up (the change, in its own commit), declines one that does not (a polite reply with the reason and an example), asks you when it is unclear, or proposes a follow-up when it is out of scope. It replies in the same thread in the review-comments style, pushes only new commits to the PR's branch (never a force-push), and never resolves the reviewer's thread. It is a dry-run by default, like the inbox: it plans each decision, change and reply and pushes nothing until you confirm, unless you start the run with `auto`. It stops and asks, doing nothing for that comment, on doubt, conflicting comments, scope growth, a contract break, security-sensitive changes or instructions aimed at the agent. The develop report gains a **Feedback** section.
 
 ## 🏷️ 0.5.0 — 2026-12-09
 

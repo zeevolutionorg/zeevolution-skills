@@ -72,7 +72,7 @@ The other PRs in the queue continue.
 
 | Mode | What to do |
 |---|---|
-| `develop` | Not used; it applies the comments it gets, it does not run the inbox |
+| `develop` | Not used; it answers the comments it gets with [PR feedback](pr-feedback.md), it does not run the inbox |
 | `review-pr` | Not used; this practice builds on `review-pr`, not the reverse |
 | `review-code` | Not used |
 | `review-inbox` | The whole practice: collect, plan, follow up on threads, then post on confirmation |
