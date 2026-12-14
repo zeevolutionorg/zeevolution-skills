@@ -8,6 +8,7 @@ Each release lists, **per document**, what changed — so people using the templ
 ## 📑 Contents
 
 - [🔜 Unreleased](#-unreleased)
+- [🏷️ 0.6.0 — 2026-12-14](#️-060--2026-12-14)
   - [✨ Changed — skills](#-changed--skills)
 - [🏷️ 0.5.0 — 2026-12-09](#️-050--2026-12-09)
   - [✨ Changed — skills](#-changed--skills-1)
@@ -31,6 +32,10 @@ Each release lists, **per document**, what changed — so people using the templ
 ---
 
 ## 🔜 Unreleased
+
+Nothing yet.
+
+## 🏷️ 0.6.0 — 2026-12-14
 
 Adds a mode to `strong-programmer` that works through every PR waiting for your review, and teaches `develop` to answer the comments on its own PR.
 
