@@ -45,7 +45,7 @@ Add the open questions: "I assumed the admin endpoint runs without a transaction
 
 | Mode | What to do |
 |---|---|
-| `develop` | Self-review after the last commit and before validating; list what you fixed under **Self-review** in the report, and the open questions in the PR description |
+| `develop` | Self-review after the last commit and before validating; list what you fixed under **Self-review** in the report, and the open questions in the PR description. Do it again for the commits that answer review comments, before pushing them ([PR feedback](pr-feedback.md)) |
 | `review-pr` | The same table, from the reviewer's side: label each finding, and say what is done well alongside what to fix |
 | `review-code` | Use the table as the list of smells to sweep for, starting where the risk is |
 

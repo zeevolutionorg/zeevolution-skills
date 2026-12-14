@@ -47,6 +47,9 @@ What `strong-programmer` knows and how deep. Open a node only when the task need
 - ✅ [Failure paths](practices/failure-paths.md) — the point of no return, swallowed errors, retries, transaction boundaries
 - ✅ [Contracts and rollouts](practices/public-contracts.md) — additive changes, finding consumers, switches and rollback
 - ✅ [Self-review](practices/self-review.md) — read your own diff as a reviewer would, before opening the PR
+- ✅ [Review inbox](practices/review-inbox.md) — every PR waiting on you: dry-run plan, thread follow-up, verdicts, stop-and-report
+- ✅ [PR feedback](practices/pr-feedback.md) — `develop` answers comments on its own PR: accept, decline, ask or defer, dry-run first, never resolves the reviewer's thread
+- ✅ [Review comments](practices/review-comments.md) — inline on the line, polite and didactic, with an example and a suggested change
 - ✅ [Working in an existing codebase](practices/existing-codebase.md) — read before you write, reuse its patterns, legacy code
 - ✅ [Tidy First](practices/tidy-first/README.md) — small structural changes before, after, or instead of a behavior change
   - ✅ [The 15 tidyings](practices/tidy-first/tidyings.md)

@@ -79,7 +79,7 @@ Every category groups skills for one area of work, all built on the same foundat
 2. ⚙️ **Set up once** — run **`/setup-zeevolution-skills`**: your name, discipline, where documents go and language. Every category reuses these answers.
 3. 🗂️ **Pick a category and run a skill:**
    - 🌱 **Career management** — `/career-hub-toolkit me` for your own career, or `/career-hub-toolkit Ana Souza, Data Scientist L3` for someone you lead.
-   - 🛠️ **Software engineering** — `/create-adr` to record a technical decision, `/service-handoff` to hand a service over to another team, or just ask for a code review or a task to be implemented: `strong-programmer` steps in.
+   - 🛠️ **Software engineering** — `/create-adr` to record a technical decision, `/service-handoff` to hand a service over to another team, or just ask for a code review, your review inbox, a task to be implemented or the comments on its PR to be addressed: `strong-programmer` steps in.
 
 ## 📦 Install
 
@@ -144,7 +144,7 @@ Every skill that creates documents ends with something you can use, in this orde
 |---|---|---|
 | 🏛️ [create-adr](skills/software-engineering/create-adr/SKILL.md) | 🤖 automatic — or type `/create-adr` | Writes an **Architecture Decision Record** — the *why* behind a technical decision — from a shipped spec + plan, merged PRs, an interview, or by superseding an older one |
 | 🤝 [service-handoff](skills/software-engineering/service-handoff/SKILL.md) | ⌨️ you run it | Builds a **service-ownership handoff**: stakeholders, recent changes, open PRs, observability baseline, and checklists for the incoming team |
-| 💪 [strong-programmer](skills/software-engineering/strong-programmer/SKILL.md) | 🤖 automatic — or type `/strong-programmer` | **Develops a task, reviews code or reviews a pull request** — after orienting on the paradigm, the language version, the layers and the project's checks; pull-request habits, self-validation and respect for the existing codebase built in |
+| 💪 [strong-programmer](skills/software-engineering/strong-programmer/SKILL.md) | 🤖 automatic — or type `/strong-programmer` | **Develops a task and answers its PR's comments, reviews code, reviews a pull request, or works through your review inbox** — after orienting on the paradigm, the language version, the layers and the project's checks; pull-request habits, self-validation and respect for the existing codebase built in |
 
 📘 **Docs:** [software engineering guide](docs/software-engineering/README.md)
 

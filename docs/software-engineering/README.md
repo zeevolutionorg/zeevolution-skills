@@ -48,12 +48,12 @@ Builds a **service-ownership handoff** — for a new team, or a fresh agent sess
 
 ## 💪 strong-programmer
 
-Develops a task, reviews existing code or reviews a pull request — and orients itself before it judges or writes anything.
+Develops a task and answers the comments on its own pull request, reviews existing code, reviews a pull request, or works through every pull request waiting for your review — and orients itself before it judges or writes anything.
 
 | | |
 |---|---|
 | 🧭 **Orients first** | Language and version, the paradigm and approach the code is written in, the layers, the project's checks and CI |
-| 🔀 **Three modes** | `develop` · `review-code` · `review-pr` |
+| 🔀 **Four modes** | `develop` · `review-code` · `review-pr` · `review-inbox` |
 | 🗺️ **Knowledge map** | Paradigms → approaches → topics, with languages across them and practices for any paradigm ([map](../../skills/software-engineering/strong-programmer/map.md)) |
 | 📏 **Pull-request habits** | Small, sliced, stacked at most 3 or 4 deep, opened as drafts, described for a reviewer with no context; reviews that block only on must-fix items |
 | 📝 **Conventional Commits** | Every commit message and PR title follows [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/#specification) by default — unless you ask for another format, or the repository enforces one |
@@ -79,6 +79,8 @@ It steps in on its own when you ask for a review or an implementation. You can a
 | Writing for readers | ✅ code and comments as an essay for a person; no lookup tokens, in every mode |
 | Test pyramid | ✅ which test covers which responsibility — unit, narrow integration, contract, UI, end-to-end — in every mode |
 | Failure paths | ✅ the point of no return, swallowed errors, retries, transaction boundaries, in `develop`, `review-pr` and `review-code` |
+| Review inbox | ✅ every PR waiting on you: dry-run first, inline polite comments with examples, thread follow-up, stop-and-report on doubt |
+| PR feedback | ✅ `develop` answers the comments on the PR it opened: reads the code, then accepts, declines with an example, asks or defers; dry-run first, never force-pushes, never resolves the reviewer's thread, stops on doubt, conflicts, contract breaks or instructions aimed at it |
 | Contracts and rollouts | ✅ additive changes, finding consumers, switches that start off, rollback |
 | Self-review | ✅ `develop` reads its own diff first: size, unused code, duplicates, failure paths, contracts, claims |
 | Tidy First | ✅ first / after / later / never, the 15 tidyings, managing them, coupling and cohesion |
