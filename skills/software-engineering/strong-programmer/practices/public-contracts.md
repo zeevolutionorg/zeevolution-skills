@@ -35,6 +35,12 @@ Steps:
 3. **If it must break**, give it a new version or route, deprecate the old one, and mark the commit: `feat(api)!:` or a `BREAKING CHANGE:` footer ([commit messages](pull-requests.md#commit-messages-and-titles)).
 4. **Say who is affected** in the PR description, in a sentence a reviewer can check.
 
+## One source for a generated rule
+
+A length, a pattern or an allowed token that both the validator and the published spec enforce lives in one constant. Both use it. Document the error status and the error body. Regenerate the spec with the task that writes it. Do not hand-edit it, and do not assume the default test filter runs the generator.
+
+A missing or blank optional field proceeds. A present value that fails the token rule is a client error.
+
 ## Roll out dark
 
 New behavior with real consequences — money, messages, deleted data — ships behind a switch that starts off.
@@ -51,9 +57,10 @@ New behavior with real consequences — money, messages, deleted data — ships 
 
 | Mode | What to do |
 |---|---|
-| `develop` | Before changing a response, event or spec, find the consumers and choose the additive shape; put risky behavior behind a switch that starts off, with the old path as the fallback; state the rollback in the description |
-| `review-pr` | Compare the response, event and spec before and after. A changed shape on an existing contract with no word about consumers is a major; offer the additive shape and ask if the consumers are covered |
-| `review-code` | List contracts that have no spec or no contract test, and switches whose old path is long dead |
+| `develop` | Before changing a response, event or spec, find the consumers and choose the additive shape; put risky behavior behind a switch that starts off, with the old path as the fallback; state the rollback in the description. A generated spec and its validator share one constant for each limit, and you regenerate the spec with the task that writes it |
+| `review-pr` | Compare the response, event and spec before and after. A changed shape on an existing contract with no word about consumers is a major; offer the additive shape and ask if the consumers are covered. A hand-edited generated spec, or a limit the validator and the spec can drift on, is a major |
+| `review-code` | List contracts that have no spec or no contract test, switches whose old path is long dead, and generated specs that are hand-edited |
+| `review-inbox` | Apply the `review-pr` row while planning each PR |
 
 ## Sources
 

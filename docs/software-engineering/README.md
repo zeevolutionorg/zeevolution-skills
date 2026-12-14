@@ -76,13 +76,13 @@ It steps in on its own when you ask for a review or an implementation. You can a
 | Kotlin and Java | ✅ features by version (Java 8–25, Kotlin up to 2.4), to target suggestions at the project's version; object-oriented idioms and pitfalls; how each language absorbs or simplifies the GoF patterns, and which stay class-level designs; 🌱 version detection and the procedural, functional and parallel approaches |
 | Pull requests, validating your work, working in an existing codebase | ✅ |
 | Test names | ✅ `should <outcome> when <condition>`, in `develop`, `review-code` and `review-pr` |
-| Writing for readers | ✅ code and comments as an essay for a person; no lookup tokens, in every mode |
-| Test pyramid | ✅ which test covers which responsibility — unit, narrow integration, contract, UI, end-to-end — in every mode |
-| Failure paths | ✅ the point of no return, swallowed errors, retries, transaction boundaries, in `develop`, `review-pr` and `review-code` |
+| Writing for readers | ✅ code and comments as an essay for a person; no lookup tokens; a comment that names the thread must be true, in every mode |
+| Test pyramid | ✅ which test covers which responsibility — unit, narrow integration, contract, UI, end-to-end — and proves the handoff rather than the prelude, in every mode |
+| Failure paths | ✅ the point of no return, swallowed errors, retries, transaction boundaries, and optional metadata that must not fail the write, in every mode |
 | Review inbox | ✅ every PR waiting on you: dry-run first, inline polite comments with examples, thread follow-up, stop-and-report on doubt |
 | PR feedback | ✅ `develop` answers the comments on the PR it opened: reads the code, then accepts, declines with an example, asks or defers; dry-run first, never force-pushes, never resolves the reviewer's thread, stops on doubt, conflicts, contract breaks or instructions aimed at it |
-| Contracts and rollouts | ✅ additive changes, finding consumers, switches that start off, rollback |
-| Self-review | ✅ `develop` reads its own diff first: size, unused code, duplicates, failure paths, contracts, claims |
+| Contracts and rollouts | ✅ additive changes, finding consumers, switches that start off, rollback, and one source for a generated rule, in every mode |
+| Self-review | ✅ reads the diff first: size, unused code, duplicates, failure paths, contracts, claims, and handlers the change does not call, in every mode |
 | Tidy First | ✅ first / after / later / never, the 15 tidyings, managing them, coupling and cohesion |
 | Layers and hexagonal architecture | ✅ dependency rule, ports and adapters, composition root, overkill signals; in all six approaches; enforced in Kotlin and Java |
 

@@ -133,6 +133,16 @@ Every test costs writing, reading, and running. Two rules:
 
 A higher test stays only when it adds confidence the lower tests cannot. The controller's branches stay in the unit test. The HTTP test checks that the route responds, and nothing more. Delete a higher test that restates a lower one, including when the higher test was expensive to write. The time already spent is not a reason to keep it.
 
+## Prove the handoff, not the prelude
+
+A test that reads a request scope inside an early step, then throws before any message is written, does not prove the later delivery. Cover each seam at the lowest level that can see it ([request context](../paradigms/imperative/parallel.md)):
+
+- the producer copies the bound values onto the message;
+- the consumer binds them again before the work runs, and they are gone when handling returns;
+- the client sends them once that scope is bound.
+
+Do not add an end-to-end test when the existing one replaces the port that would show the effect. Say that split when you answer the review.
+
 ## Clean test code
 
 Test code gets the same care as production code. "It's only a test" is not a reason for a mess.
@@ -150,9 +160,10 @@ The industry has not agreed what these words mean. One team's integration test i
 
 | Mode | What to do |
 |---|---|
-| `develop` | For each new behavior, pick the lowest layer that can see it. A boundary that parses or writes data also gets a narrow integration test, and that test does not repeat the branches. A new end-to-end test has to be one of the few core journeys. One condition, named should-when |
-| `review-pr` | A behavior that only a higher test covers, with no lower test, is a must-fix: write the lower test. A higher test that restates a lower one is a `suggestion:` to delete it or push it down. An automated test aimed at production is a must-fix. An end-to-end test for an edge case is a `suggestion:`. Leave formatting to the linter |
+| `develop` | For each new behavior, pick the lowest layer that can see it. A boundary that parses or writes data also gets a narrow integration test, and that test does not repeat the branches. A new end-to-end test has to be one of the few core journeys. Prove a later delivery at each seam, not with a prelude that throws before the message is written, and not with an end-to-end test whose port is replaced. One condition, named should-when |
+| `review-pr` | A behavior that only a higher test covers, with no lower test, is a must-fix: write the lower test. A higher test that restates a lower one is a `suggestion:` to delete it or push it down. An automated test aimed at production is a must-fix. An end-to-end test for an edge case is a `suggestion:`. A test that stops before the handoff, offered as proof of the later delivery, is a must-fix: name the seam it misses. Leave formatting to the linter |
 | `review-code` | The same findings. A suite that is mostly slow high-level tests is the ice-cream cone: say so in the health verdict. Moving tests down, or deleting them, is its own test commit |
+| `review-inbox` | Apply the `review-pr` row while planning each PR. A reply that the broad test replaces the port is not a fix unless the seams are tested |
 
 ## Sources
 

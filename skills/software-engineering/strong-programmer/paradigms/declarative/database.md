@@ -47,6 +47,7 @@ Base definitions: [the paradigms overview](../README.md#sources).
 - **Transactions spanning remote calls.** `@Transactional` around an HTTP call or a message publish holds locks and a connection while waiting, and the remote effect can't be rolled back. Fix: keep transactions short and local, call out before or after, and use an outbox table when a database change and a message must agree.
 - **ORM entities leaking into the domain.** JPA entities — no-arg constructors, setters, lazy proxies — serve as the domain model and get returned from controllers, so lazy loading fires in the web layer. Fix: map entities to domain types inside the repository adapter and keep persistence annotations out of the core.
 - **SQL built by string concatenation.** `"... WHERE name = '" + name + "'"` invites SQL injection and defeats plan reuse. Fix: bind every value as a parameter; when a column or sort direction must vary, pick it from an allowlist.
+- **A new column with no comment, or a reader that selects it too early.** Catalogs and downstream tables copy the column comment into the field description, so a migration that adds a column writes that comment in the same change. Match the migration style already in the repo: one change per statement, and nullable with no default when existing rows have no value. An online-schema hint the engine rejects on that table fails the deploy. A projection, view or job that selects the new columns stays unpublished until those columns exist in the environment that job reads and one run has written them. Merging the migration is not enough. Describe the query in words: executable statements in a pull-request description are inputs to scanners and webhooks ([pull requests](../../practices/pull-requests.md)).
 
 ## Review questions
 
@@ -57,7 +58,16 @@ Base definitions: [the paradigms overview](../README.md#sources).
 5. Is every value bound as a parameter?
 6. Does the schema enforce the rules — keys, `NOT NULL`, `UNIQUE` — or only the code?
 7. Do persistence types stay in the adapter, out of the domain and the API?
-8. Will the migration work on a live table full of data: locks, backfill, rollback?
+8. Will the migration work on a live table full of data: locks, backfill, rollback, a column comment, and no reader selecting the column before it exists?
+
+### Applying it in each mode
+
+| Mode | What to do |
+|---|---|
+| `develop` | Comment every new column in the migration, in the style the repo already uses. Keep a job, view or projection that selects those columns unpublished until they exist where that job reads and one run has written them |
+| `review-pr` | A new column with no comment is a `suggestion:`. A ready change that selects columns the source environment does not have yet is a major |
+| `review-code` | The same findings, starting at recent migrations and at the jobs that read those tables |
+| `review-inbox` | Apply the `review-pr` row while planning each PR |
 
 ## Languages
 

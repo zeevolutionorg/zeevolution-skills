@@ -44,6 +44,7 @@ Thread safety, visibility and executors follow Goetz et al., *Java Concurrency i
 - **Lost cancellation.** `GlobalScope.launch`, a hand-made `CoroutineScope(Job())` nobody cancels, or `CompletableFuture.cancel(true)`, which doesn't interrupt the running work: tasks keep going after the caller gave up. Fix: start work in a scope tied to the caller's lifetime, and pass timeouts down. In Java, keep the `Future` from `ExecutorService.submit` — its `cancel(true)` interrupts the worker — and check `Thread.currentThread().isInterrupted()` in long loops.
 - **Swallowing `InterruptedException` / `CancellationException`.** `catch (e: Exception)` or `runCatching` around a suspending call eats the coroutine's cancellation; an empty `catch (InterruptedException e)` erases the thread's interrupt. Fix: rethrow `CancellationException`; for `InterruptedException`, rethrow it or call `Thread.currentThread().interrupt()` before returning (*JCiP*, ch. 7).
 - **Pool starvation.** Tasks in a bounded pool block waiting for other tasks queued behind them in the same pool, or long blocking calls occupy every thread. Fix: separate pools for dependent stages and for blocking I/O; never wait on a future from inside the pool that has to complete it (*JCiP*, ch. 8).
+- **Request context does not cross a later delivery.** A value bound only for the request that accepted the work — `ScopedValue`, a `ThreadLocal`, a request attribute, logging context — is gone when a queue, an outbox consumer or a job runs that work. The message is the handoff: copy the values onto the payload while the scope is still bound, and bind them again at the start of the consumer, around the whole handling, so anything that handler publishes still sees them. Confirm the copy happens before the scope ends. A mapper that runs in the same call, before commit, still sees it. A mapper that runs after the request returns does not. A comment that says the later call runs "on the same thread" is a claim: check the consumer before writing it.
 
 ## Review questions
 
@@ -54,6 +55,16 @@ Thread safety, visibility and executors follow Goetz et al., *Java Concurrency i
 5. When the caller cancels or times out, does every child task stop?
 6. Are `InterruptedException` and `CancellationException` rethrown or restored, never swallowed?
 7. Does a test exercise the concurrent path, not only the sequential one?
+8. Does a value bound on the accepting thread still exist where the later work runs, or did the message have to carry it?
+
+### Applying it in each mode
+
+| Mode | What to do |
+|---|---|
+| `develop` | When work continues on a queue, an outbox or a job, copy the request-scoped values onto the message and bind them again around the whole consumer. Do not write "same thread" unless you checked that consumer |
+| `review-pr` | A scope bound only around the request, with the real work on a later delivery and nothing on the message to carry the values, is a major. A comment that says "same thread" and is wrong is a must-fix |
+| `review-code` | The same finding, starting at entry points that publish a message and at the consumers that handle it |
+| `review-inbox` | Apply the `review-pr` row while planning each PR |
 
 ## Languages
 

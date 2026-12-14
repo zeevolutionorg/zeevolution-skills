@@ -18,7 +18,8 @@ Before you validate and open a pull request, read your own diff the way a review
 | **Duplicates** | Did I repeat a list, constant or rule that exists — or that I wrote a screen earlier? | Keep one and reuse it: the helper you just added is the first place to look |
 | **Failure paths** | Does a new `catch` only log? Does a side effect run before a call that can fail? | [Failure paths](failure-paths.md) |
 | **Contracts** | Did the shape of a response, event, spec or setting change for someone who already uses it? | [Contracts and rollouts](public-contracts.md) |
-| **Claims** | Is every comment and description sentence true for every caller: "rolls back", "never null", "only called from X"? | Check each against the code paths, then fix the code or the sentence |
+| **Claims** | Is every comment and description sentence true for every caller: "rolls back", "never null", "only called from X", "on the same thread", "the later call sees this"? | Check each against the code paths, including the consumer and the job, then fix the code or the sentence |
+| **Handlers you don't need** | Did this change edit a handler, route or job it does not call? | Leave it unchanged. Reformatting it still counts as touching it, and a review of that handler includes the authorization it already had |
 | **Tidying mixed in** | Did I reformat, rename or re-wrap a file I also changed for behavior? | Move it to its own commit, first — [Tidy First](tidy-first/README.md) |
 | **Names and tests** | Do the tests read `should <outcome> when <condition>`, one behavior each? Do the commit types match what changed? | [Test names](test-names.md), [commit messages](pull-requests.md#commit-messages-and-titles) |
 
@@ -45,9 +46,10 @@ Add the open questions: "I assumed the admin endpoint runs without a transaction
 
 | Mode | What to do |
 |---|---|
-| `develop` | Self-review after the last commit and before validating; list what you fixed under **Self-review** in the report, and the open questions in the PR description. Do it again for the commits that answer review comments, before pushing them ([PR feedback](pr-feedback.md)) |
-| `review-pr` | The same table, from the reviewer's side: label each finding, and say what is done well alongside what to fix |
-| `review-code` | Use the table as the list of smells to sweep for, starting where the risk is |
+| `develop` | Self-review after the last commit and before validating; list what you fixed under **Self-review** in the report, and the open questions in the PR description. Do it again for the commits that answer review comments, before pushing them ([PR feedback](pr-feedback.md)). Leave a handler this change does not call untouched, including its formatting. Check a "same thread" comment against the consumer |
+| `review-pr` | The same table, from the reviewer's side: label each finding, and say what is done well alongside what to fix. A drive-by edit of an unused handler is a `suggestion:` to revert that hunk. A false "same thread" claim is a must-fix |
+| `review-code` | Use the table as the list of smells to sweep for, starting where the risk is. Sweep for handlers edited without a caller in the change, and for comments that name the wrong delivery |
+| `review-inbox` | Apply the `review-pr` row while planning each PR |
 
 ## Sources
 

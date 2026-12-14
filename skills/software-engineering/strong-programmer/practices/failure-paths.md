@@ -62,6 +62,18 @@ void refundByHand(Charge c)  { ... }   // no transaction: each save commits alon
 
 In `refundByHand` an error halfway leaves the first saves committed. Make the claim true for every entry point (open the transaction there too), or write the claim the code can keep: "rolls back when called from `refundByRule`".
 
+## Optional metadata must not fail the write
+
+Once an outside call has succeeded, a later save of optional labels — who asked, which action, which dataset — must still succeed. If a label is longer than the column:
+
+- store null, or drop it;
+- do not truncate: that saves a value the caller did not send;
+- do not reject: that fails the insert after the outside call.
+
+A value that fits exactly is kept.
+
+Do not fill a length-limited field from a name the process can rename later, such as the application name or a config key. A fixed literal, with a comment that says why it is fixed, stays inside the limit.
+
 ## Make it visible
 
 When you do swallow, make it findable: a counter named for the step, an alert when it moves, and an error log that carries the ids someone needs to finish the work by hand (record ids, never personal data). The reader of the code should learn from a comment why losing this step is acceptable.
@@ -72,6 +84,8 @@ For each decision above, one test that fails without your handling, named as a s
 
 - `should rethrow when the booking can't be saved after the charge was accepted`
 - `should send the confirmation once when the payment is retried`
+- `should store null when the caller label is longer than the column`
+- `should keep the caller label when it fits the column exactly`
 
 Put them at the lowest level that can see the failure ([the test pyramid](test-pyramid.md)). A failure path with no test is a guess.
 
@@ -79,9 +93,10 @@ Put them at the lowest level that can see the failure ([the test pyramid](test-p
 
 | Mode | What to do |
 |---|---|
-| `develop` | Mark the point of no return before writing the steps after it; choose a way out for each failure; write the retry out; check the transaction at every entry point; add the tests |
-| `review-pr` | Look for a `catch` that only logs, a comment that claims a rollback, and a side effect that runs before an outside call. A swallowed failure after a point of no return is a major; show the example of what gets lost, and ask if the author meant it |
-| `review-code` | Group the swallowed failures into small fixes, each with its owed-work or rethrow choice |
+| `develop` | Mark the point of no return before writing the steps after it; choose a way out for each failure; write the retry out; check the transaction at every entry point; add the tests. After an outside call has succeeded, store a too-long optional label as null. Do not fail the insert and do not truncate it |
+| `review-pr` | Look for a `catch` that only logs, a comment that claims a rollback, and a side effect that runs before an outside call. A swallowed failure after a point of no return is a major; show the example of what gets lost, and ask if the author meant it. A too-long optional label that fails or truncates the later insert is a major |
+| `review-code` | Group the swallowed failures into small fixes, each with its owed-work or rethrow choice. Group optional labels that can fail a required insert the same way |
+| `review-inbox` | Apply the `review-pr` row while planning each PR |
 
 ## Sources
 
