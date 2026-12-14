@@ -53,7 +53,7 @@ Develops a task, reviews existing code or reviews a pull request — and orients
 | | |
 |---|---|
 | 🧭 **Orients first** | Language and version, the paradigm and approach the code is written in, the layers, the project's checks and CI |
-| 🔀 **Three modes** | `develop` · `review-code` · `review-pr` |
+| 🔀 **Four modes** | `develop` · `review-code` · `review-pr` · `review-inbox` |
 | 🗺️ **Knowledge map** | Paradigms → approaches → topics, with languages across them and practices for any paradigm ([map](../../skills/software-engineering/strong-programmer/map.md)) |
 | 📏 **Pull-request habits** | Small, sliced, stacked at most 3 or 4 deep, opened as drafts, described for a reviewer with no context; reviews that block only on must-fix items |
 | 📝 **Conventional Commits** | Every commit message and PR title follows [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/#specification) by default — unless you ask for another format, or the repository enforces one |
@@ -79,6 +79,7 @@ It steps in on its own when you ask for a review or an implementation. You can a
 | Writing for readers | ✅ code and comments as an essay for a person; no lookup tokens, in every mode |
 | Test pyramid | ✅ which test covers which responsibility — unit, narrow integration, contract, UI, end-to-end — in every mode |
 | Failure paths | ✅ the point of no return, swallowed errors, retries, transaction boundaries, in `develop`, `review-pr` and `review-code` |
+| Review inbox | ✅ every PR waiting on you: dry-run first, inline polite comments with examples, thread follow-up, stop-and-report on doubt |
 | Contracts and rollouts | ✅ additive changes, finding consumers, switches that start off, rollback |
 | Self-review | ✅ `develop` reads its own diff first: size, unused code, duplicates, failure paths, contracts, claims |
 | Tidy First | ✅ first / after / later / never, the 15 tidyings, managing them, coupling and cohesion |
