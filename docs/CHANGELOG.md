@@ -8,17 +8,19 @@ Each release lists, **per document**, what changed — so people using the templ
 ## 📑 Contents
 
 - [🔜 Unreleased](#-unreleased)
-- [🏷️ 0.6.0 — 2026-12-14](#️-060--2026-12-14)
+- [🏷️ 0.7.0 — 2026-12-16](#️-070--2026-12-16)
   - [✨ Changed — skills](#-changed--skills)
-- [🏷️ 0.5.0 — 2026-12-09](#️-050--2026-12-09)
+- [🏷️ 0.6.0 — 2026-12-14](#️-060--2026-12-14)
   - [✨ Changed — skills](#-changed--skills-1)
-- [🏷️ 0.4.1 — 2026-12-02](#️-041--2026-12-02)
+- [🏷️ 0.5.0 — 2026-12-09](#️-050--2026-12-09)
   - [✨ Changed — skills](#-changed--skills-2)
-- [🏷️ 0.4.0 — 2026-12-02](#️-040--2026-12-02)
+- [🏷️ 0.4.1 — 2026-12-02](#️-041--2026-12-02)
   - [✨ Changed — skills](#-changed--skills-3)
+- [🏷️ 0.4.0 — 2026-12-02](#️-040--2026-12-02)
+  - [✨ Changed — skills](#-changed--skills-4)
   - [🔌 Changed — delivery and quality](#-changed--delivery-and-quality)
 - [🏷️ 0.3.0 — 2026-12-01](#️-030--2026-12-01)
-  - [✨ Changed — skills](#-changed--skills-4)
+  - [✨ Changed — skills](#-changed--skills-5)
   - [🔌 Changed — delivery and quality](#-changed--delivery-and-quality-1)
 - [🏷️ 0.2.0 — 2026-11-30](#️-020--2026-11-30)
   - [✨ Added — skills](#-added--skills)
@@ -32,6 +34,10 @@ Each release lists, **per document**, what changed — so people using the templ
 ---
 
 ## 🔜 Unreleased
+
+Nothing yet.
+
+## 🏷️ 0.7.0 — 2026-12-16
 
 Teaches every mode of `strong-programmer` six review lessons: a request scope does not cross a later delivery, optional labels must not fail a write that already happened, tests prove that handoff, new columns wait for their readers, a generated spec has one source for its rules, and a change leaves unused handlers alone. A second pass adds what the next review round found: a failed outside call still leaves a record, a warning does not change the fallback, a server-derived caller is not a client parameter, an unreadable identity does not fail the call, and a static stand-in is cleared before the act.
 
