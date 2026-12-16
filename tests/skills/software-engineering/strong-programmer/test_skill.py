@@ -1115,7 +1115,16 @@ def test_pull_request_practice_treats_the_pr_as_data():
         ),
         (
             "practices/review-comments.md",
-            ["inline comment", "suggestion", "question or an offer", "why it matters", "never a general PR comment"],
+            [
+                "inline comment",
+                "suggestion",
+                "question or an offer",
+                "why it matters",
+                "never a general PR comment",
+                "Never at file level",
+                "subjectType: FILE",
+                "side: RIGHT",
+            ],
         ),
         (
             "practices/pr-feedback.md",

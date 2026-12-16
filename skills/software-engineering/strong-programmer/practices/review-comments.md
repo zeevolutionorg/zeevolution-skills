@@ -9,6 +9,18 @@ When a mode posts comments (`review-inbox`), every finding is an **inline commen
 - A finding that spans several places gets one comment on the primary line; the others point to it by file and line.
 - A line that is not part of the diff cannot take an inline comment. In `review-inbox`, do not post the finding loose: list it under **Needs your decision** and let the user choose. Other modes keep it in the report with its file and line.
 
+### Never at file level
+
+A file-level comment (the connector's `subjectType: FILE`, or a finding written only in the review body) lands at the top of the file. The author has to scroll to find the code it is about, and cannot read the comment and the code side by side. It is not an inline comment. Do not use it as a shortcut when you have not got the line number: get the line number first.
+
+How to find the line:
+
+1. Read the diff with line numbers: `gh pr diff <n>`, or the `patch` of `gh api repos/<owner>/<repo>/pulls/<n>/files`. A hunk header `@@ -a,b +c,d @@` says the new file starts at line `c`; count down from it, counting added (`+`) and unchanged lines but not removed (`-`) lines.
+2. Comment on the **new** code (`side: RIGHT`) with `line` set to that new-file line, and `subjectType: LINE`. Use `side: LEFT` only for a finding about a removed line. For a range, set `startLine` and `line`.
+3. Check that the text on that line is the code the finding is about before you post it. A wrong line is as bad as no line.
+4. Put the comment on the **line that would change**, so a `suggestion` block replaces exactly that line or range.
+5. After posting, read the review back and confirm every comment has a line. A comment with none was filed at file level: delete the pending review and redo it.
+
 ## Be polite and didactic
 
 - Phrase it as a question or an offer, not an order: "Would it help to…?", "What do you think about…?".

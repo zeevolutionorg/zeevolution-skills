@@ -35,7 +35,7 @@ Each release lists, **per document**, what changed — so people using the templ
 
 ## 🔜 Unreleased
 
-Nothing yet.
+`strong-programmer` `review-inbox` no longer files findings at the top of the file. File-level comments are banned: every finding goes on the line it is about, the practice says how to find that line (read the hunk headers, comment on the new code, check the line's text, read the review back), and the plan lists each comment as `path:line`.
 
 ## 🏷️ 0.7.0 — 2026-12-16
 
