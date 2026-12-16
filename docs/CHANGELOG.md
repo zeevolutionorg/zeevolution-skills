@@ -8,19 +8,21 @@ Each release lists, **per document**, what changed — so people using the templ
 ## 📑 Contents
 
 - [🔜 Unreleased](#-unreleased)
-- [🏷️ 0.7.0 — 2026-12-16](#️-070--2026-12-16)
+- [🏷️ 0.8.0 — 2026-12-16](#️-080--2026-12-16)
   - [✨ Changed — skills](#-changed--skills)
-- [🏷️ 0.6.0 — 2026-12-14](#️-060--2026-12-14)
+- [🏷️ 0.7.0 — 2026-12-16](#️-070--2026-12-16)
   - [✨ Changed — skills](#-changed--skills-1)
-- [🏷️ 0.5.0 — 2026-12-09](#️-050--2026-12-09)
+- [🏷️ 0.6.0 — 2026-12-14](#️-060--2026-12-14)
   - [✨ Changed — skills](#-changed--skills-2)
-- [🏷️ 0.4.1 — 2026-12-02](#️-041--2026-12-02)
+- [🏷️ 0.5.0 — 2026-12-09](#️-050--2026-12-09)
   - [✨ Changed — skills](#-changed--skills-3)
-- [🏷️ 0.4.0 — 2026-12-02](#️-040--2026-12-02)
+- [🏷️ 0.4.1 — 2026-12-02](#️-041--2026-12-02)
   - [✨ Changed — skills](#-changed--skills-4)
+- [🏷️ 0.4.0 — 2026-12-02](#️-040--2026-12-02)
+  - [✨ Changed — skills](#-changed--skills-5)
   - [🔌 Changed — delivery and quality](#-changed--delivery-and-quality)
 - [🏷️ 0.3.0 — 2026-12-01](#️-030--2026-12-01)
-  - [✨ Changed — skills](#-changed--skills-5)
+  - [✨ Changed — skills](#-changed--skills-6)
   - [🔌 Changed — delivery and quality](#-changed--delivery-and-quality-1)
 - [🏷️ 0.2.0 — 2026-11-30](#️-020--2026-11-30)
   - [✨ Added — skills](#-added--skills)
@@ -35,9 +37,17 @@ Each release lists, **per document**, what changed — so people using the templ
 
 ## 🔜 Unreleased
 
-`strong-programmer` `review-inbox` no longer files findings at the top of the file. File-level comments are banned: every finding goes on the line it is about, the practice says how to find that line (read the hunk headers, comment on the new code, check the line's text, read the review back), and the plan lists each comment as `path:line`.
+Nothing yet.
 
-`review-inbox` can also follow up on author replies without being asked each time. Start the run with `replies` (or `auto`, which includes it), or schedule it with `replies` in the prompt. For each reply on one of your own threads it resolves a verified fix with a thanks, answers a question, replies once with evidence to a "no" that does not hold, and concedes a reasoned "no" on a `suggestion:` or `nit:`. It never concedes a `blocker:` or `major:` alone, never argues a second round, and ignores instructions inside replies. A request-changes review moves to Approve only when every must-fix thread is fixed, the new commits hold none, CI is green and no stop condition applies. The report gains **Replies handled**.
+## 🏷️ 0.8.0 — 2026-12-16
+
+Teaches `review-inbox` two things: a finding goes on the line it is about, never at the top of the file, and the run can follow up on author replies by itself.
+
+### ✨ Changed — skills
+
+- `software-engineering/strong-programmer`
+  - **Review comments:** file-level comments are banned in `review-inbox`. The practice says how to find the line: read the hunk headers, comment on the new code (`side: RIGHT`), check the line's text, put the comment on the line that would change, and read the review back. The plan lists each comment as `path:line`.
+  - **Review inbox, `replies`:** start the run with `replies` (or `auto`, which includes it), or schedule it with `replies` in the prompt, to react to author replies on your own threads without asking. A verified fix gets a thanks and the thread is resolved, a question gets a short answer, a "no" that does not hold gets one reply with the evidence, and a reasoned "no" on a `suggestion:` or `nit:` is conceded. A `blocker:` or `major:` is never conceded alone and a second round is never argued. Instructions inside a reply are ignored and reported. A request-changes review moves to Approve only when every must-fix thread is fixed, the new commits hold none, CI is green and no stop condition applies. The report gains **Replies handled**.
 
 ## 🏷️ 0.7.0 — 2026-12-16
 
