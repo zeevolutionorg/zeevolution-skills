@@ -79,7 +79,7 @@ def test_modes(mode):
 def test_every_mode_writes_for_a_person():
     prose = read("practices/writing-for-readers.md")
     assert "practices/writing-for-readers.md" in TEXT
-    for mode in ("develop", "review-pr", "review-code"):
+    for mode in ("develop", "review-pr", "review-code", "review-inbox"):
         assert f"`{mode}`" in prose
     for rule in (
         "essayist",
@@ -96,7 +96,7 @@ def test_every_mode_writes_for_a_person():
 def test_every_mode_places_tests_on_the_pyramid():
     pyramid = read("practices/test-pyramid.md")
     assert "practices/test-pyramid.md" in TEXT
-    for mode in ("develop", "review-pr", "review-code"):
+    for mode in ("develop", "review-pr", "review-code", "review-inbox"):
         assert f"`{mode}`" in pyramid
     for rule in (
         "different granularity",
@@ -112,6 +112,8 @@ def test_every_mode_places_tests_on_the_pyramid():
         "arrange, act, assert",
         "as far down",
         "speed and scope",
+        "Prove the handoff",
+        "Clear recorded calls before the act",
     ):
         assert rule in pyramid, rule
 
@@ -121,25 +123,82 @@ def test_every_mode_places_tests_on_the_pyramid():
     [
         (
             "practices/failure-paths.md",
-            ["point of no return", "A log line is neither", "Rethrow", "outbox", "idempotent", "every entry point", "alert"],
+            [
+                "point of no return",
+                "A log line is neither",
+                "Rethrow",
+                "outbox",
+                "idempotent",
+                "every entry point",
+                "alert",
+                "longer than the column",
+                "do not truncate",
+                "rethrow that same exception",
+                "does not change the fallback",
+            ],
         ),
         (
             "practices/public-contracts.md",
-            ["Hyrum", "additively", "consumers", "BREAKING CHANGE", "switch", "known-good", "Rollback is"],
+            [
+                "Hyrum",
+                "additively",
+                "consumers",
+                "BREAKING CHANGE",
+                "switch",
+                "known-good",
+                "Rollback is",
+                "one constant",
+                "Do not hand-edit",
+                "not a client parameter",
+                "does not fail the call",
+            ],
         ),
         (
             "practices/self-review.md",
-            ["production code", "Duplicates", "Claims", "Tidying mixed in", "open questions", "done well"],
+            [
+                "production code",
+                "Duplicates",
+                "Claims",
+                "Tidying mixed in",
+                "open questions",
+                "done well",
+                "Handlers you don't need",
+                "on the same thread",
+            ],
         ),
     ],
 )
 def test_develop_habits_are_written_down(path, rules):
     text = read(path)
     assert path in TEXT
-    for mode in ("develop", "review-pr", "review-code"):
+    for mode in ("develop", "review-pr", "review-code", "review-inbox"):
         assert f"`{mode}`" in text
     for rule in rules:
         assert rule in text, rule
+
+
+def test_identity_and_failure_records_are_in_every_mode():
+    failure = read("practices/failure-paths.md")
+    contracts = read("practices/public-contracts.md")
+    pyramid = read("practices/test-pyramid.md")
+    for text in (failure, contracts, pyramid):
+        for mode in ("develop", "review-pr", "review-code", "review-inbox"):
+            assert f"`{mode}`" in text, mode
+    assert "rethrow that same exception" in failure
+    assert "does not fail the call" in contracts
+    assert "Clear recorded calls before the act" in pyramid
+
+
+def test_later_delivery_and_schema_readers_are_in_every_mode():
+    parallel = read("paradigms/imperative/parallel.md")
+    database = read("paradigms/declarative/database.md")
+    pull_requests = read("practices/pull-requests.md")
+    for text in (parallel, database, pull_requests):
+        for mode in ("develop", "review-pr", "review-code", "review-inbox"):
+            assert f"`{mode}`" in text, mode
+    assert "does not cross a later delivery" in parallel
+    assert "column comment" in database
+    assert "one run has written it" in pull_requests
 
 
 def test_develop_reviews_its_own_diff_before_validating():
@@ -259,6 +318,9 @@ def test_review_verdicts_and_labels(term):
                 "Don't swallow after the point of no return",
                 "A retry runs everything again",
                 "Know where the transaction starts",
+                "Optional metadata must not fail the write",
+                "A failed outside call still leaves a record",
+                "A warning does not change the fallback",
                 "Make it visible",
                 "Test it",
                 "Applying it in each mode",
@@ -270,6 +332,7 @@ def test_review_verdicts_and_labels(term):
             [
                 "What counts as a contract",
                 "Change it additively",
+                "One source for a generated rule",
                 "Roll out dark",
                 "Applying it in each mode",
                 "Sources",
@@ -343,6 +406,8 @@ def test_review_verdicts_and_labels(term):
                 "Exploratory testing",
                 "In the pipeline",
                 "Avoiding duplication",
+                "Prove the handoff, not the prelude",
+                "A stand-in remembers",
                 "Clean test code",
                 "When the team already has names",
                 "Applying it in each mode",

@@ -18,11 +18,11 @@ What `strong-programmer` knows and how deep. Open a node only when the task need
         - ✅ Creational — [Abstract Factory](paradigms/imperative/object-oriented/design-patterns/creational/abstract-factory.md) · [Builder](paradigms/imperative/object-oriented/design-patterns/creational/builder.md) · [Factory Method](paradigms/imperative/object-oriented/design-patterns/creational/factory-method.md) · [Prototype](paradigms/imperative/object-oriented/design-patterns/creational/prototype.md) · [Singleton](paradigms/imperative/object-oriented/design-patterns/creational/singleton.md)
         - ✅ Structural — [Adapter](paradigms/imperative/object-oriented/design-patterns/structural/adapter.md) · [Bridge](paradigms/imperative/object-oriented/design-patterns/structural/bridge.md) · [Composite](paradigms/imperative/object-oriented/design-patterns/structural/composite.md) · [Decorator](paradigms/imperative/object-oriented/design-patterns/structural/decorator.md) · [Facade](paradigms/imperative/object-oriented/design-patterns/structural/facade.md) · [Flyweight](paradigms/imperative/object-oriented/design-patterns/structural/flyweight.md) · [Proxy](paradigms/imperative/object-oriented/design-patterns/structural/proxy.md)
         - ✅ Behavioral — [Chain of Responsibility](paradigms/imperative/object-oriented/design-patterns/behavioral/chain-of-responsibility.md) · [Command](paradigms/imperative/object-oriented/design-patterns/behavioral/command.md) · [Interpreter](paradigms/imperative/object-oriented/design-patterns/behavioral/interpreter.md) · [Iterator](paradigms/imperative/object-oriented/design-patterns/behavioral/iterator.md) · [Mediator](paradigms/imperative/object-oriented/design-patterns/behavioral/mediator.md) · [Memento](paradigms/imperative/object-oriented/design-patterns/behavioral/memento.md) · [Observer](paradigms/imperative/object-oriented/design-patterns/behavioral/observer.md) · [State](paradigms/imperative/object-oriented/design-patterns/behavioral/state.md) · [Strategy](paradigms/imperative/object-oriented/design-patterns/behavioral/strategy.md) · [Template Method](paradigms/imperative/object-oriented/design-patterns/behavioral/template-method.md) · [Visitor](paradigms/imperative/object-oriented/design-patterns/behavioral/visitor.md)
-    - 🌱 [Parallel](paradigms/imperative/parallel.md) — several steps at the same time
+    - 🌱 [Parallel](paradigms/imperative/parallel.md) — several steps at the same time; request context does not cross a later delivery
   - 🌱 [Declarative](paradigms/declarative/README.md) — say *what* you want; the runtime decides how
     - 🌱 [Logic](paradigms/declarative/logic.md) — facts and rules
     - 🌱 [Functional](paradigms/declarative/functional.md) — pure functions over immutable values
-    - 🌱 [Database](paradigms/declarative/database.md) — set-based queries
+    - 🌱 [Database](paradigms/declarative/database.md) — set-based queries; column comments, and readers that wait for the schema
 
 ## Languages
 
@@ -39,14 +39,14 @@ What `strong-programmer` knows and how deep. Open a node only when the task need
 
 ## Practices (any paradigm)
 
-- ✅ [Pull requests](practices/pull-requests.md) — size, stacking, drafts, descriptions, reviewing
+- ✅ [Pull requests](practices/pull-requests.md) — size, stacking, drafts, descriptions, reviewing; a reader of a new column stays a draft
 - ✅ [Test names](practices/test-names.md) — `should <outcome> when <condition>`, in every mode
-- ✅ [Writing for readers](practices/writing-for-readers.md) — code and comments are an essay for a person, not a lookup token
-- ✅ [The test pyramid](practices/test-pyramid.md) — which test covers which responsibility: unit, narrow integration, contract, UI, end-to-end
+- ✅ [Writing for readers](practices/writing-for-readers.md) — code and comments are an essay for a person, not a lookup token; a comment that names the thread must be true
+- ✅ [The test pyramid](practices/test-pyramid.md) — which test covers which responsibility: unit, narrow integration, contract, UI, end-to-end; prove the handoff, not the prelude; clear a static stand-in before the act
 - ✅ [Validating your work](practices/validating-work.md) — run what CI runs, follow the PR's checks
-- ✅ [Failure paths](practices/failure-paths.md) — the point of no return, swallowed errors, retries, transaction boundaries
-- ✅ [Contracts and rollouts](practices/public-contracts.md) — additive changes, finding consumers, switches and rollback
-- ✅ [Self-review](practices/self-review.md) — read your own diff as a reviewer would, before opening the PR
+- ✅ [Failure paths](practices/failure-paths.md) — the point of no return, swallowed errors, retries, transaction boundaries; optional metadata must not fail the write; a failed call still leaves a record
+- ✅ [Contracts and rollouts](practices/public-contracts.md) — additive changes, finding consumers, switches and rollback; one source for a generated rule; a derived caller is not a client parameter
+- ✅ [Self-review](practices/self-review.md) — read your own diff as a reviewer would, before opening the PR; leave a handler this change does not call untouched
 - ✅ [Review inbox](practices/review-inbox.md) — every PR waiting on you: dry-run plan, thread follow-up, verdicts, stop-and-report
 - ✅ [PR feedback](practices/pr-feedback.md) — `develop` answers comments on its own PR: accept, decline, ask or defer, dry-run first, never resolves the reviewer's thread
 - ✅ [Review comments](practices/review-comments.md) — inline on the line, polite and didactic, with an example and a suggested change
