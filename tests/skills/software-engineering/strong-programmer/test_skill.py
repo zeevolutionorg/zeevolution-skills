@@ -181,14 +181,12 @@ def test_identity_and_failure_records_are_in_every_mode():
     failure = read("practices/failure-paths.md")
     contracts = read("practices/public-contracts.md")
     pyramid = read("practices/test-pyramid.md")
-    validating = read("practices/validating-work.md")
-    for text in (failure, contracts, pyramid, validating):
+    for text in (failure, contracts, pyramid):
         for mode in ("develop", "review-pr", "review-code", "review-inbox"):
             assert f"`{mode}`" in text, mode
     assert "rethrow that same exception" in failure
     assert "does not fail the call" in contracts
     assert "Clear recorded calls before the act" in pyramid
-    assert "read the revision on the log line" in validating
 
 
 def test_later_delivery_and_schema_readers_are_in_every_mode():
@@ -276,14 +274,7 @@ def test_review_verdicts_and_labels(term):
         ),
         (
             "practices/validating-work.md",
-            [
-                "Find the project's checks",
-                "Run them locally",
-                "Follow the pull request's CI",
-                "Report what you ran",
-                "Read the revision before you blame the branch",
-                "Applying it in each mode",
-            ],
+            ["Find the project's checks", "Run them locally", "Follow the pull request's CI", "Report what you ran"],
         ),
         (
             "practices/existing-codebase.md",

@@ -33,7 +33,7 @@ Each release lists, **per document**, what changed — so people using the templ
 
 ## 🔜 Unreleased
 
-Teaches every mode of `strong-programmer` six review lessons: a request scope does not cross a later delivery, optional labels must not fail a write that already happened, tests prove that handoff, new columns wait for their readers, a generated spec has one source for its rules, and a change leaves unused handlers alone. A second pass adds what the next review round found: a failed outside call still leaves a record, a warning does not change the fallback, a server-derived caller is not a client parameter, an unreadable identity does not fail the call, a static stand-in is cleared before the act, and a shared-environment failure is checked against the revision in the log.
+Teaches every mode of `strong-programmer` six review lessons: a request scope does not cross a later delivery, optional labels must not fail a write that already happened, tests prove that handoff, new columns wait for their readers, a generated spec has one source for its rules, and a change leaves unused handlers alone. A second pass adds what the next review round found: a failed outside call still leaves a record, a warning does not change the fallback, a server-derived caller is not a client parameter, an unreadable identity does not fail the call, and a static stand-in is cleared before the act.
 
 ### ✨ Changed — skills
 
@@ -48,7 +48,6 @@ Teaches every mode of `strong-programmer` six review lessons: a request scope do
   - **Contracts:** a token rule names a different first character as its own message, and reports every bad field. A server-derived caller is documented on the operation and removed from every sender. An unreadable identity is stored as null and the call continues. A token with no issuer keeps the mesh identity beside it. The stored id is trustworthy only when the hop in front strips a client-supplied certificate header.
   - **Test pyramid:** clear a static stand-in before the act, set every fixture field the production code reads, and assert the saved values.
   - **Writing for readers and self-review:** an identity comment says where the caller comes from and that the read does not authorize the call. A negated condition with an else is inverted so the allowed case is the positive branch.
-  - **Validating your work:** a failure body with an empty id is the failed-call response, often still HTTP 200. Read the commit and branch on the log line before treating it as a regression of the branch.
   - Each of these is written into `develop`, `review-code`, `review-pr` and `review-inbox`.
 
 ## 🏷️ 0.6.0 — 2026-12-14
