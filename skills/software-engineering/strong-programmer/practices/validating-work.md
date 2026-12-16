@@ -39,3 +39,16 @@ In the PR description and in your answer:
 - what couldn't run here, and what covers it instead.
 
 Never report done on red or unverified checks.
+
+## Read the revision before you blame the branch
+
+A failure body with an empty id and success false is the response for a failed outside call. The status is often still 200. A flag that skips the cache, or a stored row older than the cache window, calls the outside system again and will not return the old success. Before you treat that response as a regression of the branch, read the revision on the log line. The commit and the branch name say what is running.
+
+## Applying it in each mode
+
+| Mode | What to do |
+|---|---|
+| `develop` | When a shared environment returns a failure, read the revision on the log line before changing the branch. Say which commit was running |
+| `review-pr` | A change offered as the fix for a shared-environment failure, with no revision from the log, is a major: the description does not show that this code was running |
+| `review-code` | The same finding when a failure response is being blamed on code that is not released |
+| `review-inbox` | Apply the `review-pr` row while planning each PR |

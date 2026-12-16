@@ -113,6 +113,7 @@ def test_every_mode_places_tests_on_the_pyramid():
         "as far down",
         "speed and scope",
         "Prove the handoff",
+        "Clear recorded calls before the act",
     ):
         assert rule in pyramid, rule
 
@@ -132,6 +133,8 @@ def test_every_mode_places_tests_on_the_pyramid():
                 "alert",
                 "longer than the column",
                 "do not truncate",
+                "rethrow that same exception",
+                "does not change the fallback",
             ],
         ),
         (
@@ -146,6 +149,8 @@ def test_every_mode_places_tests_on_the_pyramid():
                 "Rollback is",
                 "one constant",
                 "Do not hand-edit",
+                "not a client parameter",
+                "does not fail the call",
             ],
         ),
         (
@@ -170,6 +175,20 @@ def test_develop_habits_are_written_down(path, rules):
         assert f"`{mode}`" in text
     for rule in rules:
         assert rule in text, rule
+
+
+def test_identity_and_failure_records_are_in_every_mode():
+    failure = read("practices/failure-paths.md")
+    contracts = read("practices/public-contracts.md")
+    pyramid = read("practices/test-pyramid.md")
+    validating = read("practices/validating-work.md")
+    for text in (failure, contracts, pyramid, validating):
+        for mode in ("develop", "review-pr", "review-code", "review-inbox"):
+            assert f"`{mode}`" in text, mode
+    assert "rethrow that same exception" in failure
+    assert "does not fail the call" in contracts
+    assert "Clear recorded calls before the act" in pyramid
+    assert "read the revision on the log line" in validating
 
 
 def test_later_delivery_and_schema_readers_are_in_every_mode():
@@ -257,7 +276,14 @@ def test_review_verdicts_and_labels(term):
         ),
         (
             "practices/validating-work.md",
-            ["Find the project's checks", "Run them locally", "Follow the pull request's CI", "Report what you ran"],
+            [
+                "Find the project's checks",
+                "Run them locally",
+                "Follow the pull request's CI",
+                "Report what you ran",
+                "Read the revision before you blame the branch",
+                "Applying it in each mode",
+            ],
         ),
         (
             "practices/existing-codebase.md",
@@ -302,6 +328,8 @@ def test_review_verdicts_and_labels(term):
                 "A retry runs everything again",
                 "Know where the transaction starts",
                 "Optional metadata must not fail the write",
+                "A failed outside call still leaves a record",
+                "A warning does not change the fallback",
                 "Make it visible",
                 "Test it",
                 "Applying it in each mode",
@@ -388,6 +416,7 @@ def test_review_verdicts_and_labels(term):
                 "In the pipeline",
                 "Avoiding duplication",
                 "Prove the handoff, not the prelude",
+                "A stand-in remembers",
                 "Clean test code",
                 "When the team already has names",
                 "Applying it in each mode",

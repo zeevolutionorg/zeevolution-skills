@@ -41,6 +41,14 @@ A length, a pattern or an allowed token that both the validator and the publishe
 
 A missing or blank optional field proceeds. A present value that fails the token rule is a client error.
 
+A token rule that treats the first character differently from the rest says so. Too long, a disallowed character, and a first character that is not a letter or digit are three messages. Report every bad field, not only the first. The value type cannot hold an invalid token. Do not widen the pattern so one message hides a case the rule names. Write the allowed case as the positive branch: `if (allowed) { … } else { … }`. A negated condition with an else is the form the linter rejects, and disabling the rule is not the fix.
+
+A field the server derives is not a client parameter. The calling service comes from the gateway or mesh identity. Say that on the operation, in the sentence the generator copies into the spec. Remove the parameter from every sender in the same change. Do not replace it with another value the client chooses, such as the application name.
+
+An identity the server cannot read does not fail the call. Log a reason, without the header and without the exception text, store null, and continue. A present client-supplied token that fails the rule is still a client error: that value was the client's to send. A token with no issuer must not drop a mesh identity that arrived beside it. Reading the identity does not authorize the call. Limit the read to the paths that need it. A path the security chain ignores still needs its own read, and a later authentication filter must not clear what you just set. Do not scan a whole library to obtain the one bean you need.
+
+The stored service id is trustworthy only when the hop in front of the process strips a client-supplied certificate header and sets it from the peer. A request that arrives without that strip can name any service. Write that limit in the comment. Do not write that the hop was confirmed unless someone who owns it confirmed it.
+
 ## Roll out dark
 
 New behavior with real consequences — money, messages, deleted data — ships behind a switch that starts off.
@@ -57,9 +65,9 @@ New behavior with real consequences — money, messages, deleted data — ships 
 
 | Mode | What to do |
 |---|---|
-| `develop` | Before changing a response, event or spec, find the consumers and choose the additive shape; put risky behavior behind a switch that starts off, with the old path as the fallback; state the rollback in the description. A generated spec and its validator share one constant for each limit, and you regenerate the spec with the task that writes it |
-| `review-pr` | Compare the response, event and spec before and after. A changed shape on an existing contract with no word about consumers is a major; offer the additive shape and ask if the consumers are covered. A hand-edited generated spec, or a limit the validator and the spec can drift on, is a major |
-| `review-code` | List contracts that have no spec or no contract test, switches whose old path is long dead, and generated specs that are hand-edited |
+| `develop` | Before changing a response, event or spec, find the consumers and choose the additive shape; put risky behavior behind a switch that starts off, with the old path as the fallback; state the rollback in the description. A generated spec and its validator share one constant for each limit, and you regenerate the spec with the task that writes it. A server-derived caller is documented on the operation and removed from every sender. An unreadable identity is stored as null and the call continues. A token with no issuer keeps the mesh identity beside it |
+| `review-pr` | Compare the response, event and spec before and after. A changed shape on an existing contract with no word about consumers is a major; offer the additive shape and ask if the consumers are covered. A hand-edited generated spec, or a limit the validator and the spec can drift on, is a major. A client parameter for a value the server derives, or a failure status when the credential cannot be parsed, is a major. Dropping a mesh identity because the token has no issuer is a major. A comment that says the front hop was confirmed, when it was not, is a must-fix |
+| `review-code` | List contracts that have no spec or no contract test, switches whose old path is long dead, and generated specs that are hand-edited. List identity reads that fail the call, that scan a whole library for one bean, or that a later filter clears |
 | `review-inbox` | Apply the `review-pr` row while planning each PR |
 
 ## Sources

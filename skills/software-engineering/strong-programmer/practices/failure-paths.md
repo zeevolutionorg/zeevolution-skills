@@ -74,6 +74,16 @@ A value that fits exactly is kept.
 
 Do not fill a length-limited field from a name the process can rename later, such as the application name or a config key. A fixed literal, with a comment that says why it is fixed, stays inside the limit.
 
+## A failed outside call still leaves a record
+
+When the outside call throws, write one failure record for each item in flight, with success false, then rethrow that same exception. The caller still sees the failure. The record is how you know the attempt happened.
+
+If saving the record throws, attach that exception to the original one and log the step name only. Do not log the subject, the credential, or the exception text. Do not decide success by reading a field that is still null on a new record: that read throws, and you lose both the record and the original failure.
+
+## A warning does not change the fallback
+
+A blank or oversized configured value is skipped. Log the key and the reason, never the value. The fallback you already had stays. A warning that also changes the result is a second behavior hiding in a log line.
+
 ## Make it visible
 
 When you do swallow, make it findable: a counter named for the step, an alert when it moves, and an error log that carries the ids someone needs to finish the work by hand (record ids, never personal data). The reader of the code should learn from a comment why losing this step is acceptable.
@@ -86,6 +96,8 @@ For each decision above, one test that fails without your handling, named as a s
 - `should send the confirmation once when the payment is retried`
 - `should store null when the caller label is longer than the column`
 - `should keep the caller label when it fits the column exactly`
+- `should record the failure and rethrow when the outside call throws`
+- `should keep the fallback when the configured value is blank`
 
 Put them at the lowest level that can see the failure ([the test pyramid](test-pyramid.md)). A failure path with no test is a guess.
 
@@ -93,9 +105,9 @@ Put them at the lowest level that can see the failure ([the test pyramid](test-p
 
 | Mode | What to do |
 |---|---|
-| `develop` | Mark the point of no return before writing the steps after it; choose a way out for each failure; write the retry out; check the transaction at every entry point; add the tests. After an outside call has succeeded, store a too-long optional label as null. Do not fail the insert and do not truncate it |
-| `review-pr` | Look for a `catch` that only logs, a comment that claims a rollback, and a side effect that runs before an outside call. A swallowed failure after a point of no return is a major; show the example of what gets lost, and ask if the author meant it. A too-long optional label that fails or truncates the later insert is a major |
-| `review-code` | Group the swallowed failures into small fixes, each with its owed-work or rethrow choice. Group optional labels that can fail a required insert the same way |
+| `develop` | Mark the point of no return before writing the steps after it; choose a way out for each failure; write the retry out; check the transaction at every entry point; add the tests. After an outside call has succeeded, store a too-long optional label as null. Do not fail the insert and do not truncate it. When the outside call throws, record the failure and rethrow that same exception. A blank or oversized configured value is skipped and the fallback stays |
+| `review-pr` | Look for a `catch` that only logs, a comment that claims a rollback, and a side effect that runs before an outside call. A swallowed failure after a point of no return is a major; show the example of what gets lost, and ask if the author meant it. A too-long optional label that fails or truncates the later insert is a major. An outside-call failure that leaves no record, or a record save that replaces the original exception, is a major. A warning that changes the fallback is a major |
+| `review-code` | Group the swallowed failures into small fixes, each with its owed-work or rethrow choice. Group optional labels that can fail a required insert the same way. Group missing failure records, and warnings that change the fallback, into small fixes |
 | `review-inbox` | Apply the `review-pr` row while planning each PR |
 
 ## Sources

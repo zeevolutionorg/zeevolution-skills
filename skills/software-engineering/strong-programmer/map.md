@@ -42,10 +42,10 @@ What `strong-programmer` knows and how deep. Open a node only when the task need
 - ✅ [Pull requests](practices/pull-requests.md) — size, stacking, drafts, descriptions, reviewing; a reader of a new column stays a draft
 - ✅ [Test names](practices/test-names.md) — `should <outcome> when <condition>`, in every mode
 - ✅ [Writing for readers](practices/writing-for-readers.md) — code and comments are an essay for a person, not a lookup token; a comment that names the thread must be true
-- ✅ [The test pyramid](practices/test-pyramid.md) — which test covers which responsibility: unit, narrow integration, contract, UI, end-to-end; prove the handoff, not the prelude
-- ✅ [Validating your work](practices/validating-work.md) — run what CI runs, follow the PR's checks
-- ✅ [Failure paths](practices/failure-paths.md) — the point of no return, swallowed errors, retries, transaction boundaries; optional metadata must not fail the write
-- ✅ [Contracts and rollouts](practices/public-contracts.md) — additive changes, finding consumers, switches and rollback; one source for a generated rule
+- ✅ [The test pyramid](practices/test-pyramid.md) — which test covers which responsibility: unit, narrow integration, contract, UI, end-to-end; prove the handoff, not the prelude; clear a static stand-in before the act
+- ✅ [Validating your work](practices/validating-work.md) — run what CI runs, follow the PR's checks; read the revision in the log before blaming the branch
+- ✅ [Failure paths](practices/failure-paths.md) — the point of no return, swallowed errors, retries, transaction boundaries; optional metadata must not fail the write; a failed call still leaves a record
+- ✅ [Contracts and rollouts](practices/public-contracts.md) — additive changes, finding consumers, switches and rollback; one source for a generated rule; a derived caller is not a client parameter
 - ✅ [Self-review](practices/self-review.md) — read your own diff as a reviewer would, before opening the PR; leave a handler this change does not call untouched
 - ✅ [Review inbox](practices/review-inbox.md) — every PR waiting on you: dry-run plan, thread follow-up, verdicts, stop-and-report
 - ✅ [PR feedback](practices/pr-feedback.md) — `develop` answers comments on its own PR: accept, decline, ask or defer, dry-run first, never resolves the reviewer's thread
