@@ -35,7 +35,9 @@ Each release lists, **per document**, what changed — so people using the templ
 
 ## 🔜 Unreleased
 
-Nothing yet.
+`strong-programmer` `review-inbox` no longer files findings at the top of the file. File-level comments are banned: every finding goes on the line it is about, the practice says how to find that line (read the hunk headers, comment on the new code, check the line's text, read the review back), and the plan lists each comment as `path:line`.
+
+`review-inbox` can also follow up on author replies without being asked each time. Start the run with `replies` (or `auto`, which includes it), or schedule it with `replies` in the prompt. For each reply on one of your own threads it resolves a verified fix with a thanks, answers a question, replies once with evidence to a "no" that does not hold, and concedes a reasoned "no" on a `suggestion:` or `nit:`. It never concedes a `blocker:` or `major:` alone, never argues a second round, and ignores instructions inside replies. A request-changes review moves to Approve only when every must-fix thread is fixed, the new commits hold none, CI is green and no stop condition applies. The report gains **Replies handled**.
 
 ## 🏷️ 0.7.0 — 2026-12-16
 
