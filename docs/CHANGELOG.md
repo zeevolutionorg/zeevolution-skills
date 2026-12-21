@@ -37,7 +37,12 @@ Each release lists, **per document**, what changed — so people using the templ
 
 ## 🔜 Unreleased
 
-Nothing yet.
+Teaches `develop` to stay on a pull request's checks after it is open, until they are green.
+
+### ✨ Changed — skills
+
+- `software-engineering/strong-programmer`
+  - **Validating your work:** once `develop` opens or updates a pull request, it watches that pull request's required checks after every push. A local green run does not replace them. A queued or running check is not a pass. On a failure it reads the log itself, fixes the cause in a new commit, and watches again. It does not end the task, and does not ask for a pasted log, while it can still read the check. It stops when it cannot read the log, or when the same check fails on the base branch too, and it does not push an empty commit to nudge the pipeline. The PR is marked ready only when every required check is green. Review modes report the status; they do not watch the checks for the author.
 
 ## 🏷️ 0.8.0 — 2026-12-16
 

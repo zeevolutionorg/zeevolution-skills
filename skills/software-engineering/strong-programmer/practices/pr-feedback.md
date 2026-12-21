@@ -6,7 +6,7 @@ How `develop` handles the comments other people leave on the pull request it ope
 
 - At each `develop` run, or when it resumes, on a task that already has an open PR.
 - When the user asks for it: "address the comments", "address PR comments", "answer the review".
-- Never in the background. There is no polling: the check runs only when `develop` runs.
+- Never in the background. Review comments are collected only when `develop` runs. The pull request's checks are watched in that same run ([validating your work](validating-work.md)).
 
 ## Collect
 
