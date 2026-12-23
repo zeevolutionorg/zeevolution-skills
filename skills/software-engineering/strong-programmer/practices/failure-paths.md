@@ -111,9 +111,10 @@ RETURNING fence;   -- no row back: someone else holds it
 ```
 
 - **Check and take in one statement.** A `SELECT` followed by an `INSERT` lets two workers pass the check together.
+- **Commit the lease before the work starts.** Inside the work's own transaction the row stays locked, so the next worker waits for it instead of getting "no row", and a rollback erases the lease.
 - **An expiry is a guess about failure.** Nobody can tell a dead worker from a slow one, so a paused holder may wake up after its lease was taken. Protect the write: accept a result only when its fence number isn't older than the last one seen, or make the work idempotent.
 - **Renew while the work runs**, or set the expiry well above the longest run. Use one clock, the database's.
-- **Release only your own lease**, matching the owner, by expiring it. Deleting the row restarts the fence count.
+- **Release only your own lease**, matching the owner and the fence, by expiring it. The owner alone isn't enough: an old run on the same machine would release the lease of a newer one. Deleting the row restarts the fence count.
 
 ## Exhausted retries need a state
 
@@ -122,10 +123,10 @@ Retries have a budget, and the budget runs out. Draw the states of the work and 
 | Failure | Example | What to do |
 |---|---|---|
 | **Transient** | A timeout, a dropped connection | Retry with exponential backoff and jitter, up to the budget |
-| **Permanent** | An unsupported format, a rejected credential | Stop at once: the next attempt gets the same answer |
+| **Permanent** | An unsupported format, a rejected credential | Don't retry, because the next attempt gets the same answer. Move to `FAILED` now, with the reason |
 | **Budget spent** | The fifth timeout | Move to `FAILED`, with the kind of failure, the attempt count and the time. Keep the message where it can be replayed, such as a dead-letter queue |
 
-Then decide who takes it out of `FAILED`: a command an operator runs, the next request for the same report, or a **reconciliation** job that compares what should be done with what is done. An event is delivered once and can be lost; a job that reads the current state finds the work anyway. Whichever it is, restarting must be idempotent and must work for the states your failures really leave behind.
+Then decide who takes it out of `FAILED`: a command an operator runs, the next request for the same report, or a **reconciliation** job that compares what should be done with what is done. An event can arrive twice, or be dropped after its last attempt; a job that reads the current state finds the work anyway. Whichever it is, restarting must be idempotent and must work for the states your failures really leave behind.
 
 ## Make it visible
 
@@ -165,7 +166,9 @@ For each decision above, one test that fails without your handling, named as a s
 - `should keep the fallback when the configured value is blank`
 - `should take over the lease when its holder stopped before releasing it`
 - `should reject the result when a newer holder has the lease`
+- `should keep the newer lease when an older run releases its own`
 - `should move to failed when the last attempt fails`
+- `should move to failed without a retry when the failure is permanent`
 - `should leave the identifier out of the error when the call times out`
 
 Put them at the lowest level that can see the failure ([the test pyramid](test-pyramid.md)). A failure path with no test is a guess.

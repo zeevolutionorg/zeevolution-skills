@@ -18,7 +18,7 @@ List every boundary the work crosses from input to result, including the parts t
 |---|---|---|
 | 1. Upload accepted | The access log has a `201` for photo 81 | Holds |
 | 2. Row saved | The row exists | Holds |
-| 3. Message on the topic | The topic's offset moved after 14:02 | **Fails** |
+| 3. Message on the topic | The topic has a message for photo 81 | **Fails** |
 | 4. Worker read it | The worker logged photo 81 | Fails, as expected after 3 |
 
 The thumbnail is missing in the worker, but the worker is innocent: the relay between 2 and 3 stopped. Reading the worker's code would never have shown that.

@@ -141,6 +141,9 @@ def test_every_mode_places_tests_on_the_pyramid():
                 "dead-letter",
                 "reconciliation",
                 "Replay it over a failure",
+                "the owner and the fence",
+                "Commit the lease before the work starts",
+                "Move to `FAILED` now",
                 "surrogate key",
             ],
         ),
@@ -233,7 +236,7 @@ def test_data_fixes_are_bounded_and_safe_to_run_again():
 
 def test_ci_failures_are_attributed_before_code_changes():
     text = read("practices/validating-work.md")
-    for rule in ("hermetic", "nondeterministic", "The runner", "Rerun on evidence"):
+    for rule in ("hermetic", "nondeterministic", "The runner", "Rerun on evidence", "One rerun is the limit"):
         assert rule in text, rule
 
 

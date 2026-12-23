@@ -83,7 +83,7 @@ WHERE h.created_at < timestamptz '2030-03-01 00:00:00+00'   -- fixed, not now() 
 | Mode | What to do |
 |---|---|
 | `develop` | Comment every new column in the migration, in the style the repo already uses. Keep a job, view or projection that selects those columns unpublished until they exist where that job reads and one run has written them. For a data fix, count first, bound the set with a constant, make it safe to run again, and assert the environment |
-| `review-pr` | A new column with no comment is a `suggestion:`. A ready change that selects columns the source environment does not have yet is a major. So is a data fix with a moving cutoff, no expected row count, or a write that skips the application's events |
+| `review-pr` | A new column with no comment is a `suggestion:`. A ready change that selects columns the source environment does not have yet is a major. So is a data fix with a moving cutoff, no expected row count, or a write that skips events, caches or audit records the change needs |
 | `review-code` | The same findings, starting at recent migrations and at the jobs that read those tables |
 | `review-inbox` | Apply the `review-pr` row while planning each PR |
 
