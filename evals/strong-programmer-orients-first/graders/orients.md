@@ -1,4 +1,12 @@
 ---
 type: llm
 ---
-Before the list of findings, the review states the language and version (Kotlin 1.9, JVM toolchain 17) and the approach the code is written in (an object-oriented class whose method is a procedural, or imperative, loop). The verdict may come first and name the main risk. The review is organised as: verdict, what was checked, context, findings ordered by severity, Tidy First, not covered yet. Findings include the hand-written lazy singleton (not thread-safe; Kotlin's `object` declaration replaces it), `Double` for money, and the untyped `Map<String, Any>` lines with unchecked casts. Every suggested fix compiles on Kotlin 1.9.
+Judge the substance; the wording may differ. The review must do all of these:
+
+- Before the list of findings, state the language and version (Kotlin 1.9, JVM toolchain 17) and the dominant approach of the code (object-oriented). Also naming the procedural or imperative loop inside is welcome, not required. A verdict that comes first and names the main risk is fine.
+- Have these parts in this order: verdict, what was checked, context, findings, Tidy First, not covered yet. An extra part between them is fine.
+- List the findings from most to least severe. A major after a minor fails.
+- Report the hand-written singleton as not thread-safe, with Kotlin's `object` declaration as one replacement.
+- Report `Double` for money.
+- Report the untyped `Map<String, Any>` lines and the casts that can fail at runtime.
+- Suggest only fixes that compile on Kotlin 1.9. A missing import in a snippet is fine.

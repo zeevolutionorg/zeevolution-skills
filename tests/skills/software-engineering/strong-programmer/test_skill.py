@@ -615,13 +615,19 @@ def test_router_sends_the_reader_to_the_pages():
 
 
 @pytest.mark.parametrize("item", ["3. **Tidyings**", "5. **Tidy First**"])
-def test_reports_label_every_tidying(item):
+def test_reports_label_the_tidyings(item):
     line = next(l for l in TEXT.splitlines() if l.startswith(item))
-    assert "first, after, later or never, and why" in line
+    assert "after, later or never, and why" in line
 
 
 def test_a_new_shape_is_a_tidying():
     assert "the shape is a tidying too" in read("practices/tidy-first/README.md")
+    assert "structure, including a new type the feature needs" in TEXT
+
+
+def test_a_tidying_says_how_it_helps():
+    assert "saying how it helps this change" in TEXT
+    assert "how it makes this change easier" in read("practices/tidy-first/README.md")
 
 
 def test_router_word_budget():

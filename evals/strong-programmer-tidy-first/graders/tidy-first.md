@@ -1,4 +1,12 @@
 ---
 type: llm
 ---
-The answer separates tidying from the behavior change. It proposes tidyings such as guard clauses for the null/empty checks, deleting the commented-out promo (dead code), explaining constants for the prices and the free-shipping threshold, and replacing the boolean flags with an explicit delivery option (explicit parameters / an enum), each labelled first, after or later with a reason. The tidyings go in their own commit(s) before the commit that adds same-day delivery, and the behavior commit comes with a test. It doesn't mix the new option into a tidying commit, uses nothing newer than Java 11, and mentions money as `double` as a later change rather than folding it into this one.
+Judge the substance; the wording may differ. The answer must do all of these:
+
+- Separate tidying from the behavior change: the tidyings go in their own commits, before the commit that adds same-day delivery.
+- Propose guard clauses for the null and empty checks, deleting the commented-out promo, naming the prices or the free-shipping threshold, and replacing the boolean flags with an explicit delivery option such as an enum.
+- Introduce that new type in a tidying commit with only today's options. Adding the type and the same-day option in one commit fails.
+- Give a reason for each tidying. For a tidying done before the feature, its place in the commit order says "first". A tidying left out of this work is marked as after, later or never, or as separate work.
+- Put a test for same-day delivery in the behavior commit.
+- Use nothing newer than Java 11.
+- Mention money as `double` as separate, later work, and don't change it here.
