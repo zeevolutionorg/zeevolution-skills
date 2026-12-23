@@ -17,6 +17,7 @@ Also:
 
 - One concern per PR. Tidyings (structure) and behavior changes go in separate commits, ideally separate PRs.
 - Generated files, lockfiles and renames inflate the count: say so in the description, so the reviewer knows what to skip.
+- The title and the description describe the diff as it is now. When the design changes during review, rewrite them in the same push: a squash merge turns the title into history, and the next reader trusts it over the code.
 - When a base PR changes, rebase the PRs above it and validate them again before pushing.
 - A job, view or projection that reads a new column stays a draft until that column exists in the environment the job reads and one run has written it. Merging the migration is not that moment. Describe the query in words. Executable statements in the description are inputs to scanners and webhooks.
 

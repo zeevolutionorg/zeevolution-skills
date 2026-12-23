@@ -49,6 +49,24 @@ Base definitions: [the paradigms overview](../README.md#sources).
 - **SQL built by string concatenation.** `"... WHERE name = '" + name + "'"` invites SQL injection and defeats plan reuse. Fix: bind every value as a parameter; when a column or sort direction must vary, pick it from an allowlist.
 - **A new column with no comment, or a reader that selects it too early.** Catalogs and downstream tables copy the column comment into the field description, so a migration that adds a column writes that comment in the same change. Match the migration style already in the repo: one change per statement, and nullable with no default when existing rows have no value. An online-schema hint the engine rejects on that table fails the deploy. A projection, view or job that selects the new columns stays unpublished until those columns exist in the environment that job reads and one run has written them. Merging the migration is not enough. Describe the query in words: executable statements in a pull-request description are inputs to scanners and webhooks ([pull requests](../../practices/pull-requests.md)).
 
+### Fixing data in place
+
+A one-off correction runs once, on real rows, with no second chance. Treat it as a program with a precondition and a postcondition.
+
+```sql
+-- Release seats held by checkouts abandoned before the fix went live.
+DELETE FROM seat_hold h
+WHERE h.created_at < timestamptz '2030-03-01 00:00:00+00'   -- fixed, not now() - interval
+  AND NOT EXISTS (SELECT 1 FROM booking b WHERE b.hold_id = h.id AND b.status = 'PAID');
+```
+
+- **Count first.** Run the same predicate as a `SELECT`, by day and by status. An unexpected total means the cause isn't understood yet ([diagnosing](../../practices/diagnosing.md)). Compare it with the rows changed before you commit.
+- **Bound the set with a constant.** A cutoff relative to `now()` selects different rows on each run, and may reach work that is still running.
+- **Make it idempotent.** The predicate describes the broken state, so a second run finds nothing.
+- **Assert the target.** A script meant for one environment checks a fact only true there, and changes nothing elsewhere. Database names and ids repeat between environments.
+- **Limit the blast radius.** Set a lock timeout, work in batches when the set is large, and know whether your migration tool already opened the transaction.
+- **Don't write around the application.** A direct `UPDATE` skips the events, caches and audit records its commands produce. When a change must trigger those, call the command.
+
 ## Review questions
 
 1. How many queries does this use case run, and does the number grow with the data?
@@ -64,8 +82,8 @@ Base definitions: [the paradigms overview](../README.md#sources).
 
 | Mode | What to do |
 |---|---|
-| `develop` | Comment every new column in the migration, in the style the repo already uses. Keep a job, view or projection that selects those columns unpublished until they exist where that job reads and one run has written them |
-| `review-pr` | A new column with no comment is a `suggestion:`. A ready change that selects columns the source environment does not have yet is a major |
+| `develop` | Comment every new column in the migration, in the style the repo already uses. Keep a job, view or projection that selects those columns unpublished until they exist where that job reads and one run has written them. For a data fix, count first, bound the set with a constant, make it safe to run again, and assert the environment |
+| `review-pr` | A new column with no comment is a `suggestion:`. A ready change that selects columns the source environment does not have yet is a major. So is a data fix with a moving cutoff, no expected row count, or a write that skips events, caches or audit records the change needs |
 | `review-code` | The same findings, starting at recent migrations and at the jobs that read those tables |
 | `review-inbox` | Apply the `review-pr` row while planning each PR |
 

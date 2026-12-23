@@ -1,20 +1,20 @@
 ---
 name: strong-programmer
 description: >-
-  Knowledge for writing and reviewing code: paradigms, object-oriented design, design patterns and
-  their misuse, Kotlin and Java idioms, layers and hexagonal architecture, failure paths, contracts
-  and rollouts, self-review, pull-request habits, Conventional Commits, validating work, Tidy First.
-  Use when implementing or refactoring in an existing or legacy codebase, opening or reviewing a
-  pull request or diff, reviewing code, choosing patterns, deciding where code belongs,
-  spotting smells, or deciding whether to tidy. Triggers: "review this PR", "PRs waiting for my
-  review", "address PR comments", "code review", "implement", "refactor", "legacy code", "open a
-  PR", "commit message", "design pattern", "SOLID", "code smell", "architecture", "hexagonal",
-  "breaking change", "dead code", "retry", "Java version", "tidy first".
+  Writing, reviewing and debugging code: paradigms, object-oriented design, design patterns and
+  their misuse, Kotlin and Java idioms, hexagonal architecture, failure paths, contracts and
+  rollouts, pull-request habits, validating work. Use before answering when something stopped
+  working, fails or gets stuck and the user asks for the cause or a fix, even from symptoms alone.
+  Also use when implementing, refactoring, reviewing code or pull requests, choosing patterns or
+  deciding where code belongs. Triggers: "review this PR", "PRs waiting for my review", "address PR
+  comments", "implement", "fix", "not working", "stuck", "root cause", "refactor", "legacy code",
+  "open a PR", "commit message", "SOLID", "code smell", "breaking change", "dead code", "retry",
+  "Java version", "tidy first".
 ---
 
 # strong-programmer
 
-Understand the code before judging it, use the project's language version, keep changes reviewable, prove the work.
+Understand before judging, use the project's language version, keep changes reviewable, prove the work.
 
 [`map.md`](map.md) rates each node's depth (✅ detailed, 🌱 fundamentals, 🔜 planned).
 
@@ -40,9 +40,9 @@ Understand the code before judging it, use the project's language version, keep 
 3. **Load the branch.** Open the matching map nodes. For a 🔜 node, use general knowledge and list it under **Not covered yet**.
 4. **Tidy First.** Before changing behavior, ask whether a small tidying helps: first, after, later or never ([`practices/tidy-first/README.md`](practices/tidy-first/README.md)). Keep structure and behavior in separate commits and findings.
 5. **Do the work.**
-   - `develop`: slice the change into PR-sized steps ([`practices/pull-requests.md`](practices/pull-requests.md)); pick the fitting approach; put new code in the right layer; reuse the codebase's patterns; add a pattern only when the problem matches its intent; design the failure path of each step that changes state or calls outside ([failure paths](practices/failure-paths.md)); keep what callers see compatible; ship risky behavior behind a switch ([contracts](practices/public-contracts.md)); write `should <outcome> when <condition>` ([names](practices/test-names.md), [pyramid](practices/test-pyramid.md), [readers](practices/writing-for-readers.md)); use Conventional Commits; triage the open PR's comments ([PR feedback](practices/pr-feedback.md)).
-   - `review-pr`: size first — over 2,000 changed lines, ask for a split instead of skimming. Then bugs, design and tests; leave style to linters; check CI.
-   - `review-code`: start where the risk is: entry points, most-changed files, what the user named.
+   - `develop`: find a defect's cause before fixing ([diagnosing](practices/diagnosing.md)); slice the change into PR-sized steps ([`practices/pull-requests.md`](practices/pull-requests.md)); pick the fitting approach; put new code in the right layer; reuse the codebase's patterns; add a pattern only when the problem matches its intent; design the failure path of each step that changes state or calls outside ([failure paths](practices/failure-paths.md)); keep what callers see compatible; ship risky behavior behind a switch ([contracts](practices/public-contracts.md)); write `should <outcome> when <condition>` ([names](practices/test-names.md), [pyramid](practices/test-pyramid.md), [readers](practices/writing-for-readers.md)); use Conventional Commits; triage the open PR's comments ([PR feedback](practices/pr-feedback.md)).
+   - `review-pr`: size first — over 2,000 changed lines, ask for a split. Then bugs, design and tests; leave style to linters; check CI.
+   - `review-code`: start at the risk: entry points, most-changed files, what the user named.
    - `review-inbox`: [review inbox](practices/review-inbox.md), [comments](practices/review-comments.md); plan, post on your confirmation, `auto` or `replies`; resolve only your own threads, leave doubt to you.
 6. **Validate.** In `develop`, first review your own diff as `review-pr` would ([self-review](practices/self-review.md)), then run what CI runs, then stay on the open PR's checks until green ([validating your work](practices/validating-work.md)); never report done on red, pending or unread. In reviews, report status; the author fixes red ones. Say what couldn't run and why.
 7. **Report.** Shapes:

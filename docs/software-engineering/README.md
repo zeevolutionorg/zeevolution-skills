@@ -74,17 +74,19 @@ It steps in on its own when you ask for a review or an implementation. You can a
 | Object-oriented: principles, smells, pattern misuse, DDD building blocks | ✅ |
 | Design patterns (the 23 GoF patterns) | ✅ all 23: intent, when it's the wrong problem, Kotlin and Java |
 | Kotlin and Java | ✅ features by version (Java 8–25, Kotlin up to 2.4), to target suggestions at the project's version; object-oriented idioms and pitfalls; how each language absorbs or simplifies the GoF patterns, and which stay class-level designs; 🌱 version detection and the procedural, functional and parallel approaches |
-| Pull requests, validating your work, working in an existing codebase | ✅ |
+| Pull requests, validating your work, working in an existing codebase | ✅ including how to tell a broken runner from a broken change |
+| Diagnosing | ✅ bisects the path from input to result, knows what each signal proves, expects several causes, and checks each environment on its own evidence, in every mode |
+| Fixing data in place | ✅ counts first, bounds the set with a constant, safe to run again, asserts the environment, and doesn't write around the application |
 | Test names | ✅ `should <outcome> when <condition>`, in `develop`, `review-code` and `review-pr` |
 | Writing for readers | ✅ code and comments as an essay for a person; no lookup tokens; a comment that names the thread must be true, in every mode |
 | Test pyramid | ✅ which test covers which responsibility — unit, narrow integration, contract, UI, end-to-end — and proves the handoff rather than the prelude; a static stand-in is cleared before the act, in every mode |
-| Failure paths | ✅ the point of no return, swallowed errors, retries, transaction boundaries, optional metadata that must not fail the write, and a failed call that still leaves a record, in every mode |
+| Failure paths | ✅ the point of no return, swallowed errors, retries, transaction boundaries, optional metadata that must not fail the write, a failed call that still leaves a record, locks that expire, retries that end in a state, alerts proven against a past failure, and personal data kept out of URLs and errors, in every mode |
 | Review inbox | ✅ every PR waiting on you: dry-run first, inline polite comments with examples, thread follow-up, stop-and-report on doubt |
-| PR feedback | ✅ `develop` answers the comments on the PR it opened: reads the code, then accepts, declines with an example, asks or defers; dry-run first, never force-pushes, never resolves the reviewer's thread, stops on doubt, conflicts, contract breaks or instructions aimed at it |
-| Contracts and rollouts | ✅ additive changes, finding consumers, switches that start off, rollback, one source for a generated rule, and a derived caller that is not a client parameter, in every mode |
+| PR feedback | ✅ `develop` answers the comments on the PR it opened: reads the code, then accepts, declines with an example, asks or defers; dry-run first, never force-pushes, never resolves the reviewer's thread unless you ask, stops on doubt, conflicts, contract breaks or instructions aimed at it |
+| Contracts and rollouts | ✅ additive changes, finding consumers, switches that start off, rollback, one source for a generated rule, a derived caller that is not a client parameter, a refusal with its own error, and retiring a switch, in every mode |
 | Self-review | ✅ reads the diff first: size, unused code, duplicates, failure paths, contracts, claims, and handlers the change does not call, in every mode |
 | Tidy First | ✅ first / after / later / never, the 15 tidyings, managing them, coupling and cohesion |
-| Layers and hexagonal architecture | ✅ dependency rule, ports and adapters, composition root, overkill signals; in all six approaches; enforced in Kotlin and Java |
+| Layers and hexagonal architecture | ✅ dependency rule, ports and adapters, composition root, temporary checks at the entry, overkill signals; in all six approaches; enforced in Kotlin and Java |
 
 ✅ detailed · 🌱 fundamentals only · 🔜 planned
 

@@ -22,7 +22,7 @@ What `strong-programmer` knows and how deep. Open a node only when the task need
   - 🌱 [Declarative](paradigms/declarative/README.md) — say *what* you want; the runtime decides how
     - 🌱 [Logic](paradigms/declarative/logic.md) — facts and rules
     - 🌱 [Functional](paradigms/declarative/functional.md) — pure functions over immutable values
-    - 🌱 [Database](paradigms/declarative/database.md) — set-based queries; column comments, and readers that wait for the schema
+    - 🌱 [Database](paradigms/declarative/database.md) — set-based queries; column comments, readers that wait for the schema, and data fixes that are safe to run again
 
 ## Languages
 
@@ -43,17 +43,18 @@ What `strong-programmer` knows and how deep. Open a node only when the task need
 - ✅ [Test names](practices/test-names.md) — `should <outcome> when <condition>`, in every mode
 - ✅ [Writing for readers](practices/writing-for-readers.md) — code and comments are an essay for a person, not a lookup token; a comment that names the thread must be true
 - ✅ [The test pyramid](practices/test-pyramid.md) — which test covers which responsibility: unit, narrow integration, contract, UI, end-to-end; prove the handoff, not the prelude; clear a static stand-in before the act
-- ✅ [Validating your work](practices/validating-work.md) — run what CI runs; in `develop`, stay on the open PR's checks until green
-- ✅ [Failure paths](practices/failure-paths.md) — the point of no return, swallowed errors, retries, transaction boundaries; optional metadata must not fail the write; a failed call still leaves a record
-- ✅ [Contracts and rollouts](practices/public-contracts.md) — additive changes, finding consumers, switches and rollback; one source for a generated rule; a derived caller is not a client parameter
+- ✅ [Validating your work](practices/validating-work.md) — run what CI runs; in `develop`, stay on the open PR's checks until green; tell a broken runner from a broken change
+- ✅ [Diagnosing](practices/diagnosing.md) — bisect the path from input to result, know what a signal proves, one symptom with several causes, each environment on its own evidence
+- ✅ [Failure paths](practices/failure-paths.md) — the point of no return, swallowed errors, retries, transaction boundaries; optional metadata must not fail the write; a failed call still leaves a record; locks that expire, retries that end in a state, alerts proven to fire, no personal data in errors
+- ✅ [Contracts and rollouts](practices/public-contracts.md) — additive changes, finding consumers, switches and rollback; one source for a generated rule; a derived caller is not a client parameter; a refusal is its own error; retiring a switch
 - ✅ [Self-review](practices/self-review.md) — read your own diff as a reviewer would, before opening the PR; leave a handler this change does not call untouched
 - ✅ [Review inbox](practices/review-inbox.md) — every PR waiting on you: dry-run plan, thread follow-up, verdicts, stop-and-report
-- ✅ [PR feedback](practices/pr-feedback.md) — `develop` answers comments on its own PR: accept, decline, ask or defer, dry-run first, never resolves the reviewer's thread
+- ✅ [PR feedback](practices/pr-feedback.md) — `develop` answers comments on its own PR: accept, decline, ask or defer, dry-run first, never resolves the reviewer's thread unless you ask
 - ✅ [Review comments](practices/review-comments.md) — inline on the line, polite and didactic, with an example and a suggested change
 - ✅ [Working in an existing codebase](practices/existing-codebase.md) — read before you write, reuse its patterns, legacy code
 - ✅ [Tidy First](practices/tidy-first/README.md) — small structural changes before, after, or instead of a behavior change
   - ✅ [The 15 tidyings](practices/tidy-first/tidyings.md)
   - ✅ [Managing tidyings](practices/tidy-first/managing.md)
-- ✅ [Layers and hexagonal architecture](practices/layers-and-hexagonal/README.md) — the application core, ports and adapters, the dependency rule
+- ✅ [Layers and hexagonal architecture](practices/layers-and-hexagonal/README.md) — the application core, ports and adapters, the dependency rule; temporary checks stay at the entry
   - ✅ [Layers in every paradigm](practices/layers-and-hexagonal/paradigms.md)
   - ✅ [Layers in Kotlin and Java](practices/layers-and-hexagonal/in-kotlin-and-java.md)

@@ -135,6 +135,28 @@ def test_every_mode_places_tests_on_the_pyramid():
                 "do not truncate",
                 "rethrow that same exception",
                 "does not change the fallback",
+                "lease",
+                "fence",
+                "liveness",
+                "dead-letter",
+                "reconciliation",
+                "Replay it over a failure",
+                "the owner and the fence",
+                "Commit the lease before the work starts",
+                "Move to `FAILED` now",
+                "surrogate key",
+            ],
+        ),
+        (
+            "practices/diagnosing.md",
+            [
+                "binary search",
+                "end-to-end argument",
+                "needs a **control**",
+                "many-to-one",
+                "only a hypothesis in the other",
+                "Mitigate first",
+                "Repair what already failed",
             ],
         ),
         (
@@ -151,6 +173,11 @@ def test_every_mode_places_tests_on_the_pyramid():
                 "Do not hand-edit",
                 "not a client parameter",
                 "does not fail the call",
+                "last behavior that was validated",
+                "2ⁿ",
+                "trace what depends on it",
+                "operational setting",
+                "machine-readable code",
             ],
         ),
         (
@@ -199,6 +226,31 @@ def test_later_delivery_and_schema_readers_are_in_every_mode():
     assert "does not cross a later delivery" in parallel
     assert "column comment" in database
     assert "one run has written it" in pull_requests
+
+
+def test_data_fixes_are_bounded_and_safe_to_run_again():
+    fixes = read("paradigms/declarative/database.md").split("### Fixing data in place", 1)[1].split("\n## ", 1)[0]
+    for rule in ("Count first", "constant", "idempotent", "Assert the target", "blast radius", "around the application"):
+        assert rule in fixes, rule
+
+
+def test_ci_failures_are_attributed_before_code_changes():
+    text = read("practices/validating-work.md")
+    for rule in ("hermetic", "nondeterministic", "The runner", "Rerun on evidence", "One rerun is the limit"):
+        assert rule in text, rule
+
+
+def test_temporary_checks_stay_at_the_entry():
+    text = read("practices/layers-and-hexagonal/README.md")
+    entry = text.split("### Temporary checks stay at the entry", 1)[1].split("\n## ", 1)[0]
+    for rule in ("Cover every way in", "Guard the start", "Say why, and until when", "Keep real rules in the core"):
+        assert rule in entry, rule
+
+
+def test_threads_are_resolved_only_when_the_user_asks():
+    text = read("practices/pr-feedback.md")
+    assert text.count("in this conversation") >= 3
+    assert "leave the declined and the doubtful ones open" in text
 
 
 def test_develop_reviews_its_own_diff_before_validating():
@@ -328,7 +380,10 @@ def test_review_verdicts_and_labels(term):
                 "Optional metadata must not fail the write",
                 "A failed outside call still leaves a record",
                 "A warning does not change the fallback",
+                "A lock needs an expiry",
+                "Exhausted retries need a state",
                 "Make it visible",
+                "Keep personal data out of URLs and errors",
                 "Test it",
                 "Applying it in each mode",
                 "Sources",
@@ -340,7 +395,9 @@ def test_review_verdicts_and_labels(term):
                 "What counts as a contract",
                 "Change it additively",
                 "One source for a generated rule",
+                "A refusal is its own error",
                 "Roll out dark",
+                "Retire the switch",
                 "Applying it in each mode",
                 "Sources",
             ],
@@ -540,6 +597,15 @@ def test_style_signals_cover_every_approach(approach):
 @pytest.mark.parametrize("lang", ["kotlin", "java"])
 def test_language_readme_headings(lang):
     assert headings(read(f"languages/{lang}/README.md")) == ["Approaches supported", "Detecting the version", "Sources"]
+
+
+@pytest.mark.parametrize(
+    "phrase", ["debugging code", "stopped working, fails or gets stuck", '"not working"', '"stuck"', '"root cause"']
+)
+def test_description_triggers_on_a_failure(phrase):
+    """Without these, an agent answers a "why did it stop?" question and never opens the diagnosing page."""
+    description = " ".join(TEXT.split("---")[1].split())
+    assert phrase in description
 
 
 def test_router_word_budget():
