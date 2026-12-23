@@ -608,6 +608,37 @@ def test_description_triggers_on_a_failure(phrase):
     assert phrase in description
 
 
+def test_router_sends_the_reader_to_the_pages():
+    """Saved eval runs: answers that skipped the page missed the rules that only the page explains."""
+    step3 = TEXT.split("3. **Load the branch.**", 1)[1].split("4. **Tidy First.**", 1)[0]
+    assert "before you answer" in step3 and "only names the rules" in step3
+
+
+@pytest.mark.parametrize("item", ["3. **Tidyings**", "5. **Tidy First**"])
+def test_reports_label_the_tidyings(item):
+    line = next(l for l in TEXT.splitlines() if l.startswith(item))
+    assert "after, later or never, and why" in line
+
+
+def test_a_new_shape_is_a_tidying():
+    assert "the shape is a tidying too" in read("practices/tidy-first/README.md")
+    assert "structure, including a new type the feature needs" in TEXT
+
+
+def test_a_finding_names_its_smell_or_principle():
+    assert "Title each with its smell or principle" in TEXT
+    assert "**Name the smell and its principle.**" in read(f"{OO}/code-smells.md")
+
+
+def test_every_write_of_a_run_checks_its_lease():
+    assert "**Check the lease on every write of the run**" in read("practices/failure-paths.md")
+
+
+def test_a_tidying_says_how_it_helps():
+    assert "saying how it helps this change" in TEXT
+    assert "how it makes this change easier" in read("practices/tidy-first/README.md")
+
+
 def test_router_word_budget():
     assert len(TEXT.split()) <= 800
 
