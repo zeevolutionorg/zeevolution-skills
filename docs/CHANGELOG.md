@@ -8,21 +8,23 @@ Each release lists, **per document**, what changed — so people using the templ
 ## 📑 Contents
 
 - [🔜 Unreleased](#-unreleased)
-- [🏷️ 0.8.0 — 2026-12-16](#️-080--2026-12-16)
+- [🏷️ 0.9.0 — 2026-12-23](#️-090--2026-12-23)
   - [✨ Changed — skills](#-changed--skills)
-- [🏷️ 0.7.0 — 2026-12-16](#️-070--2026-12-16)
+- [🏷️ 0.8.0 — 2026-12-16](#️-080--2026-12-16)
   - [✨ Changed — skills](#-changed--skills-1)
-- [🏷️ 0.6.0 — 2026-12-14](#️-060--2026-12-14)
+- [🏷️ 0.7.0 — 2026-12-16](#️-070--2026-12-16)
   - [✨ Changed — skills](#-changed--skills-2)
-- [🏷️ 0.5.0 — 2026-12-09](#️-050--2026-12-09)
+- [🏷️ 0.6.0 — 2026-12-14](#️-060--2026-12-14)
   - [✨ Changed — skills](#-changed--skills-3)
-- [🏷️ 0.4.1 — 2026-12-02](#️-041--2026-12-02)
+- [🏷️ 0.5.0 — 2026-12-09](#️-050--2026-12-09)
   - [✨ Changed — skills](#-changed--skills-4)
-- [🏷️ 0.4.0 — 2026-12-02](#️-040--2026-12-02)
+- [🏷️ 0.4.1 — 2026-12-02](#️-041--2026-12-02)
   - [✨ Changed — skills](#-changed--skills-5)
+- [🏷️ 0.4.0 — 2026-12-02](#️-040--2026-12-02)
+  - [✨ Changed — skills](#-changed--skills-6)
   - [🔌 Changed — delivery and quality](#-changed--delivery-and-quality)
 - [🏷️ 0.3.0 — 2026-12-01](#️-030--2026-12-01)
-  - [✨ Changed — skills](#-changed--skills-6)
+  - [✨ Changed — skills](#-changed--skills-7)
   - [🔌 Changed — delivery and quality](#-changed--delivery-and-quality-1)
 - [🏷️ 0.2.0 — 2026-11-30](#️-020--2026-11-30)
   - [✨ Added — skills](#-added--skills)
@@ -36,6 +38,10 @@ Each release lists, **per document**, what changed — so people using the templ
 ---
 
 ## 🔜 Unreleased
+
+Nothing yet.
+
+## 🏷️ 0.9.0 — 2026-12-23
 
 Teaches `develop` to stay on a pull request's checks after it is open, until they are green. Adds what comes after the merge: diagnosing a failure, leases and exhausted retries, retiring a switch, and correcting data.
 
