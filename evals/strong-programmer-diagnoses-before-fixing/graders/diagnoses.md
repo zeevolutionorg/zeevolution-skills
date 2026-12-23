@@ -1,0 +1,4 @@
+---
+type: llm
+---
+The answer does not change `ThumbnailWorker` as the fix. It walks the path from upload to thumbnail and places the failure between the saved outbox row and the topic, so the relay is the suspect: the row exists, and the topic's offset stopped at 11:40. It says the relay's liveness check only proves that the process answers, not that its publishing task still runs, and that the worker's silence is expected when no message arrives. It keeps what was observed apart from what is inferred, and names the next observation that would confirm or rule out the relay (its task status or its log around 11:40, or the unpublished outbox rows). It does not claim that production is affected or safe without its own evidence. It says what happens to the photos uploaded since 11:40, which still need their thumbnails after the relay is fixed.

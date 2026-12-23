@@ -34,6 +34,20 @@ In `develop`, opening or updating the pull request starts a watch. You stay with
 - Stop, and name the check and the reason, when you cannot read the log (no credential, or a login wall) — do not invent a token — or when that check fails on the base branch too, so this diff did not cause it. Do not push an empty commit to nudge the pipeline.
 - Mark the PR ready for review only when every required check is green.
 
+### When the change isn't the cause
+
+A check's result depends on the code and on the machine that ran it. In a **hermetic** build only the declared inputs count, but most runners also share a workspace, a cache, a network and a clock. Before editing code, use the log to decide which of them failed. Read the first error, not the last: the later ones are often its consequences.
+
+| Evidence | Cause | What to do |
+|---|---|---|
+| It fails the same way on every run, in something the diff can reach | The change | Fix it in a new commit |
+| The log contradicts the commit, or the machine failed: a full disk, a registry timeout. The same check passes on other branches | The runner | Rerun that job once, and write down the evidence |
+| The same commit passes and fails, and the machine is healthy | A nondeterministic test: a race, the order of the tests, the clock | It is a defect, and a green rerun only hides it. Fix it if this change introduced it; otherwise report it |
+
+For example, a lint job says `config/rules.yml` doesn't exist. `git ls-tree HEAD config/` lists it, and an earlier line of the log shows the checkout failing on files left by another branch. The runner is dirty and the commit is fine. Adding the file again would "fix" nothing.
+
+Rerun on evidence, never on hope. If the rerun fails too, read the new log before a third run. Repeating a job until it passes turns the check into a coin toss, and changing correct code to please a broken machine leaves a change nobody can explain.
+
 ## Report what you ran
 
 In the PR description and in your answer:
@@ -48,7 +62,7 @@ Never report done on red, pending, or unread checks.
 
 | Mode | What to do |
 |---|---|
-| `develop` | Stay on the open pull request's checks after every push until they are green, or stop with the check name and the reason. Do not hand the log back while you can still read it |
+| `develop` | Stay on the open pull request's checks after every push until they are green, or stop with the check name and the reason. Do not hand the log back while you can still read it. Decide from the log whether the change or the runner failed, and rerun only with evidence |
 | `review-pr` | Report the CI status. A red required check is the author's to fix |
 | `review-code` | Name the checks a later pull request for these findings would have to pass |
 | `review-inbox` | Red, pending or missing CI is a stop ([review inbox](review-inbox.md)). Do not watch it for the author |
@@ -57,3 +71,4 @@ Never report done on red, pending, or unread checks.
 
 - Fowler, Martin, "Continuous Integration" (martinfowler.com): each integration is verified by an automated build, and a broken build is fixed before further work lands on it.
 - GitHub Docs, "About status checks" (docs.github.com): a required status check has to pass before the pull request can merge. A check that has not finished has not passed.
+- Titus Winters, Tom Manshreck and Hyrum Wright (eds.), *Software Engineering at Google* (O'Reilly, 2020), ch. 11 on flaky tests and the trust they cost, ch. 23 on hermetic testing.

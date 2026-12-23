@@ -73,6 +73,26 @@ Cockburn borrows a distinction from use cases: a primary actor drives the applic
 - On the driven side, the port is what keeps the core independent: the core compiles against the interface, and the adapter outside implements it.
 - Test each driven adapter against the real thing — a database in a container, a stub HTTP server — not with mocks of the library it wraps. Freeman and Pryce's rule is to mock only types you own.
 
+### Temporary checks stay at the entry
+
+Parnas's rule for splitting a program is to hide each decision that is likely to change. A rollout check is the decision most certain to change: it is written to be deleted. Put it in the driving adapter, before the call into the core, and return early. The domain never learns that a rollout exists, so deleting the check leaves the domain and its tests as they were.
+
+```kotlin
+@PostMapping("/transcripts")
+fun request(@RequestBody body: TranscriptRequest): TranscriptResponse {
+    // Temporary: transcripts open one faculty at a time, while each office learns the process.
+    // Delete this line when every faculty is open.
+    rollout.requireOpen(body.faculty)
+    return transcripts.request(body.toCommand()).toResponse()
+}
+```
+
+- **Cover every way in.** The endpoint, the message listener and the nightly import can all start a transcript. List the callers of the use case; a check on one of them is a gap, not a rollout.
+- **Guard the start, not the middle.** A request accepted while the faculty was open must finish after it closes. A retry of accepted work isn't a new entry.
+- **Say why, and until when.** The comment gives the reason and the condition that removes the check. Without both, it becomes a fence nobody dares to take down ([legacy code](../existing-codebase.md#legacy-code)).
+- **Share it at the second entry.** One caller doesn't need an abstraction. When a second entry needs the same check, extract it, inside the entry layer.
+- **Keep real rules in the core.** "Only enrolled students may ask for a transcript" is true with or without a rollout. If the check would survive the rollout, it belongs to the domain.
+
 ## Composition root
 
 One place, at the edge, creates the adapters, hands them to the core and starts it: `main`, a Spring `@Configuration` class, a dependency-injection module. Seemann calls it the composition root; Cockburn and Garrido de Paz call the part that does the wiring the configurator.
@@ -143,7 +163,7 @@ The fix is usually subtraction: fewer ports, named by purpose; collapse layers t
 - The change follows the codebase's existing layout; no new layers inside a feature.
 - Pure functions are left alone: no port needed.
 
-In `review-pr`, new core code that imports a framework or database type is a major; a port or mapper added where nothing crosses a boundary is a `suggestion:` to remove it; older code the PR didn't touch is not this PR's finding. In `review-code`, describe the target — the core, the few driven ports it needs, the adapters, where the wiring goes — then order the steps by where upcoming changes will reach them; never prescribe re-layering the whole module in one change.
+In `review-pr`, new core code that imports a framework or database type is a major; a port or mapper added where nothing crosses a boundary is a `suggestion:` to remove it; a rollout check that misses one of the entries is a major, and one placed in the domain is a `suggestion:` to move it out; older code the PR didn't touch is not this PR's finding. In `review-code`, describe the target — the core, the few driven ports it needs, the adapters, where the wiring goes — then order the steps by where upcoming changes will reach them; never prescribe re-layering the whole module in one change.
 
 ## Sources
 
@@ -156,6 +176,7 @@ In `review-pr`, new core code that imports a framework or database type is a maj
 - Mark Seemann, ["Functional architecture is Ports and Adapters"](https://blog.ploeh.dk/2016/03/18/functional-architecture-is-ports-and-adapters/) (2016): a pure core, impure code at the edge, composed in the composition root
 - Gary Bernhardt, ["Boundaries"](https://www.destroyallsoftware.com/talks/boundaries) (SCNA 2012), and the screencast "Functional Core, Imperative Shell" (Destroy All Software, season 4)
 - Martin Fowler, ["Presentation Domain Data Layering"](https://martinfowler.com/bliki/PresentationDomainDataLayering.html) (2015): logical layers versus physical tiers; domain-oriented modules at the top of larger systems
+- D. L. Parnas, "On the Criteria To Be Used in Decomposing Systems into Modules" (*Communications of the ACM*, 1972): hide each decision that is likely to change
 - Steve Freeman and Nat Pryce, *Growing Object-Oriented Software, Guided by Tests* (2009), ch. 8 "Building on Third-Party Code": mock only types you own; test adapters with focused integration tests
 - Eric Evans, *Domain-Driven Design* (2003), ch. 4 "Isolating the Domain": the layered architecture
 - [ArchUnit user guide](https://www.archunit.org/userguide/html/000_Index.html) and [Konsist docs](https://docs.konsist.lemonappdev.com/): see [layers in Kotlin and Java](in-kotlin-and-java.md)

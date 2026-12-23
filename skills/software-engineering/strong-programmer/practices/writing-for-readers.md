@@ -34,6 +34,13 @@ The first comment tells a person who was not in the room. The second sends them 
 
 Use names that mean something (Kernighan and Plauger). A name is a sentence the reader meets before the comment. If the name needs a legend, the name is the problem. A test name is the same kind of sentence ([test names](test-names.md)).
 
+A name also makes a promise, and two things break it:
+
+- **It hides an effect.** `validateOrder` that also reserves the stock lies to every caller. Name the effect (`reserveStock`), or split the question from the command.
+- **It sits at the wrong level of abstraction.** A type and its message are as general as every case that can produce them. `UnsupportedCurrencyException` is thrown by the checkout, the refund and the import, so its message can't say "checkout accepts only euros". The type says "currency not supported: CHF", and the caller adds what is true only there.
+
+Before you keep a name, read each place that uses it and ask whether the sentence is still true.
+
 ## A comment has to earn its place
 
 Kernighan and Plauger, again:
@@ -64,8 +71,8 @@ A word that only today's author can expand is not a domain term. Replace it, or 
 
 | Mode | What to do |
 |---|---|
-| `develop` | Before a name or a comment, ask whether a person who was not in the room can learn the point from the words alone. If a token needs a lookup, replace it or define it in that sentence. Comment only what the code cannot say. An identity comment names the source and says the read does not authorize the call. One tidying commit when the only change is wording |
-| `review-pr` | A name or a comment whose meaning is a ticket, a decision-record number, or a private code, and that meaning is not in the same sentence, is a `suggestion:`. It is a must-fix only when the reader cannot tell what the code does without the lookup. A comment that contradicts the code is a must-fix, including one that names the wrong thread or delivery, and one that says a hop was confirmed when it was not. Leave formatting to the linter |
+| `develop` | Before a name or a comment, ask whether a person who was not in the room can learn the point from the words alone. If a token needs a lookup, replace it or define it in that sentence. Read each use of a new name and check that it is still true there. Comment only what the code cannot say. An identity comment names the source and says the read does not authorize the call. One tidying commit when the only change is wording |
+| `review-pr` | A name or a comment whose meaning is a ticket, a decision-record number, or a private code, and that meaning is not in the same sentence, is a `suggestion:`. It is a must-fix only when the reader cannot tell what the code does without the lookup. A name that hides an effect is a major. A comment that contradicts the code is a must-fix, including one that names the wrong thread or delivery, and one that says a hop was confirmed when it was not. Leave formatting to the linter |
 | `review-code` | The same findings. A sweep of lookup-tokens is its own commit, not mixed into a behavior change. A comment that claims a confirmation nobody gave is a must-fix |
 | `review-inbox` | Apply the `review-pr` row while planning each PR |
 
@@ -74,4 +81,5 @@ A word that only today's author can expand is not a domain term. Replace it, or 
 - [Literate Programming — Donald E. Knuth](http://literateprogramming.com/knuthweb.pdf) (1984): the programmer is an essayist; explain to human beings what you want a computer to do; choose names with care; introduce concepts in an order suited to a person.
 - Harold Abelson and Gerald Jay Sussman, preface to *Structure and Interpretation of Computer Programs* (1984): programs must be written for people to read, and only incidentally for machines to execute.
 - Brian W. Kernighan and P. J. Plauger, *The Elements of Programming Style*, 2nd ed. (1978): say what you mean, simply and directly; write clearly, don't be too clever; names that mean something; comments that agree with the code, add something, and never paper over bad code.
+- Bertrand Meyer, *Object-Oriented Software Construction*, 2nd ed. (1997): command-query separation — asking a question shouldn't change the answer.
 - George Orwell, "Politics and the English Language" (1946): prefer the short, everyday word; cut a word that can be cut; a jargon word needs an everyday equivalent.
