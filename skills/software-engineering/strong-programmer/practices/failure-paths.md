@@ -114,6 +114,7 @@ RETURNING fence;   -- no row back: someone else holds it
 - **Commit the lease before the work starts.** Inside the work's own transaction the row stays locked, so the next worker waits for it instead of getting "no row", and a rollback erases the lease.
 - **An expiry is a guess about failure.** Nobody can tell a dead worker from a slow one, so a paused holder may wake up after its lease was taken. Protect the write: accept a result only when its fence number isn't older than the last one seen, or make the work idempotent.
 - **Renew while the work runs**, or set the expiry well above the longest run. Use one clock, the database's.
+- **Check the lease on every write of the run**: the result, the failure and the release. An old run that marks the report `FAILED` does the same damage as one that saves an old result.
 - **Release only your own lease**, matching the owner and the fence, by expiring it. The owner alone isn't enough: an old run on the same machine would release the lease of a newer one. Deleting the row restarts the fence count.
 
 ## Exhausted retries need a state

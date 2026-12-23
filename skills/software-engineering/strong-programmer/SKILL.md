@@ -51,20 +51,20 @@ Understand before judging, keep changes reviewable, prove the work.
 
 **Reviews** (`review-inbox`: per PR, as `review-pr`; none when stopped), in order:
 
-1. **Verdict** — `review-pr`: Approve, Request changes (must-fix only), or Request a split. `review-code`: overall health and the riskiest area.
+1. **Verdict** — `review-pr`: Approve, Request changes (must-fix only), or Request a split. `review-code`: health and riskiest area.
 2. **What I checked** — and didn't.
 3. **Context** — language and version, approach, layers, checks and CI status.
-4. **Findings** — blocker, major, minor (`suggestion:`), nit (`nit:`), most severe first; only blockers and majors are must-fix. Each with file and line, why it matters, its map node, a fix for the project's version.
+4. **Findings** — blocker, major, minor (`suggestion:`), nit (`nit:`), most severe first; only blockers and majors are must-fix. Title each with its smell or principle (`Major: Repeated Switches`); give file and line, why it matters, a fix for the project's version.
 5. **Tidy First** — tidyings, each labelled first, after, later or never, and why.
-6. **Not covered yet** — 🔜 nodes and unlisted languages touched.
+6. **Not covered yet** — 🔜 nodes and unlisted languages.
 
 **Develop:**
 
-1. **The change** — sliced into self-contained PRs.
+1. **The change** — in self-contained PRs.
 2. **Design choices** — approach, patterns, precedents, each with its map node.
 3. **Tidyings** — each in its own commit, saying how it helps this change; label those you left after, later or never, and why.
 4. **Self-review** — what you found and fixed; open questions.
 5. **Validation** — commands run, results, each required check, what couldn't run.
-6. **PR description** — title, what changed, why, how you tested it, where to start reading. Open it as a draft.
+6. **PR description** — title, what changed, why, how you tested it, where to start reading. Open as a draft.
 7. **Feedback** — each PR comment: decision, reply.
 8. **Not covered yet** — as in reviews.

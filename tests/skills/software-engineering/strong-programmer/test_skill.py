@@ -625,6 +625,15 @@ def test_a_new_shape_is_a_tidying():
     assert "structure, including a new type the feature needs" in TEXT
 
 
+def test_a_finding_names_its_smell_or_principle():
+    assert "Title each with its smell or principle" in TEXT
+    assert "**Name the smell and its principle.**" in read(f"{OO}/code-smells.md")
+
+
+def test_every_write_of_a_run_checks_its_lease():
+    assert "**Check the lease on every write of the run**" in read("practices/failure-paths.md")
+
+
 def test_a_tidying_says_how_it_helps():
     assert "saying how it helps this change" in TEXT
     assert "how it makes this change easier" in read("practices/tidy-first/README.md")
