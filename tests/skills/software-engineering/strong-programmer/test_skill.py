@@ -599,6 +599,15 @@ def test_language_readme_headings(lang):
     assert headings(read(f"languages/{lang}/README.md")) == ["Approaches supported", "Detecting the version", "Sources"]
 
 
+@pytest.mark.parametrize(
+    "phrase", ["debugging code", "stopped working, fails or gets stuck", '"not working"', '"stuck"', '"root cause"']
+)
+def test_description_triggers_on_a_failure(phrase):
+    """Without these, an agent answers a "why did it stop?" question and never opens the diagnosing page."""
+    description = " ".join(TEXT.split("---")[1].split())
+    assert phrase in description
+
+
 def test_router_word_budget():
     assert len(TEXT.split()) <= 800
 

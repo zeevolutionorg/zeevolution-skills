@@ -1,15 +1,15 @@
 ---
 name: strong-programmer
 description: >-
-  Knowledge for writing and reviewing code: paradigms, object-oriented design, design patterns and
-  their misuse, Kotlin and Java idioms, layers and hexagonal architecture, failure paths, contracts
-  and rollouts, self-review, pull-request habits, Conventional Commits, validating work, Tidy First.
-  Use when implementing or refactoring in an existing or legacy codebase, opening or reviewing a
-  pull request, reviewing code, choosing patterns, deciding where code belongs,
-  spotting smells, or deciding whether to tidy. Triggers: "review this PR", "PRs waiting for my
-  review", "address PR comments", "code review", "implement", "refactor", "legacy code", "open a
-  PR", "commit message", "design pattern", "SOLID", "code smell", "architecture", "hexagonal",
-  "breaking change", "dead code", "root cause", "retry", "Java version", "tidy first".
+  Writing, reviewing and debugging code: paradigms, object-oriented design, design patterns and
+  their misuse, Kotlin and Java idioms, hexagonal architecture, failure paths, contracts and
+  rollouts, pull-request habits, validating work. Use before answering when something stopped
+  working, fails or gets stuck and the user asks for the cause or a fix, even from symptoms alone.
+  Also use when implementing, refactoring, reviewing code or pull requests, choosing patterns or
+  deciding where code belongs. Triggers: "review this PR", "PRs waiting for my review", "address PR
+  comments", "implement", "fix", "not working", "stuck", "root cause", "refactor", "legacy code",
+  "open a PR", "commit message", "SOLID", "code smell", "breaking change", "dead code", "retry",
+  "Java version", "tidy first".
 ---
 
 # strong-programmer
