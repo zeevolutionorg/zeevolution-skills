@@ -274,7 +274,14 @@ def test_review_verdicts_and_labels(term):
         ),
         (
             "practices/validating-work.md",
-            ["Find the project's checks", "Run them locally", "Follow the pull request's CI", "Report what you ran"],
+            [
+                "Find the project's checks",
+                "Run them locally",
+                "Follow the pull request's CI",
+                "Report what you ran",
+                "Applying it in each mode",
+                "Sources",
+            ],
         ),
         (
             "practices/existing-codebase.md",
@@ -472,6 +479,31 @@ def test_opens_pull_requests_as_drafts(path):
 
 def test_follows_the_pull_requests_ci():
     assert "gh pr checks" in read("practices/validating-work.md")
+
+
+def test_develop_stays_on_the_open_pull_requests_ci():
+    step6 = TEXT.split("6. **Validate.**", 1)[1].split("7. **Report.**", 1)[0]
+    assert "stay on the open PR's checks" in step6
+    assert "practices/validating-work.md" in step6
+    assert "pending" in step6
+    text = read("practices/validating-work.md")
+    for mode in ("develop", "review-pr", "review-code", "review-inbox"):
+        assert f"`{mode}`" in text
+    for rule in (
+        "stay with that pull request",
+        "Do not end the task",
+        "paste a failing log",
+        "After every push",
+        "still running is not a pass",
+        "read the log yourself",
+        "Do not amend",
+        "do not invent a token",
+        "fails on the base branch too",
+        "empty commit",
+        "every required check is green",
+        "pending, or unread",
+    ):
+        assert rule in text, rule
 
 
 @pytest.mark.parametrize(

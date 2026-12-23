@@ -44,7 +44,7 @@ Understand the code before judging it, use the project's language version, keep 
    - `review-pr`: size first — over 2,000 changed lines, ask for a split instead of skimming. Then bugs, design and tests; leave style to linters; check CI.
    - `review-code`: start where the risk is: entry points, most-changed files, what the user named.
    - `review-inbox`: [review inbox](practices/review-inbox.md), [comments](practices/review-comments.md); plan, post on your confirmation, `auto` or `replies`; resolve only your own threads, leave doubt to you.
-6. **Validate.** In `develop`, first review your own diff as `review-pr` would ([self-review](practices/self-review.md)), then run what CI runs, then follow your PR's checks to green; never report done on red or unverified. In reviews, report CI status and run what you can; the author fixes their own PR. Say what couldn't run and why.
+6. **Validate.** In `develop`, first review your own diff as `review-pr` would ([self-review](practices/self-review.md)), then run what CI runs, then stay on the open PR's checks until green ([validating your work](practices/validating-work.md)); never report done on red, pending or unread. In reviews, report status; the author fixes red ones. Say what couldn't run and why.
 7. **Report.** Shapes:
 
 ## Report
@@ -64,7 +64,7 @@ Understand the code before judging it, use the project's language version, keep 
 2. **Design choices** — approach, patterns, precedents, each with its map node.
 3. **Tidyings** — in their own commits.
 4. **Self-review** — what you found and fixed; open questions for the reviewer.
-5. **Validation** — commands run, results, CI status, what couldn't run.
+5. **Validation** — commands run, results, each required check, what couldn't run.
 6. **PR description** — title, what changed, why, how you tested it, where to start reading. Open it as a draft.
 7. **Feedback** — each PR comment: decision, reply.
 8. **Not covered yet** — as in reviews.

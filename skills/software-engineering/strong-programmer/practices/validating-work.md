@@ -25,9 +25,13 @@ CI is the source of truth: when the Makefile and the CI workflow disagree, run w
 
 ## Follow the pull request's CI
 
+In `develop`, opening or updating the pull request starts a watch. You stay with that pull request until every required check is green, or you stop and say why. A green run on your machine does not stand in for those checks. Do not end the task, and do not ask the person to paste a failing log, while a required check is still running or red and you can still read it. The watch is part of the run that pushed. It is not a separate background job.
+
 - Push the branch and open the pull request as a draft, so nobody spends review time on it before its checks have run.
-- Watch the checks: `gh pr checks <number> --watch` on GitHub, or the pipeline page on other hosts.
-- On a failure, read the log (`gh run view <run-id> --log-failed`), fix the cause, push again, and watch again.
+- After every push, watch the new head. On GitHub, `gh pr checks <number> --watch`, then `gh run view <run-id> --log-failed` when a check fails. On another host, watch the pipeline named in the project's CI config and read that log the same way.
+- A check that is queued or still running is not a pass. Wait for the result.
+- On a failure, read the log yourself, fix the cause, and push a new commit. Do not amend a commit that is already on the pull request. Then watch again.
+- Stop, and name the check and the reason, when you cannot read the log (no credential, or a login wall) — do not invent a token — or when that check fails on the base branch too, so this diff did not cause it. Do not push an empty commit to nudge the pipeline.
 - Mark the PR ready for review only when every required check is green.
 
 ## Report what you ran
@@ -35,7 +39,21 @@ CI is the source of truth: when the Makefile and the CI workflow disagree, run w
 In the PR description and in your answer:
 
 - the commands you ran and their results — counts, not "looks good";
-- what CI showed, with the check names;
+- each required check on the open pull request, by name, and its result;
 - what couldn't run here, and what covers it instead.
 
-Never report done on red or unverified checks.
+Never report done on red, pending, or unread checks.
+
+## Applying it in each mode
+
+| Mode | What to do |
+|---|---|
+| `develop` | Stay on the open pull request's checks after every push until they are green, or stop with the check name and the reason. Do not hand the log back while you can still read it |
+| `review-pr` | Report the CI status. A red required check is the author's to fix |
+| `review-code` | Name the checks a later pull request for these findings would have to pass |
+| `review-inbox` | Red, pending or missing CI is a stop ([review inbox](review-inbox.md)). Do not watch it for the author |
+
+## Sources
+
+- Fowler, Martin, "Continuous Integration" (martinfowler.com): each integration is verified by an automated build, and a broken build is fixed before further work lands on it.
+- GitHub Docs, "About status checks" (docs.github.com): a required status check has to pass before the pull request can merge. A check that has not finished has not passed.
